@@ -621,7 +621,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
           <div class="shr"><span>2P 수지</span><div class="stepper" data-p="2"><button type="button" class="smin" aria-label="2P 수지 한 단계 내리기">−</button><b id="p2v">100</b><button type="button" class="splus" aria-label="2P 수지 한 단계 올리기">+</button></div><em class="sn" id="p2n">10점</em></div>
           <div class="presets" id="optP2"></div>
         </div>
-        <div class="shr"><span>빠꾸 (-1점)</span><button type="button" class="tg on" id="bQuick" aria-pressed="true">ON</button></div>
+        <div class="shr"><span>빠꾸 (-10점)</span><button type="button" class="tg on" id="bQuick" aria-pressed="true">ON</button></div>
         <div class="bgmcr">🎵 Kevin MacLeod(incompetech.com) — "Airport Lounge", "Bossa Antigua", "Lobby Time"<br><span>Licensed under Creative Commons: By Attribution 4.0 · creativecommons.org/licenses/by/4.0/</span></div>
         <div class="sf"><button type="button" id="bSetClose">닫기</button></div>
       </div>
@@ -2187,7 +2187,7 @@ async function tjRun(){
     syncSpinPad();
   }
 
-  /* 빠꾸: cue ball hit no object ball -> one point off (never below 0) */
+  /* 빠꾸: cue ball hit no object ball -> ten points off (never below 0) */
   function penalty() {
     if (mode === 'vs') {
       if (vs.turn === 1) vs.p1 = Math.max(0, vs.p1 - SCORE_STEP);
@@ -3409,7 +3409,7 @@ async function tjRun(){
     bQuick.addEventListener('click', function () {
       m.quick = !m.quick;
       renderOpts();
-      toast(m.quick ? '빠꾸 ON — 노히트는 -1점' : '빠꾸 OFF', 1200);
+      toast(m.quick ? '빠꾸 ON — 노히트는 -10점' : '빠꾸 OFF', 1200);
     });
   }
   document.getElementById('bResNew').addEventListener('click', function () { resetMatch(false); });
