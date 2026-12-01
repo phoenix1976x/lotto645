@@ -362,13 +362,21 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bpow{display:block;width:100%;height:26px;margin:0;touch-action:none;flex:none}
 .bdeck{display:grid;grid-template-columns:112px 1fr 112px;gap:6px;align-items:center;margin-top:0;flex:none}
 .bdeck.st2 .bspin canvas{box-shadow:0 0 0 3px rgba(255,214,106,.85),0 0 18px rgba(255,200,80,.65),0 5px 12px rgba(0,0,0,.55)}
-.dpad{position:relative;width:112px;height:112px;align-self:center}
-.dpad .dcross{position:absolute;left:38px;top:38px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2b3446,#121822);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08)}
-.dk{position:absolute;width:36px;height:36px;border:0;border-radius:10px;padding:0;font-family:inherit;font-size:14px;font-weight:900;color:#4d3400;display:grid;place-items:center;cursor:pointer;
- background:linear-gradient(#ffe887,#f5c73c 55%,#dda01c);box-shadow:0 3px 0 #9c6f14,0 5px 9px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.85);
- transition:transform .04s,box-shadow .04s;-webkit-tap-highlight-color:transparent}
-.dk.up{left:38px;top:0}.dk.dn{left:38px;bottom:0}.dk.lf{left:0;top:38px}.dk.rt{left:76px;top:38px}
-.dk.press{transform:translateY(3px);box-shadow:0 0 0 #9c6f14,0 2px 5px rgba(0,0,0,.45),inset 0 2px 6px rgba(150,100,0,.45)}
+.jack{position:relative;width:112px;height:112px;align-self:center;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.jack.live{cursor:grabbing}
+.jgate{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 50% 36%,#3d4a61 0%,#243044 46%,#131a26 78%,#0a0e15 100%);
+ box-shadow:inset 0 4px 12px rgba(0,0,0,.85),inset 0 -2px 0 rgba(255,255,255,.06),0 7px 15px rgba(0,0,0,.6),0 0 0 2px rgba(255,214,106,.24),0 0 0 5px rgba(0,0,0,.35)}
+.jgate:before{content:'';position:absolute;inset:15px;border-radius:50%;border:2px dashed rgba(255,214,106,.3);box-shadow:inset 0 5px 12px rgba(0,0,0,.75)}
+.jgate:after{content:'';position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;
+ background:radial-gradient(circle at 50% 32%,#151c28,#05070b 75%);box-shadow:inset 0 4px 9px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.05)}
+.jknob{position:relative;z-index:2;width:46px;height:46px;border-radius:50%;pointer-events:none;will-change:transform;
+ transition:transform .18s cubic-bezier(.18,1.35,.36,1);
+ background:radial-gradient(circle at 34% 26%,#fff6c4 0%,#ffd949 20%,#f6a918 52%,#c2610c 80%,#7c3405 100%);
+ box-shadow:0 9px 14px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.45),inset 0 -5px 9px rgba(110,44,0,.5),inset 0 4px 7px rgba(255,255,255,.55)}
+.jack.live .jknob{transition:none}
+.jknob:after{content:'';position:absolute;left:20%;top:13%;width:38%;height:28%;border-radius:50%;transform:rotate(-20deg);
+ background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,0))}
 
 .bspin{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .bdeck:not(.st2) .bspin{opacity:.78}
@@ -378,11 +386,11 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bspin span{font-size:9px;color:#8fa2bd;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bspin span b{color:#ffd76a;font-size:10px}
 
-.bab{display:flex;gap:7px;justify-content:flex-end;align-items:center;height:118px}
-.abtn{border:0;border-radius:50%;color:#fff;font-family:inherit;font-weight:900;display:grid;place-items:center;cursor:pointer;line-height:1;
+.bab{position:relative;width:112px;height:118px;justify-self:end;touch-action:manipulation}
+.abtn{position:absolute;border:0;border-radius:50%;color:#fff;font-family:inherit;font-weight:900;display:grid;place-items:center;cursor:pointer;line-height:1;
  -webkit-tap-highlight-color:transparent;transition:transform .05s,box-shadow .05s}
-.abtn.a{width:56px;height:56px;font-size:21px;background:radial-gradient(circle at 50% 28%,#7cb8ff,#2a6fe0 55%,#123f97);box-shadow:0 4px 0 #0c2f72,0 8px 15px rgba(0,0,0,.55),inset 0 3px 7px rgba(255,255,255,.6)}
-.abtn.b{width:44px;height:44px;font-size:16px;background:radial-gradient(circle at 50% 28%,#ff9a89,#e23e28 55%,#93190c);box-shadow:0 4px 0 #6f1207,0 7px 13px rgba(0,0,0,.5),inset 0 2px 6px rgba(255,255,255,.5)}
+.abtn.a{right:0;top:0;width:56px;height:56px;font-size:21px;background:radial-gradient(circle at 50% 28%,#7cb8ff,#2a6fe0 55%,#123f97);box-shadow:0 4px 0 #0c2f72,0 8px 15px rgba(0,0,0,.55),inset 0 3px 7px rgba(255,255,255,.6)}
+.abtn.b{left:0;bottom:2px;width:46px;height:46px;font-size:16px;background:radial-gradient(circle at 50% 28%,#ff9a89,#e23e28 55%,#93190c);box-shadow:0 4px 0 #6f1207,0 7px 13px rgba(0,0,0,.5),inset 0 2px 6px rgba(255,255,255,.5)}
 .abtn.press{transform:translateY(3px)}
 .abtn.a.press{box-shadow:0 0 0 #0c2f72,0 3px 7px rgba(0,0,0,.5),inset 0 3px 9px rgba(0,0,0,.35)}
 .abtn.b.press{box-shadow:0 0 0 #6f1207,0 3px 7px rgba(0,0,0,.5),inset 0 2px 8px rgba(0,0,0,.35)}
@@ -563,12 +571,9 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
     </div>
   </div>
   <div class="bdeck" id="bDeck">
-    <div class="dpad">
-      <button type="button" class="dk up" data-k="up" aria-label="위">▲</button>
-      <button type="button" class="dk lf" data-k="left" aria-label="왼쪽">◀</button>
-      <button type="button" class="dk rt" data-k="right" aria-label="오른쪽">▶</button>
-      <button type="button" class="dk dn" data-k="down" aria-label="아래">▼</button>
-      <span class="dcross" aria-hidden="true"></span>
+    <div class="jack" id="bStick" role="application" aria-label="조이스틱 — 좌우로 밀면 조준 회전, 위아래로 밀면 큐각도, 당점 단계에서는 타점 이동">
+      <span class="jgate" aria-hidden="true"></span>
+      <span class="jknob" id="bStickKnob" aria-hidden="true"></span>
     </div>
     <div class="bspin">
       <canvas id="bSpin" width="208" height="208" aria-label="당점 선택 흰공"></canvas>
@@ -2478,16 +2483,72 @@ async function tjRun(){
     el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   }
 
-  document.querySelectorAll('.dk').forEach(function (el) {
-    var dir = el.getAttribute('data-k');
-    holdBtn(el, function () {
-      var step = Math.PI / 180;
-      if (dir === 'left') { if (stage === 'spin') nudgeSpin(-0.08, 0); else nudgeAim(-step); }
-      else if (dir === 'right') { if (stage === 'spin') nudgeSpin(0.08, 0); else nudgeAim(step); }
-      else if (dir === 'up') { if (stage === 'spin') nudgeSpin(0, 0.08); else nudgeElev(3); }
-      else if (dir === 'down') { if (stage === 'spin') nudgeSpin(0, -0.08); else nudgeElev(-3); }
+  /* ---------- virtual arcade joystick ---------- */
+  var stick = { x: 0, y: 0, max: 30, live: false, id: null };
+  (function initStick() {
+    var el = document.getElementById('bStick'), knob = document.getElementById('bStickKnob');
+    if (!el) return;
+    function place(ev) {
+      var r = el.getBoundingClientRect();
+      if (!r.width) return;
+      stick.max = r.width * 0.28;
+      var dx = ev.clientX - (r.left + r.width / 2);
+      var dy = ev.clientY - (r.top + r.height / 2);
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var k = Math.min(1, d / stick.max);
+      var nx = dx / d * k, ny = dy / d * k;
+      var n = Math.min(1, Math.sqrt(nx * nx + ny * ny));
+      var dead = 0.16;
+      if (n <= dead) { nx = 0; ny = 0; }
+      else {
+        var s = Math.pow((n - dead) / (1 - dead), 1.25);
+        nx = nx / n * s; ny = ny / n * s;
+      }
+      stick.x = nx; stick.y = ny;
+      if (knob) knob.style.transform = 'translate(' + (nx * stick.max).toFixed(1) + 'px,' + (ny * stick.max).toFixed(1) + 'px)';
+    }
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      ensureAudio();
+      stick.live = true; stick.id = e.pointerId;
+      el.classList.add('live');
+      try { el.setPointerCapture(e.pointerId); } catch (err) { }
+      place(e);
     });
-  });
+    el.addEventListener('pointermove', function (e) {
+      if (!stick.live || e.pointerId !== stick.id) return;
+      e.preventDefault();
+      place(e);
+    });
+    function release(e) {
+      if (!stick.live) return;
+      if (e.pointerId != null && stick.id != null && e.pointerId !== stick.id) return;
+      stick.live = false; stick.id = null; stick.x = 0; stick.y = 0;
+      el.classList.remove('live');
+      if (knob) knob.style.transform = 'translate(0,0)';
+    }
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+    el.addEventListener('lostpointercapture', release);
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  })();
+
+  /* deflection = speed: a light push turns slowly, a full push turns fast */
+  var STICK_AIM = 0.30;                /* rad per second at full push (~17 deg/s) */
+  var STICK_ELEV = 32;                 /* degrees per second at full push */
+  var STICK_SPIN = 1.15;               /* contact-point units per second at full push */
+  function stickTick(dt) {
+    if (!stick.live) return;
+    var x = stick.x, y = stick.y;
+    if (!x && !y) return;
+    if (stage === 'aim') {
+      if (x) nudgeAim(x * STICK_AIM * dt);
+      if (y) nudgeElev(-y * STICK_ELEV * dt);
+    } else if (stage === 'spin') {
+      nudgeSpin(x * STICK_SPIN * dt, -y * STICK_SPIN * dt);
+    }
+  }
   holdBtn(elBA, function () {
     ensureAudio();
     if (shotActive) return;
@@ -2685,6 +2746,7 @@ async function tjRun(){
       power = 0.5 - 0.5 * Math.cos(powPhase);
       updateGaugeTone(power);
     }
+    stickTick(dt);
     if (shotActive) {
       var sub = SUB, sdt = dt / sub;
       for (var s = 0; s < sub; s++) stepWorld(sdt);
@@ -2748,6 +2810,7 @@ async function tjRun(){
         stage: stage, score: score, innings: innings, cushions: shotCush, streak: streak,
         aim: aim, spin: { x: spin.x, y: spin.y }, elev: elev, power: power, moving: shotActive,
         guideOn: guideOn, soundOn: soundOn, mode: mode, p1: vs.p1, p2: vs.p2, turn: vs.turn, winner: winner,
+        stick: { x: stick.x, y: stick.y, live: stick.live },
         p1t: m.p1t, p2t: m.p2t, phase: m.phase, over: m.over, result: m.result, quick: m.quick, innings: innings,
         balls: balls.map(function (b) { return { kind: b.kind, x: b.x, y: b.y, vx: b.vx, vy: b.vy }; })
       };
