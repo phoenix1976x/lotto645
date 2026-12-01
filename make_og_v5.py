@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 """1200x630 OpenGraph card (v5): 로또 6/45 · 연금복권 720+ · 운세.
 
-Uses real 390x844 screenshots (2x) of the fortune and 720 screens for the art.
+Uses real 390x844 screenshots (2x) of the fortune and 720 screens for the art:
+browser/lotto_clean_preview.png (fortune tab, from the top) and
+browser/lotto_clean_720.png (연금복권 720+ tab). Capture both at 390x844 @2x
+first if they are gone (browser/ is cleaned up after 48 hours).
 Run from /workspace: python3 work/lotto645/make_og_v5.py
 """
 from PIL import Image, ImageDraw, ImageFont
