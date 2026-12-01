@@ -2542,7 +2542,7 @@ async function tjRun(){
   var STICK_ELEV = 32;                 /* degrees per second at full push */
   var STICK_SPIN = 1.15;               /* contact-point units per second at full push */
   function stickTick(dt) {
-    if (!stick.live) return;
+    if (!stick.live || shotActive) return;   /* the table cannot be re-aimed while the balls roll */
     var x = stick.x, y = stick.y;
     if (!x && !y) return;
     if (stage === 'aim') {
