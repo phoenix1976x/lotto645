@@ -450,6 +450,8 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bsheet .tg{font:inherit;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#93a5c0;cursor:pointer}
 .bsheet .tg.on{background:linear-gradient(#7ce3a2,#25a86a);border-color:#8ef0b6;color:#04240f}
 .bsheet .sf{display:flex;gap:6px;margin-top:9px}
+.bsheet .bgmcr{font-size:7.5px;line-height:1.35;color:#7d8ea6;text-align:center;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.08);word-break:keep-all}
+.bsheet .bgmcr span{opacity:.8}
 .bsheet .sf button{flex:1;font:inherit;font-size:11px;font-weight:800;padding:7px 4px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e3ecf8;cursor:pointer}
 .bsheet .sf button#bResExt{background:linear-gradient(#ffe490,#efb32c);color:#221703;border-color:#ffe08a}
 .bsheet .sh.rcard{text-align:center}
@@ -611,6 +613,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
           <div class="presets" id="optP2"></div>
         </div>
         <div class="shr"><span>빠꾸 (-1점)</span><button type="button" class="tg on" id="bQuick" aria-pressed="true">ON</button></div>
+        <div class="bgmcr">🎵 Kevin MacLeod(incompetech.com) — "Airport Lounge", "Bossa Antigua", "Lobby Time"<br><span>Licensed under Creative Commons: By Attribution 4.0 · creativecommons.org/licenses/by/4.0/</span></div>
         <div class="sf"><button type="button" id="bSetClose">닫기</button></div>
       </div>
     </div>
@@ -648,7 +651,8 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 </div>
 </section>
 
-<p class="note">고래슬롯 타일은 별도 게임 화면으로 연결되고, 3구 당구는 이 페이지 안에서 바로 즐기는 오락실 게임이에요(기록은 이 기기에만 남고 서버로 보내지 않아요).<br>재미로 즐겨주세요. 로또·연금복권은 모든 번호의 당첨 확률이 같고 동행복권과는 관련이 없는 페이지예요. 토정비결·사주는 옛 풍습을 바탕으로 한 참고·재미용이며 중요한 결정의 근거로 쓰지 마세요. 오늘·내일 운세의 금전운·주식 컨디션·로또운은 재미·참고용일 뿐 투자 권유나 매매 판단 근거가 아니고, 로또 당첨 확률은 모든 번호가 같습니다.<br>© Phoenix Academy (@phoenix1976x)</p>
+<audio id="bBgmA" preload="none" playsinline></audio>
+<p class="note">배경음악: Kevin MacLeod(incompetech.com) — "Airport Lounge", "Bossa Antigua", "Lobby Time"<br>Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/<br>고래슬롯 타일은 별도 게임 화면으로 연결되고, 3구 당구는 이 페이지 안에서 바로 즐기는 오락실 게임이에요(기록은 이 기기에만 남고 서버로 보내지 않아요).<br>재미로 즐겨주세요. 로또·연금복권은 모든 번호의 당첨 확률이 같고 동행복권과는 관련이 없는 페이지예요. 토정비결·사주는 옛 풍습을 바탕으로 한 참고·재미용이며 중요한 결정의 근거로 쓰지 마세요. 오늘·내일 운세의 금전운·주식 컨디션·로또운은 재미·참고용일 뿐 투자 권유나 매매 판단 근거가 아니고, 로또 당첨 확률은 모든 번호가 같습니다.<br>© Phoenix Academy (@phoenix1976x)</p>
 </main>
 <script>
 function p2(n){return n<10?'0'+n:''+n}
@@ -1693,7 +1697,7 @@ async function tjRun(){
   function ensureAudio() {
     var a = initAudio();
     if (a && a.state === 'suspended') { try { a.resume(); } catch (e) { } }
-    if (a && typeof bgmApply === 'function') bgmApply();
+    if (typeof bgmApply === 'function') bgmApply();
     return a;
   }
   function sfxQuick() {
@@ -1783,112 +1787,52 @@ async function tjRun(){
     ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.055 + 0.02 * v);
     n.connect(nlp).connect(ng).connect(out()); n.start(t); n.stop(t + 0.1);
   }
-  /* ---------- room music: three quiet lounge / bossa loops ---------- */
-  var TRACKS = [
-    { name: '라운지', bpm: 66, chords: [[60, 64, 67, 71], [57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65]],
-      bass: [36, 33, 38, 31], shaker: false },
-    { name: '보사노바', bpm: 84, chords: [[53, 57, 60, 64], [50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58]],
-      bass: [29, 26, 31, 24], shaker: true },
-    { name: '브리즈', bpm: 94, chords: [[60, 64, 67, 74], [57, 60, 64, 71], [53, 57, 60, 67], [55, 59, 62, 69]],
-      bass: [36, 33, 29, 31], shaker: true }
-  ];
-  var bgm = { on: true, idx: 0, bar: 0, next: 0, timer: null, gain: null };
+  /* ---------- room music: three CC BY lounge / bossa tracks ---------- */
+  var BGM_SRC = ['bgm/bgm1.mp3', 'bgm/bgm2.mp3', 'bgm/bgm3.mp3'];
+  var BGM_VOL = [1.0, 1.35, 1.15];            /* per-track loudness trim */
+  var BGM_BASE = 0.18;                        /* sits under the shot sounds */
+  var BGM_NAMES = ['Airport Lounge', 'Bossa Antigua', 'Lobby Time'];
+  var bgm = { on: true, idx: 0, el: null };
   var elBgm = document.getElementById('bBgm');
-  function mtof(mm) { return 440 * Math.pow(2, (mm - 69) / 12); }
-  function bgmBus(a) {
-    if (!bgm.gain) {
-      bgm.gain = a.createGain(); bgm.gain.gain.value = 0.0001;
-      bgm.gain.connect(out());
-    }
-    return bgm.gain;
+  function bgmElement() {
+    if (bgm.el) return bgm.el;
+    var a = document.getElementById('bBgmA');
+    if (!a) return null;
+    a.volume = Math.min(1, BGM_BASE * BGM_VOL[0]);
+    a.addEventListener('ended', function () {   /* roll on to the next track */
+      if (!bgm.on) return;
+      bgmTrack((bgm.idx + 1) % BGM_SRC.length);
+    });
+    a.addEventListener('error', function () {
+      /* a track that cannot load must not stall the loop */
+      if (bgm.on && running) setTimeout(function () { bgmTrack((bgm.idx + 1) % BGM_SRC.length); }, 800);
+    });
+    bgm.el = a;
+    return a;
   }
-  function epNote(a, bus, midi, t, dur, vol) {
-    var f = mtof(midi);
-    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1750; lp.Q.value = 0.5;
-    var g = a.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.035);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    lp.connect(g); g.connect(bus);
-    var o1 = a.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
-    var o2 = a.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2.004;
-    var g2 = a.createGain(); g2.gain.value = 0.22;
-    o1.connect(lp); o2.connect(g2); g2.connect(lp);
-    o1.start(t); o2.start(t);
-    o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
-  }
-  function bassNote(a, bus, midi, t, dur, vol) {
-    var o = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
-    o.type = 'sine'; o.frequency.value = mtof(midi);
-    lp.type = 'lowpass'; lp.frequency.value = 320; lp.Q.value = 0.4;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.05);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(lp); lp.connect(g); g.connect(bus);
-    o.start(t); o.stop(t + dur + 0.05);
-  }
-  function brush(a, bus, t, vol) {
-    var n = a.createBufferSource(); n.buffer = noiseBuf;
-    var hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
-    var g = a.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-    n.connect(hp); hp.connect(g); g.connect(bus);
-    n.start(t); n.stop(t + 0.12);
-  }
-  function bgmBar(a, t, tr) {
-    var beat = 60 / tr.bpm;
-    var bus = bgmBus(a);
-    var ch = tr.chords[bgm.bar % tr.chords.length];
-    var root = tr.bass[bgm.bar % tr.bass.length];
-    var pat = [0, 2, 1, 3, 2, 1, 0, 2];
-    for (var i = 0; i < pat.length; i++) {
-      var tt = t + beat * i * 0.5;
-      epNote(a, bus, ch[pat[i]], tt, 0.85 + Math.random() * 0.5, (i % 2 ? 0.028 : 0.042));
-    }
-    epNote(a, bus, ch[0] + 12, t + beat * 1.5, 1.1, 0.022);
-    bassNote(a, bus, root, t, beat * 1.7, 0.085);
-    bassNote(a, bus, root + 7, t + beat * 2, beat * 1.2, 0.055);
-    if (tr.shaker) {
-      for (var s2 = 0; s2 < 8; s2++) brush(a, bus, t + beat * s2 / 2 + (s2 % 2 ? 0.02 : 0), s2 % 2 ? 0.02 : 0.012);
-    }
-  }
-  function bgmTick() {
-    var a = AC;
-    if (!a || !bgm.on || !soundOn || !running) return;
-    var now = a.currentTime;
-    if (bgm.next < now) bgm.next = now + 0.1;
-    var guard = 0;
-    while (bgm.next < now + 0.9 && guard++ < 4) {
-      var tr = TRACKS[bgm.idx];
-      bgmBar(a, bgm.next, tr);
-      bgm.next += (60 / tr.bpm) * 4;
-      bgm.bar++;
-      if (bgm.bar >= tr.chords.length * 4) {
-        bgm.bar = 0;
-        bgm.idx = (bgm.idx + 1) % TRACKS.length;
-        updateBgmChip();
-      }
-    }
+  function bgmTrack(i) {
+    var a = bgmElement(); if (!a) return;
+    bgm.idx = (i + BGM_SRC.length) % BGM_SRC.length;
+    a.src = BGM_SRC[bgm.idx];
+    a.volume = Math.min(1, BGM_BASE * BGM_VOL[bgm.idx]);
+    a.load();
+    if (bgm.on && soundOn && running) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () { }); }
+    updateBgmChip();
   }
   function updateBgmChip() {
     if (!elBgm) return;
     elBgm.textContent = bgm.on ? ('♪' + (bgm.idx + 1)) : '♪';
     elBgm.setAttribute('aria-pressed', bgm.on ? 'true' : 'false');
+    elBgm.title = bgm.on ? ('배경음악 ' + BGM_NAMES[bgm.idx]) : '배경음악 꺼짐';
   }
   function bgmApply() {
-    var a = AC;
-    if (!a) return;
-    var bus = bgmBus(a);
-    var t = a.currentTime;
-    bus.gain.cancelScheduledValues(t);
-    bus.gain.setTargetAtTime((bgm.on && soundOn) ? 0.55 : 0.0001, t, 0.3);
-    if (bgm.on && soundOn && running) {
-      if (!bgm.timer) { bgm.next = t + 0.25; bgm.timer = setInterval(bgmTick, 220); bgmTick(); }
-    } else if (bgm.timer) {
-      clearInterval(bgm.timer); bgm.timer = null;
-    }
+    var a = bgmElement(); if (!a) return;
+    var want = bgm.on && soundOn && running;
+    if (want) {
+      if (!a.getAttribute('src')) a.src = BGM_SRC[bgm.idx];
+      a.volume = Math.min(1, BGM_BASE * BGM_VOL[bgm.idx]);
+      if (a.paused) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () { }); }
+    } else if (!a.paused) { a.pause(); }
     updateBgmChip();
   }
 
@@ -3300,11 +3244,10 @@ async function tjRun(){
   if (elBgm) {
     elBgm.onclick = function () {
       ensureAudio();
-      if (!bgm.on) bgm.on = true;
-      else if (bgm.idx < TRACKS.length - 1) { bgm.idx++; bgm.bar = 0; if (AC) bgm.next = AC.currentTime + 0.3; }
-      else bgm.on = false;
-      bgmApply();
-      toast(bgm.on ? ('BGM ' + (bgm.idx + 1) + ' — ' + TRACKS[bgm.idx].name) : 'BGM 꺼짐', 1300);
+      if (!bgm.on) { bgm.on = true; bgmApply(); }
+      else if (bgm.idx < BGM_SRC.length - 1) { bgmTrack(bgm.idx + 1); }
+      else { bgm.on = false; bgmApply(); }
+      toast(bgm.on ? ('BGM ' + (bgm.idx + 1) + ' — ' + BGM_NAMES[bgm.idx]) : 'BGM 꺼짐', 1400);
     };
   }
   elSound.onclick = function () {
@@ -3385,13 +3328,13 @@ async function tjRun(){
     syncSpinPad();
     last = performance.now();
     requestAnimationFrame(frame);
-    if (AC) bgmApply();
+    bgmApply();
     setTimeout(function () { if (running) { layout(); guideDirty = true; } }, 60);
   }
   function leave() {
     running = false; stopGaugeTone(); powLive = false;
-    if (bgm.timer) { clearInterval(bgm.timer); bgm.timer = null; }
-    if (bgm.gain && AC) { try { bgm.gain.gain.setTargetAtTime(0.0001, AC.currentTime, 0.2); } catch (e) { } }
+    var a = bgmElement ? bgmElement() : null;
+    if (a && !a.paused) a.pause();
   }
 
   window.BILI = { enter: enter, leave: leave };
@@ -3453,10 +3396,14 @@ async function tjRun(){
     setVsScore: function (a, b) { vs.p1 = Math.max(0, a); vs.p2 = Math.max(0, b); updateHud(); },
     setSoloTarget: function (n) { m.soloT = Math.max(0, n); m.soloDone = false; renderOpts(); updateHud(); },
     setBgm: function (i, on) {
-      bgm.idx = Math.max(0, Math.min(TRACKS.length - 1, i | 0));
-      bgm.on = on !== false; bgm.bar = 0;
-      if (AC) bgm.next = AC.currentTime + 0.3;
+      bgm.on = on !== false;
+      bgmTrack(Math.max(0, Math.min(BGM_SRC.length - 1, i | 0)));
       bgmApply();
+    },
+    bgmInfo: function () {
+      var a = bgmElement();
+      return a ? { src: a.getAttribute('src'), idx: bgm.idx, on: bgm.on, paused: a.paused,
+                   volume: +a.volume.toFixed(3), ended: a.ended, time: +a.currentTime.toFixed(1) } : null;
     },
     resetMatch: function () { resetMatch(true); }
   };
