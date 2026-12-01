@@ -2358,7 +2358,7 @@ async function tjRun(){
     bRes.hidden = true; bSet.hidden = true;
     rack(); stopGaugeTone(); power = 0; setStage('aim');
     updateHud();
-    toast(mode === 'vs' ? ('2인 — 1P 흰공 수지 ' + m.p1t + ' · 2P 노란공 수지 ' + m.p2t + ' (남은 점수 ' + m.p1t + '부터 시작)') : (m.soloT > 0 ? ('연습 — 수지 ' + m.soloT + '에서 시작, 0까지 차감') : '목표 없이 자유 연습'), 1700);
+    toast(mode === 'vs' ? ('2인 — 1P 흰공 수지 ' + m.p1t + ' · 2P 노란공 수지 ' + m.p2t) : (m.soloT > 0 ? ('연습 — 수지 ' + m.soloT + '에서 시작, 0까지 차감') : '목표 없이 자유 연습'), 1700);
   }
 
   /* solo target reached: the same result card, with the practice numbers */
@@ -2826,7 +2826,13 @@ async function tjRun(){
     var a = Math.min(1, (toastUntil - now) / 300);
     cx.save(); cx.globalAlpha = a;
     cx.font = 'bold 12px system-ui,sans-serif';
-    var w = cx.measureText(toastTxt).width + 20;
+    var maxW = view.cssW - 10, fs = 12;
+    var tw = cx.measureText(toastTxt).width;
+    while (tw + 20 > maxW && fs > 8.5) {          /* 긴 안내문은 글자를 줄여 표 밖으로 넘지 않게 */
+      fs -= 0.5; cx.font = 'bold ' + fs + 'px system-ui,sans-serif';
+      tw = cx.measureText(toastTxt).width;
+    }
+    var w = Math.min(maxW, tw + 20);
     var x = view.cssW / 2 - w / 2, y = 10;
     rrect(cx, x, y, w, 24, 12);
     cx.fillStyle = 'rgba(10,14,22,.82)'; cx.fill();
