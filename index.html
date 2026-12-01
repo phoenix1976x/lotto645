@@ -1481,7 +1481,7 @@ async function tjRun(){
   var MAXV = 4.4;                     /* full power cue speed m/s */
   var SUB = 10;                       /* sub-steps per frame */
   var POW_PERIOD = 1.6;               /* gauge up+down seconds at speed 1.0 */
-  var POW_SPEED = 0.70;               /* gauge sweep speed factor (0.70 = 30% slower) */
+  var POW_SPEED = 0.50;               /* gauge sweep speed factor (0.50 = half the original speed) */
 
   /* ---------- dom ---------- */
   var cx = cv.getContext('2d');
@@ -1512,7 +1512,7 @@ async function tjRun(){
   var aim = -Math.PI / 2;             /* radians, screen coords (y down) */
   var spin = { x: 0, y: 0 };          /* contact point, fraction of R (-0.5..0.5) */
   var elev = 0;                       /* cue elevation deg (mase) */
-  var power = 0, powPhase = 0, powLive = false;
+  var power = 0, powPhase = 0, powLive = false, powHold = 0;
   var shotActive = false;
   var score = 0, innings = 0, streak = 0, bestStreak = 0, shotCush = 0, hits = [];
   var mode = 'solo';                       /* solo | vs */
@@ -1794,6 +1794,7 @@ async function tjRun(){
     if (mode === 'vs' && m.over) { toast('경기 끝! 새 판을 눌러 시작하세요', 1400); return; }
     var p = Math.max(0.07, power);
     lastFirePower = p;
+    powHold = p;                      /* keep showing the chosen power until the balls stop */
     power = 0; powLive = false; stopGaugeTone();
     innings++; shotCush = 0; hits = []; shotActive = true;
     shootBall(cue, aim, p, spin.x, spin.y, elev);
@@ -1829,6 +1830,7 @@ async function tjRun(){
   function endShot() {
     if (!shotActive) return;
     shotActive = false;
+    powHold = 0; power = 0;           /* balls have stopped: clear the held gauge */
     var noHit = hits.length === 0;
     if (!scoredShot) {
       if (noHit) {
@@ -2351,6 +2353,7 @@ async function tjRun(){
   function drawPower(now) {
     var W = pw.w, H = pw.h;
     if (!W) return;
+    var vis = (shotActive && powHold > 0) ? powHold : power;   /* frozen at the chosen power while the balls roll */
     pwx.clearRect(0, 0, W, H);
     var right = 38;
     var trackW = W - right;
@@ -2358,8 +2361,8 @@ async function tjRun(){
     rrect(pwx, 1, y, trackW, h, h / 2);
     pwx.fillStyle = '#070a10'; pwx.fill();
     pwx.strokeStyle = 'rgba(255,255,255,.16)'; pwx.lineWidth = 1; pwx.stroke();
-    if (power > 0.005) {
-      var w = Math.max(h, trackW * power);
+    if (vis > 0.005) {
+      var w = Math.max(h, trackW * vis);
       pwx.save();
       rrect(pwx, 1, y, trackW, h, h / 2); pwx.clip();
       /* segment colour: green -> yellow -> red */
@@ -2385,13 +2388,13 @@ async function tjRun(){
     }
     /* coin */
     var rad = Math.min(11, h / 2 + 3.5);
-    pwx._cx = 1 + rad + (trackW - rad * 2) * power;
+    pwx._cx = 1 + rad + (trackW - rad * 2) * vis;
     coin(pwx, H / 2, rad, now, powLive);
     /* percent */
     pwx.font = 'bold 11px system-ui,sans-serif';
     pwx.fillStyle = powLive ? '#fff3c4' : '#ffd76a';
     pwx.textAlign = 'right'; pwx.textBaseline = 'middle';
-    pwx.fillText(Math.round(power * 100) + '%', W - 2, H / 2 + .5);
+    pwx.fillText(Math.round(vis * 100) + '%', W - 2, H / 2 + .5);
   }
 
   /* ---------- spin pad (enlarged cue ball) ---------- */
@@ -2810,7 +2813,7 @@ async function tjRun(){
         stage: stage, score: score, innings: innings, cushions: shotCush, streak: streak,
         aim: aim, spin: { x: spin.x, y: spin.y }, elev: elev, power: power, moving: shotActive,
         guideOn: guideOn, soundOn: soundOn, mode: mode, p1: vs.p1, p2: vs.p2, turn: vs.turn, winner: winner,
-        stick: { x: stick.x, y: stick.y, live: stick.live },
+        stick: { x: stick.x, y: stick.y, live: stick.live }, powHold: powHold,
         p1t: m.p1t, p2t: m.p2t, phase: m.phase, over: m.over, result: m.result, quick: m.quick, innings: innings,
         balls: balls.map(function (b) { return { kind: b.kind, x: b.x, y: b.y, vx: b.vx, vy: b.vy }; })
       };
