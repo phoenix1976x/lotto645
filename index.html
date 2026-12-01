@@ -332,7 +332,31 @@ body[data-tab="billiards"] #paneBill{height:100%}
 body[data-tab="billiards"] .bwrap{display:flex;flex-direction:column;gap:4px;height:calc(100vh - 92px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}
 @supports (height:100dvh){body[data-tab="billiards"] .bwrap{height:calc(100dvh - 92px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}}
 body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
-
+.bmid{display:flex;gap:4px;flex:1 1 auto;min-height:0;align-items:stretch}
+.bmid .bcv{flex:1 1 auto;min-width:0;min-height:0;overflow:hidden}
+.bside{flex:0 0 46px;width:46px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 7px;
+ background:linear-gradient(180deg,#18202c,#0a0e15 60%,#070a10);border:1px solid rgba(255,255,255,.1);border-radius:10px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 10px rgba(0,0,0,.45);overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.bside.info{justify-content:space-evenly}
+.bside.act{border-color:rgba(255,214,106,.7);box-shadow:0 0 12px rgba(255,200,80,.32),inset 0 1px 0 rgba(255,255,255,.07)}
+.bside .shd{display:flex;align-items:center;gap:3px;flex:none;line-height:1}
+.bside .sd{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:inset 0 -1px 1px rgba(0,0,0,.45)}
+.bside .sd.w{background:radial-gradient(circle at 35% 30%,#fff,#d8d2b8)}
+.bside .sd.y{background:radial-gradient(circle at 35% 30%,#ffe98a,#dda600)}
+.bside .sd[hidden]{display:none}
+.bside .snm{font-size:9px;font-weight:800;color:#a8bcd4;letter-spacing:-.03em;white-space:nowrap}
+.bside .abe{flex:1 1 auto;width:100%;min-height:24px;display:block}
+.bside .abe[hidden]{display:none}
+.bside .led{flex:none;width:100%;background:#04120b;border:1px solid rgba(110,255,175,.26);border-radius:5px;
+ padding:3px 1px 4px;text-align:center;font:800 10px/1.05 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8dffb8;
+ text-shadow:0 0 6px rgba(80,255,150,.85),0 0 1px rgba(180,255,210,.9);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.bside .led i{font-style:normal;font-size:8px;opacity:.72;letter-spacing:-.06em}
+.bside .scb{flex:none;font-size:7px;font-weight:900;color:#2a1600;background:linear-gradient(#ffe490,#efb32c);border-radius:5px;
+ padding:2px 3px;line-height:1;text-align:center;white-space:nowrap;animation:cbflick .9s ease-in-out infinite alternate}
+.bside .scb[hidden]{display:none}
+.bside .sln{flex:none;width:100%;text-align:center;font:700 7px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;
+ color:#7ce9a8;opacity:.92;text-shadow:0 0 5px rgba(80,255,150,.5);word-break:keep-all}
+@keyframes cbflick{from{box-shadow:0 0 0 rgba(255,200,80,0)}to{box-shadow:0 0 10px rgba(255,200,80,.95)}}
 .bwrap{color:#e8eef8;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
 .bhud{display:flex;align-items:center;gap:4px;height:24px;margin-bottom:0;flex:none}
 .bhud .it{display:flex;align-items:baseline;gap:2px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:7px;padding:1px 5px 2px;line-height:1.2;white-space:nowrap;flex:none}
@@ -343,6 +367,12 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bhud .it.active i{color:#4a3405}
 .bhud .it.active b{color:#221703}
 .bhud .it.p1 i{color:#7fd0ff}.bhud .it.p2 i{color:#ff9d8a}
+.bhud .it em{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;box-shadow:inset 0 -1px 1px rgba(0,0,0,.45)}
+.bhud .it em.cdw{background:radial-gradient(circle at 35% 30%,#fff,#ded7bd)}
+.bhud .it em.cdy{background:radial-gradient(circle at 35% 30%,#ffe98a,#dda600)}
+.bhud .it.active em.cdw,.bhud .it.active em.cdy{box-shadow:0 0 0 1px rgba(60,40,0,.45),inset 0 -1px 1px rgba(0,0,0,.3)}
+.bhud .cb{display:inline-flex;align-items:center;font-size:9px;font-weight:900;color:#2a1600;background:linear-gradient(#ffe490,#efb32c);border-radius:6px;padding:3px 5px;line-height:1;white-space:nowrap;flex:none;animation:cbflick .9s ease-in-out infinite alternate}
+@keyframes cbflick{from{box-shadow:0 0 0 rgba(255,200,80,0)}to{box-shadow:0 0 10px rgba(255,200,80,.95)}}
 .bhud .modes{margin-left:auto;display:flex;gap:3px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:2px}
 .bhud .mo{font:inherit;font-size:9px;font-weight:800;padding:2px 5px;border-radius:6px;border:0;background:transparent;color:#93a5c0;cursor:pointer;white-space:nowrap;line-height:1.3}
 .bhud .mo.on{background:linear-gradient(#ffe490,#efb32c);color:#231803}
@@ -371,7 +401,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .jgate{position:absolute;inset:0;border-radius:50%;pointer-events:none;
  background:radial-gradient(circle at 50% 36%,#44526b 0%,#28344a 46%,#151d2a 78%,#0b1018 100%);
  box-shadow:inset 0 4px 12px rgba(0,0,0,.8),inset 0 -2px 0 rgba(255,255,255,.07),0 7px 15px rgba(0,0,0,.6),0 0 0 2px rgba(255,214,106,.3),0 0 0 5px rgba(0,0,0,.35)}
-.jgate:before{content:'';position:absolute;inset:14px;border-radius:50%;border:2px dashed rgba(255,214,106,.42);box-shadow:inset 0 5px 12px rgba(0,0,0,.75)}
+.jgate:before{content:'';position:absolute;inset:14px;border-radius:50%;border:1.5px solid rgba(255,214,106,.16);box-shadow:inset 0 5px 12px rgba(0,0,0,.75)}
 .jgate:after{content:'';position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;
  background:radial-gradient(circle at 50% 32%,#151c28,#05070b 75%);box-shadow:inset 0 4px 9px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.05)}
 .jknob{position:relative;z-index:2;width:50px;height:50px;border-radius:50%;pointer-events:none;will-change:transform;
@@ -412,7 +442,8 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bsheet .presets{display:flex;gap:3px;flex-wrap:wrap;margin:0 0 8px 68px}
 .bsheet .stepper{display:flex;align-items:center;gap:4px;flex:1}
 .bsheet .stepper button{width:26px;height:22px;border-radius:7px;border:1px solid rgba(255,214,106,.45);background:rgba(255,214,106,.14);color:#ffe9a8;font:inherit;font-size:14px;font-weight:800;line-height:1;cursor:pointer;padding:0}
-.bsheet .stepper b{min-width:34px;text-align:center;font-size:15px;font-weight:900;color:#ffe27a;font-variant-numeric:tabular-nums}
+.bsheet .stepper b{min-width:38px;text-align:center;font-size:15px;font-weight:900;color:#ffe27a;font-variant-numeric:tabular-nums}
+.bsheet .sn{font-style:normal;font-size:10px;font-weight:800;color:#9fb2ca;flex:none;text-align:right;letter-spacing:-.02em}
 .bsheet .opts{display:flex;gap:3px;flex-wrap:wrap;flex:1}
 .bsheet .opts button{font:inherit;font-size:10px;font-weight:800;padding:3px 7px;border-radius:7px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#cfdcee;cursor:pointer;line-height:1.3}
 .bsheet .opts button.on{background:linear-gradient(#ffe490,#efb32c);border-color:#ffe08a;color:#221703}
@@ -424,6 +455,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bsheet .sh.rcard{text-align:center}
 .bsheet .rt{font-size:17px;font-weight:900;color:#ffe27a;margin:4px 0 6px;text-shadow:0 0 12px rgba(255,200,60,.5)}
 .bsheet .rs{font-size:22px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.bsheet .rsub{display:block;font-size:10.5px;font-weight:700;color:#9fb2ca;margin-top:5px;letter-spacing:-.01em}
 
 .bhome{font:inherit;font-size:10.5px;font-weight:800;padding:3px 8px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#dbe6f5;cursor:pointer;flex:none;line-height:1.2}
 .bhome:active{transform:translateY(1px)}
@@ -531,11 +563,12 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
   <div class="bhud" id="bHud">
     <button type="button" class="bhome" id="bHome">← 홈</button>
     <span class="it" id="hudScore"><i>점수</i><b id="bScore">0</b></span>
-    <span class="it p1" id="hudP1" hidden><i>1P</i><b id="bP1">0</b></span>
-    <span class="it p2" id="hudP2" hidden><i>2P</i><b id="bP2">0</b></span>
+    <span class="it p1" id="hudP1" hidden><i><em class="cdw"></em>1P</i><b id="bP1">0</b></span>
+    <span class="it p2" id="hudP2" hidden><i><em class="cdy"></em>2P</i><b id="bP2">0</b></span>
     <span class="it"><i>이닝</i><b id="bInn">0</b></span>
     <span class="it"><i>쿠션</i><b id="bCush">0</b></span>
     <span class="it" id="hudStreak"><i>연속</i><b id="bStreak">0</b></span>
+    <span class="cb" id="bCushBadge" hidden>🔥 쿠션 진입</span>
     <span class="modes" id="bModes" role="tablist" aria-label="게임 모드">
       <button type="button" class="mo on" data-m="solo" aria-selected="true">연습</button>
       <button type="button" class="mo" data-m="vs" aria-selected="false">2인</button>
@@ -548,21 +581,35 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
     <span class="st" id="stPow">③ 파워</span>
     <span class="chips">
       <button type="button" class="chip" id="bGuide" aria-pressed="true">가이드선 ON</button>
+      <button type="button" class="chip sm" id="bBgm" aria-pressed="true" aria-label="배경음악 켜기·끄기·다음 곡">♪1</button>
       <button type="button" class="chip sm" id="bSound" aria-pressed="true" aria-label="사운드 켜기·끄기">🔊</button>
       <button type="button" class="chip sm" id="bSetBtn" aria-label="수지·규칙 설정">⚙</button>
       <button type="button" class="chip sm" id="bReset" aria-label="새 배치">↺</button>
     </span>
   </div>
   <div class="bhint" id="bHint">1단계 조준 · <b>A</b> 누른 채 스틱=3배속 · <b>A</b>=진행 · <b>B</b>=취소</div>
-  <div class="bcv">
+  <div class="bmid">
+    <aside class="bside" id="bSideL" aria-label="1P 점수 현황판">
+      <div class="shd"><span class="sd w" id="slDot"></span><span class="snm" id="slName">1P</span></div>
+      <canvas class="abe" id="slAbe" aria-label="1P 주판 점수판"></canvas>
+      <div class="led" id="slLed">0<i>/100</i></div>
+      <div class="scb" id="slCush" hidden>🔥쿠션</div>
+    </aside>
+    <div class="bcv">
     <canvas id="bTable" width="280" height="520" aria-label="3구 당구대"></canvas>
     <div class="bsheet" id="bSet" hidden>
       <div class="sh">
         <div class="shh">수지 · 규칙 설정</div>
-        <div class="shr"><span>1P 수지</span><div class="stepper" data-p="1"><button type="button" class="smin" aria-label="1P 수지 1점 줄이기">−</button><b id="p1v">10</b><button type="button" class="splus" aria-label="1P 수지 1점 올리기">+</button></div></div>
-        <div class="presets" id="optP1"></div>
-        <div class="shr"><span>2P 수지</span><div class="stepper" data-p="2"><button type="button" class="smin" aria-label="2P 수지 1점 줄이기">−</button><b id="p2v">10</b><button type="button" class="splus" aria-label="2P 수지 1점 올리기">+</button></div></div>
-        <div class="presets" id="optP2"></div>
+        <div id="soloBlock">
+          <div class="shr"><span>연습 수지</span><div class="stepper" data-p="s"><button type="button" class="smin" aria-label="연습 수지 한 단계 내리기">−</button><b id="soloV">100</b><button type="button" class="splus" aria-label="연습 수지 한 단계 올리기">+</button></div><em class="sn" id="soloN">10점</em></div>
+          <div class="presets" id="optSolo"></div>
+        </div>
+        <div id="vsBlock">
+          <div class="shr"><span>1P 수지</span><div class="stepper" data-p="1"><button type="button" class="smin" aria-label="1P 수지 한 단계 내리기">−</button><b id="p1v">100</b><button type="button" class="splus" aria-label="1P 수지 한 단계 올리기">+</button></div><em class="sn" id="p1n">10점</em></div>
+          <div class="presets" id="optP1"></div>
+          <div class="shr"><span>2P 수지</span><div class="stepper" data-p="2"><button type="button" class="smin" aria-label="2P 수지 한 단계 내리기">−</button><b id="p2v">100</b><button type="button" class="splus" aria-label="2P 수지 한 단계 올리기">+</button></div><em class="sn" id="p2n">10점</em></div>
+          <div class="presets" id="optP2"></div>
+        </div>
         <div class="shr"><span>빠꾸 (-1점)</span><button type="button" class="tg on" id="bQuick" aria-pressed="true">ON</button></div>
         <div class="sf"><button type="button" id="bSetClose">닫기</button></div>
       </div>
@@ -574,6 +621,15 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
         <div class="sf"><button type="button" id="bResNew">새 판</button><button type="button" id="bResExt" hidden>1점 연장</button><button type="button" id="bResClose">계속 보기</button></div>
       </div>
     </div>
+    </div>
+    <aside class="bside" id="bSideR" aria-label="2P·기록 현황판">
+      <div class="shd"><span class="sd y" id="srDot"></span><span class="snm" id="srName">2P</span></div>
+      <canvas class="abe" id="srAbe" aria-label="2P 주판 점수판"></canvas>
+      <div class="led" id="srLed">0<i>/100</i></div>
+      <div class="scb" id="srCush" hidden>🔥쿠션</div>
+      <div class="sln" id="srL1"></div>
+      <div class="sln" id="srL2"></div>
+    </aside>
   </div>
   <div class="bdeck" id="bDeck">
     <div class="jack" id="bStick" role="application" aria-label="조이스틱 — 좌우로 밀면 조준 회전, 위아래로 밀면 큐각도, 당점 단계에서는 타점 이동">
@@ -1480,10 +1536,14 @@ async function tjRun(){
   var TBL = { W: 1.42, L: 2.84 };
   var R = TBL.W / 20;                 /* ball radius = tableW/20 (arcade size, 2x the old W/40) */
   var MASS = 0.2, INERT = 0.4 * MASS * R * R, GRAV = 9.81;
-  var MU_SLIDE = 0.2, MU_ROLL = 0.02, SPIN_DECAY = 0.9;
-  var CUSH_E = 0.76, CUSH_SPIN_K = 0.22, CUSH_SPIN_REV = -0.42;
+  /* cloth: sliding bites for the first fraction of a metre, then the ball rolls.
+     MU_ROLL below 0.02 is what lets a medium shot glide two table lengths. */
+  var MU_SLIDE = 0.16, MU_ROLL = 0.025, SPIN_DECAY = 0.45;
+  var CUSH_E = 0.92, CUSH_SPIN_K = 0.46, CUSH_SPIN_REV = -0.55, CUSH_GRIP = 0.88;
   var BB_E = 0.95, BB_MU = 0.05;
-  var MAXV = 4.4;                     /* full power cue speed m/s */
+  var MAXV = 6.5;                     /* full power cue speed m/s */
+  var SLIP_MIN = 0.0035;              /* contact-point slip below this = pure rolling */
+  var STILL = 0.0055;                 /* linear speed that counts as stopped (m/s) */
   var SUB = 10;                       /* sub-steps per frame */
   var POW_PERIOD = 1.6;               /* gauge up+down seconds at speed 1.0 */
   var POW_SPEED = 0.50;               /* gauge sweep speed factor (0.50 = half the original speed) */
@@ -1501,7 +1561,22 @@ async function tjRun(){
   var optP1 = document.getElementById('optP1'), optP2 = document.getElementById('optP2');
   var bQuick = document.getElementById('bQuick'), bResT = document.getElementById('bResT'), bResS = document.getElementById('bResS');
   var bResExt = document.getElementById('bResExt');
-  var TARGETS = [5, 8, 10, 15, 20, 30];
+  /* Korean club handicap (수지) ladder: the 수지 number is the handicap index and
+     the game is played to the matching number of points (수지 100 = 10점). */
+  var SUJI = [30, 50, 80, 100, 120, 150, 200, 250, 300, 400, 500];
+  /* 수지 is the target score itself: 수지 150 = the game is played to 150 points
+     (each successful 3-cushion shot is worth 10). */
+  function ptsOfSuji(s) { return s; }
+  function stepSuji(cur, dir, allowFree) {
+    if (!cur) return dir > 0 ? SUJI[0] : 0;              /* 0 = 무재한(연습) */
+    var i = SUJI.indexOf(cur);
+    if (i < 0) i = 3;
+    i += dir;
+    if (i < 0) return allowFree ? 0 : SUJI[0];
+    if (i > SUJI.length - 1) i = SUJI.length - 1;
+    return SUJI[i];
+  }
+  var TARGETS = [30, 50, 80, 100, 150, 200];        /* sheet presets (수지) */
   var elPow = document.getElementById('bPow'), pwx = elPow.getContext('2d');
   var pw = { w: 0, h: 26 };
   var elAim = document.getElementById('stAim'), elSpin = document.getElementById('stSpin'), elPowSt = document.getElementById('stPow');
@@ -1510,6 +1585,14 @@ async function tjRun(){
   var elBA = document.getElementById('bA'), elBB = document.getElementById('bB');
   var elDeck = document.getElementById('bDeck');
   var elHint = document.getElementById('bHint');
+  var elSideL = document.getElementById('bSideL'), elSideR = document.getElementById('bSideR');
+  var elSlDot = document.getElementById('slDot'), elSlName = document.getElementById('slName');
+  var elSlAbe = document.getElementById('slAbe'), elSlLed = document.getElementById('slLed');
+  var elSlCush = document.getElementById('slCush');
+  var elSrDot = document.getElementById('srDot'), elSrName = document.getElementById('srName');
+  var elSrAbe = document.getElementById('srAbe'), elSrLed = document.getElementById('srLed');
+  var elSrCush = document.getElementById('srCush'), elSrL1 = document.getElementById('srL1'), elSrL2 = document.getElementById('srL2');
+  var elCushBadge = document.getElementById('bCushBadge');
   var spinCv = document.getElementById('bSpin'), spx = spinCv.getContext('2d');
 
   /* ---------- state ---------- */
@@ -1523,8 +1606,9 @@ async function tjRun(){
   var score = 0, innings = 0, streak = 0, bestStreak = 0, shotCush = 0, hits = [];
   var mode = 'solo';                       /* solo | vs */
   var vs = { turn: 1, p1: 0, p2: 0 };
-  var m = { p1t: 10, p2t: 10, phase: 'play', quick: true, over: false, result: '' };
-  var scoredShot = false, winner = 0;
+  var m = { p1t: 100, p2t: 100, phase: 'play', quick: true, over: false, result: '', soloT: 100, soloDone: false, p1s: 100, p2s: 100, soloS: 100 };
+  var scoredShot = false, winner = 0, misses = 0;
+  var lastCush = 0, lastHits = 0;
   var guideOn = true, soundOn = true;
   var fx = [], toastTxt = '', toastUntil = 0;
   var lastFirePower = 0.55;
@@ -1535,30 +1619,71 @@ async function tjRun(){
   /* ---------- balls ---------- */
   function mkBall(x, y, kind) { return { x: x, y: y, vx: 0, vy: 0, wx: 0, wy: 0, wz: 0, kind: kind }; }
 
-  /* official 3C serve: red #1 on the foot spot, red #2 on the head spot,
-     cue ball on one of the side spots (18.25 cm beside the head spot) */
+  /* 3C setup.  Solo: white cue + two reds.  Two players: a white ball for 1P,
+     a yellow ball for 2P and one shared red - the striker is whichever cue ball
+     belongs to the player on turn, the other two balls are the objects. */
   var SIDE_SPOT = 0.1825;
+  function cueBallOf(turn) {
+    if (mode !== 'vs') return balls[0];
+    return balls[turn === 2 ? 1 : 0];
+  }
+  function aimCueAtNearest() {
+    var t = null, best = 1e9;
+    for (var i = 0; i < balls.length; i++) {
+      var b = balls[i];
+      if (b === cue) continue;
+      var d = (b.x - cue.x) * (b.x - cue.x) + (b.y - cue.y) * (b.y - cue.y);
+      if (d < best) { best = d; t = b; }
+    }
+    if (t) aim = Math.atan2(t.y - cue.y, t.x - cue.x);
+  }
   function rack() {
-    var side = Math.random() < 0.5 ? -1 : 1;
-    var redFoot = mkBall(TBL.W * 0.5, TBL.L * 0.25, 1);      /* foot spot = 제1적구 */
-    var redHead = mkBall(TBL.W * 0.5, TBL.L * 0.75, 2);      /* head spot */
-    cue = mkBall(TBL.W * 0.5 + side * SIDE_SPOT, TBL.L * 0.75, 0);
-    reds = [redFoot, redHead];
-    balls = [cue, redFoot, redHead];
     shotActive = false; shotCush = 0; hits = [];
+    if (mode === 'vs') {
+      balls = [
+        mkBall(TBL.W * 0.5 - SIDE_SPOT, TBL.L * 0.75, 0),      /* 1P white */
+        mkBall(TBL.W * 0.5 + SIDE_SPOT, TBL.L * 0.75, 3),      /* 2P yellow */
+        mkBall(TBL.W * 0.5, TBL.L * 0.25, 1)                   /* shared red */
+      ];
+    } else {
+      var side = Math.random() < 0.5 ? -1 : 1;
+      balls = [
+        mkBall(TBL.W * 0.5 + side * SIDE_SPOT, TBL.L * 0.75, 0),  /* cue */
+        mkBall(TBL.W * 0.5, TBL.L * 0.25, 1),                     /* foot spot */
+        mkBall(TBL.W * 0.5, TBL.L * 0.75, 1)                      /* head spot */
+      ];
+    }
+    cue = cueBallOf(vs.turn);
+    reds = balls.slice(1);
     spin.x = 0; spin.y = 0; elev = 0;
-    aim = Math.atan2(redFoot.y - cue.y, redFoot.x - cue.x);
+    aim = Math.atan2(balls[mode === 'vs' ? 2 : 1].y - cue.y, balls[mode === 'vs' ? 2 : 1].x - cue.x);
     guideDirty = true;
     syncSpinPad();
   }
+  /* turn change: the other player's cue ball becomes the striker */
+  function switchCue() {
+    cue = cueBallOf(vs.turn);
+    spin.x = 0; spin.y = 0; elev = 0;
+    aimCueAtNearest();
+    syncSpinPad(); guideDirty = true;
+  }
 
   /* ---------- audio ---------- */
-  var AC = null, noiseBuf = null, gOsc = null, gGain = null, gLp = null;
+  var AC = null, noiseBuf = null, gOsc = null, gGain = null, gLp = null, master = null;
+  var lastBallHit = -1, lastBallLv = 0, lastCushHit = -1;
+  function out() { return master || (AC && AC.destination); }
   function initAudio() {
     if (AC) return AC;
     var C = window.AudioContext || window.webkitAudioContext;
     if (!C) return null;
     try { AC = new C(); } catch (e) { return null; }
+    /* one shared soft limiter: a break of three balls at full power stacks a lot
+       of voices at once, and the phone speaker must not clip */
+    master = AC.createGain(); master.gain.value = 0.88;
+    var comp = AC.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 12; comp.ratio.value = 9;
+    comp.attack.value = 0.003; comp.release.value = 0.12;
+    master.connect(comp); comp.connect(AC.destination);
     var len = Math.floor(AC.sampleRate * 0.3), i;
     noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
     var d = noiseBuf.getChannelData(0);
@@ -1568,6 +1693,7 @@ async function tjRun(){
   function ensureAudio() {
     var a = initAudio();
     if (a && a.state === 'suspended') { try { a.resume(); } catch (e) { } }
+    if (a && typeof bgmApply === 'function') bgmApply();
     return a;
   }
   function sfxQuick() {
@@ -1585,60 +1711,187 @@ async function tjRun(){
   function sfxWin() {
     [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, i * 0.1, .22, .13); });
   }
+  /* cue tip on phenolic: a short springy "톡" - bright noise attack + quick
+     pitch-drop body, louder and harder the more power is put into the shot */
   function sfxCue(p) {
     if (!soundOn) return; var a = ensureAudio(); if (!a) return;
-    var t = a.currentTime;
+    var t = a.currentTime, q = Math.min(1, Math.max(0.08, p));
+    var n = a.createBufferSource(); n.buffer = noiseBuf;
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 1500 + 1500 * q; bp.Q.value = 1.1;
+    var ng = a.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.09 + 0.21 * q, t + 0.0015);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.012 + 0.01 * q);
+    n.connect(bp).connect(ng).connect(out()); n.start(t); n.stop(t + 0.05);
     var o = a.createOscillator(), g = a.createGain();
     o.type = 'triangle';
-    o.frequency.setValueAtTime(170 + 60 * p, t);
-    o.frequency.exponentialRampToValueAtTime(72, t + 0.1);
+    o.frequency.setValueAtTime(300 + 160 * q, t);
+    o.frequency.exponentialRampToValueAtTime(105, t + 0.055);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.18 + 0.4 * p, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.17);
-    var n = a.createBufferSource(); n.buffer = noiseBuf;
-    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2500; bp.Q.value = 1.1;
-    var ng = a.createGain();
-    ng.gain.setValueAtTime(0.1 + 0.22 * p, t);
-    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-    n.connect(bp).connect(ng).connect(a.destination); n.start(t); n.stop(t + 0.06);
+    g.gain.exponentialRampToValueAtTime(0.05 + 0.17 * q, t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08 + 0.04 * q);
+    o.connect(g).connect(out()); o.start(t); o.stop(t + 0.16);
   }
+  /* phenolic ball on phenolic ball: a clean, hard, bright "딱!" - no low end at
+     all, just a 6 ms high-passed clack and two short metal-bright partials */
   function sfxBall(s) {
     if (!soundOn) return; var a = ensureAudio(); if (!a) return;
-    var t = a.currentTime, v = Math.min(1, Math.max(0.06, s / 2.4));
-    var o = a.createOscillator(), g = a.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(1750 + 520 * v, t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.04 + 0.3 * v, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.07);
-    var o2 = a.createOscillator(), g2 = a.createGain();
-    o2.type = 'triangle';
-    o2.frequency.setValueAtTime(3150 + 700 * v, t);
-    g2.gain.setValueAtTime(0.0001, t);
-    g2.gain.exponentialRampToValueAtTime(0.03 + 0.14 * v, t + 0.003);
-    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
-    o2.connect(g2).connect(a.destination); o2.start(t); o2.stop(t + 0.045);
+    var t = a.currentTime;
+    var v = Math.min(1, Math.max(0.06, s / 3.2));
+    if (t - lastBallHit < 0.022 && v < lastBallLv * 1.25) return;   /* keep one clean click per cluster */
+    lastBallHit = t; lastBallLv = v;
+    var n = a.createBufferSource(); n.buffer = noiseBuf;
+    var hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 4300; bp.Q.value = 0.8;
+    var ng = a.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.06 + 0.24 * v, t + 0.001);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.012 + 0.006 * v);
+    n.connect(hp).connect(bp).connect(ng).connect(out()); n.start(t); n.stop(t + 0.04);
+    [[2380, 0.10], [3560, 0.055], [4980, 0.026]].forEach(function (p) {
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(p[0] * (0.985 + 0.03 * v), t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(p[1] * (0.35 + 0.7 * v), t + 0.0015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05 + 0.05 * v);
+      o.connect(g).connect(out()); o.start(t); o.stop(t + 0.15);
+    });
   }
+  /* cushion and wooden rail swallowing the impact: a heavy low "툭" */
   function sfxCushion(s) {
     if (!soundOn) return; var a = ensureAudio(); if (!a) return;
-    var t = a.currentTime, v = Math.min(1, Math.max(0.05, s / 2.2));
+    var t = a.currentTime;
+    var v = Math.min(1, Math.max(0.05, s / 2.6));
+    if (t - lastCushHit < 0.05) return;               /* one thud per rail contact burst */
+    lastCushHit = t;
     var o = a.createOscillator(), g = a.createGain();
+    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 240; lp.Q.value = 0.9;
     o.type = 'sine';
-    o.frequency.setValueAtTime(165, t);
-    o.frequency.exponentialRampToValueAtTime(95, t + 0.09);
+    o.frequency.setValueAtTime(190, t);
+    o.frequency.exponentialRampToValueAtTime(118, t + 0.09);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.05 + 0.22 * v, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.14);
+    g.gain.exponentialRampToValueAtTime(0.09 + 0.25 * v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.10 + 0.06 * v);
+    o.connect(lp).connect(g).connect(out()); o.start(t); o.stop(t + 0.24);
     var n = a.createBufferSource(); n.buffer = noiseBuf;
-    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+    var nlp = a.createBiquadFilter(); nlp.type = 'lowpass'; nlp.frequency.value = 180;
     var ng = a.createGain();
-    ng.gain.setValueAtTime(0.04 + 0.12 * v, t);
-    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-    n.connect(lp).connect(ng).connect(a.destination); n.start(t); n.stop(t + 0.08);
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.04 + 0.13 * v, t + 0.004);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.055 + 0.02 * v);
+    n.connect(nlp).connect(ng).connect(out()); n.start(t); n.stop(t + 0.1);
   }
+  /* ---------- room music: three quiet lounge / bossa loops ---------- */
+  var TRACKS = [
+    { name: '라운지', bpm: 66, chords: [[60, 64, 67, 71], [57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65]],
+      bass: [36, 33, 38, 31], shaker: false },
+    { name: '보사노바', bpm: 84, chords: [[53, 57, 60, 64], [50, 53, 57, 60], [55, 58, 62, 65], [48, 52, 55, 58]],
+      bass: [29, 26, 31, 24], shaker: true },
+    { name: '브리즈', bpm: 94, chords: [[60, 64, 67, 74], [57, 60, 64, 71], [53, 57, 60, 67], [55, 59, 62, 69]],
+      bass: [36, 33, 29, 31], shaker: true }
+  ];
+  var bgm = { on: true, idx: 0, bar: 0, next: 0, timer: null, gain: null };
+  var elBgm = document.getElementById('bBgm');
+  function mtof(mm) { return 440 * Math.pow(2, (mm - 69) / 12); }
+  function bgmBus(a) {
+    if (!bgm.gain) {
+      bgm.gain = a.createGain(); bgm.gain.gain.value = 0.0001;
+      bgm.gain.connect(out());
+    }
+    return bgm.gain;
+  }
+  function epNote(a, bus, midi, t, dur, vol) {
+    var f = mtof(midi);
+    var lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1750; lp.Q.value = 0.5;
+    var g = a.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.035);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    lp.connect(g); g.connect(bus);
+    var o1 = a.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
+    var o2 = a.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2.004;
+    var g2 = a.createGain(); g2.gain.value = 0.22;
+    o1.connect(lp); o2.connect(g2); g2.connect(lp);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+  function bassNote(a, bus, midi, t, dur, vol) {
+    var o = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
+    o.type = 'sine'; o.frequency.value = mtof(midi);
+    lp.type = 'lowpass'; lp.frequency.value = 320; lp.Q.value = 0.4;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(bus);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function brush(a, bus, t, vol) {
+    var n = a.createBufferSource(); n.buffer = noiseBuf;
+    var hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
+    var g = a.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    n.connect(hp); hp.connect(g); g.connect(bus);
+    n.start(t); n.stop(t + 0.12);
+  }
+  function bgmBar(a, t, tr) {
+    var beat = 60 / tr.bpm;
+    var bus = bgmBus(a);
+    var ch = tr.chords[bgm.bar % tr.chords.length];
+    var root = tr.bass[bgm.bar % tr.bass.length];
+    var pat = [0, 2, 1, 3, 2, 1, 0, 2];
+    for (var i = 0; i < pat.length; i++) {
+      var tt = t + beat * i * 0.5;
+      epNote(a, bus, ch[pat[i]], tt, 0.85 + Math.random() * 0.5, (i % 2 ? 0.028 : 0.042));
+    }
+    epNote(a, bus, ch[0] + 12, t + beat * 1.5, 1.1, 0.022);
+    bassNote(a, bus, root, t, beat * 1.7, 0.085);
+    bassNote(a, bus, root + 7, t + beat * 2, beat * 1.2, 0.055);
+    if (tr.shaker) {
+      for (var s2 = 0; s2 < 8; s2++) brush(a, bus, t + beat * s2 / 2 + (s2 % 2 ? 0.02 : 0), s2 % 2 ? 0.02 : 0.012);
+    }
+  }
+  function bgmTick() {
+    var a = AC;
+    if (!a || !bgm.on || !soundOn || !running) return;
+    var now = a.currentTime;
+    if (bgm.next < now) bgm.next = now + 0.1;
+    var guard = 0;
+    while (bgm.next < now + 0.9 && guard++ < 4) {
+      var tr = TRACKS[bgm.idx];
+      bgmBar(a, bgm.next, tr);
+      bgm.next += (60 / tr.bpm) * 4;
+      bgm.bar++;
+      if (bgm.bar >= tr.chords.length * 4) {
+        bgm.bar = 0;
+        bgm.idx = (bgm.idx + 1) % TRACKS.length;
+        updateBgmChip();
+      }
+    }
+  }
+  function updateBgmChip() {
+    if (!elBgm) return;
+    elBgm.textContent = bgm.on ? ('♪' + (bgm.idx + 1)) : '♪';
+    elBgm.setAttribute('aria-pressed', bgm.on ? 'true' : 'false');
+  }
+  function bgmApply() {
+    var a = AC;
+    if (!a) return;
+    var bus = bgmBus(a);
+    var t = a.currentTime;
+    bus.gain.cancelScheduledValues(t);
+    bus.gain.setTargetAtTime((bgm.on && soundOn) ? 0.55 : 0.0001, t, 0.3);
+    if (bgm.on && soundOn && running) {
+      if (!bgm.timer) { bgm.next = t + 0.25; bgm.timer = setInterval(bgmTick, 220); bgmTick(); }
+    } else if (bgm.timer) {
+      clearInterval(bgm.timer); bgm.timer = null;
+    }
+    updateBgmChip();
+  }
+
   function tone(freq, t0, dur, vol, type) {
     if (!soundOn) return; var a = ensureAudio(); if (!a) return;
     var t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
@@ -1646,7 +1899,7 @@ async function tjRun(){
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.03);
+    o.connect(g).connect(out()); o.start(t); o.stop(t + dur + 0.03);
   }
   function sfxScore() { tone(523, 0, .12, .12); tone(659, .09, .12, .12); tone(784, .18, .14, .13); tone(1046, .3, .26, .14); }
   function sfxMiss() { tone(330, 0, .12, .09, 'triangle'); tone(247, .1, .18, .09, 'triangle'); }
@@ -1658,7 +1911,7 @@ async function tjRun(){
     gOsc.type = 'sawtooth'; gOsc.frequency.value = 220;
     gLp.type = 'lowpass'; gLp.frequency.value = 2100;
     gGain.gain.value = 0.0001;
-    gOsc.connect(gLp).connect(gGain).connect(a.destination);
+    gOsc.connect(gLp).connect(gGain).connect(out());
     gOsc.start();
   }
   function updateGaugeTone(p) {
@@ -1688,23 +1941,34 @@ async function tjRun(){
     var ux = b.vx - R * b.wy;
     var uy = b.vy + R * b.wx;
     var un = Math.sqrt(ux * ux + uy * uy);
-    if (un > 0.008) {
+    if (un > SLIP_MIN) {
+      /* sliding: cloth friction drags the contact point, which spins the ball up
+         (or, with back spin, sends it back the other way) until it rolls.  The
+         impulse is capped at the amount that exactly kills the slip (un/3.5,
+         because the same impulse also spins the ball) - uncapped it overshoots
+         and the ball chatters in a slip loop instead of starting to roll. */
       var f = MU_SLIDE * GRAV;
-      var dx = -ux / un * f * dt, dy = -uy / un * f * dt;
-      if (Math.sqrt(dx * dx + dy * dy) > un) { dx = -ux; dy = -uy; }
+      var need = un / 3.5;
+      var dv = f * dt;
+      if (dv > need) dv = need;
+      var dx = -ux / un * dv, dy = -uy / un * dv;
       b.vx += dx; b.vy += dy;
       b.wx += (R * dy * MASS) / INERT;
       b.wy += (-R * dx * MASS) / INERT;
     } else {
+      /* rolling: only rolling resistance, so the glide fades evenly and the ball
+         creeps to a gentle stop instead of cutting out */
       var v = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-      if (v > 1e-4) {
+      if (v > 1e-5) {
         var dec = MU_ROLL * GRAV * dt;
-        var k = Math.max(0, v - dec) / v;
-        b.vx *= k; b.vy *= k;
-        if (v - dec <= 0) { b.vx = 0; b.vy = 0; }
-        b.wx = -b.vy / R; b.wy = b.vx / R;
+        if (v < 0.12) dec *= 2.6;        /* the last few centimetres settle, no long crawl */
+        if (v - dec <= STILL) { b.vx = 0; b.vy = 0; b.wx = 0; b.wy = 0; }
+        else {
+          var k = (v - dec) / v;
+          b.vx *= k; b.vy *= k;
+          b.wx = -b.vy / R; b.wy = b.vx / R;
+        }
       } else { b.vx = 0; b.vy = 0; b.wx = 0; b.wy = 0; }
-      if (Math.abs(b.vx) + Math.abs(b.vy) < 0.02) { b.vx = 0; b.vy = 0; }
     }
     b.wz *= Math.exp(-SPIN_DECAY * dt);
     b.x += b.vx * dt; b.y += b.vy * dt;
@@ -1735,8 +1999,8 @@ async function tjRun(){
     b.wz -= R * MASS * jt / INERT;
     if (!silent) { sfxBall(sp); }
     if (shotActive) {
-      if (a === cue && b.kind > 0) cueHitRed(b);
-      else if (b === cue && a.kind > 0) cueHitRed(a);
+      if (a === cue) cueHit(b);
+      else if (b === cue) cueHit(a);
     }
   }
 
@@ -1745,25 +2009,37 @@ async function tjRun(){
     if (vn >= 0) return;
     var tx = -ny, ty = nx;
     var vt = b.vx * tx + b.vy * ty;
-    var surfT = vt - R * b.wz;
-    var speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-    var cap = 0.3 * speed + 0.05;
-    var dvt = -CUSH_SPIN_K * surfT;
+    /* English: the rubber grips the contact point, so running side spin opens the
+       rebound and reverse side spin closes it (3-cushion feel).  Only the side
+       spin feeds this; a plain rolling ball keeps its tangential speed. */
+    var cap = 0.34 * Math.abs(vn) + 0.06;
+    var dvt = CUSH_SPIN_K * R * b.wz;
     if (dvt > cap) dvt = cap; else if (dvt < -cap) dvt = -cap;
-    b.vx += dvt * tx; b.vy += dvt * ty;
+    vt += dvt;
     b.wz *= CUSH_SPIN_REV;
-    b.vx += (-(1 + CUSH_E) * vn) * nx;
-    b.vy += (-(1 + CUSH_E) * vn) * ny;
+    /* the rail re-seats top/back spin as roll in the new direction.  Without
+       this the ball lands in a long slide after every cushion and dies. */
+    var voutN = -CUSH_E * vn;
+    var vx2 = vt * tx + voutN * nx, vy2 = vt * ty + voutN * ny;
+    var g = CUSH_GRIP;
+    b.wx = b.wx * (1 - g) - (vy2 / R) * g;
+    b.wy = b.wy * (1 - g) + (vx2 / R) * g;
+    b.vx = vx2; b.vy = vy2;
     if (!silent) sfxCushion(Math.abs(vn));
     if (shotActive && b === cue) shotCush++;
   }
 
   function walls(b) {
-    var W = TBL.W, L = TBL.L;
-    if (b.x > W - R) { b.x = 2 * (W - R) - b.x; cushionContact(b, -1, 0); }
-    if (b.x < R) { b.x = 2 * R - b.x; cushionContact(b, 1, 0); }
-    if (b.y > L - R) { b.y = 2 * (L - R) - b.y; cushionContact(b, 0, -1); }
-    if (b.y < R) { b.y = 2 * R - b.y; cushionContact(b, 0, 1); }
+    var W = TBL.W, L = TBL.L, hit = false;
+    if (b.x > W - R) { b.x = 2 * (W - R) - b.x; cushionContact(b, -1, 0); hit = true; }
+    if (b.x < R) { b.x = 2 * R - b.x; cushionContact(b, 1, 0); hit = true; }
+    if (b.y > L - R) { b.y = 2 * (L - R) - b.y; cushionContact(b, 0, -1); hit = true; }
+    if (b.y < R) { b.y = 2 * R - b.y; cushionContact(b, 0, 1); hit = true; }
+    /* a ball pinned on the rail with spin left in it would keep "moving" for ever:
+       the rail eats the little push the spin gives it, so let it settle here */
+    if (hit && b.vx * b.vx + b.vy * b.vy < STILL * STILL * 16) {
+      b.wx = 0; b.wy = 0; b.wz = 0;
+    }
   }
 
   function stepWorld(dt) {
@@ -1773,10 +2049,30 @@ async function tjRun(){
     for (i = 0; i < balls.length; i++) walls(balls[i]);
   }
 
+  function linearMoving() {
+    for (var i = 0; i < balls.length; i++) {
+      var b = balls[i];
+      if (b.vx * b.vx + b.vy * b.vy > STILL * STILL) return true;
+    }
+    return false;
+  }
+  /* safety net: a ball that sits still while spinning (wedged against a ball or
+     rail) must not keep the shot alive for ever */
+  var stillT = 0;
+  function settleIfDone(dt) {
+    if (linearMoving()) { stillT = 0; return false; }
+    stillT += dt;
+    if (stillT > 0.45) { endShot(); return true; }
+    return false;
+  }
+
   function moving() {
     for (var i = 0; i < balls.length; i++) {
       var b = balls[i];
-      if (b.vx * b.vx + b.vy * b.vy > 0.0004) return true;
+      if (b.vx * b.vx + b.vy * b.vy > STILL * STILL) return true;
+      /* a ball can sit dead still and still be spinning: follow/draw is not over
+         until that slip has burned off, otherwise the shot ends mid-draw */
+      if (Math.sqrt(b.wx * b.wx + b.wy * b.wy) * R > 0.06) return true;
     }
     return false;
   }
@@ -1802,7 +2098,7 @@ async function tjRun(){
     lastFirePower = p;
     powHold = p;                      /* keep showing the chosen power until the balls stop */
     power = 0; powLive = false; stopGaugeTone();
-    innings++; shotCush = 0; hits = []; shotActive = true;
+    innings++; shotCush = 0; hits = []; shotActive = true; stillT = 0;
     shootBall(cue, aim, p, spin.x, spin.y, elev);
     sfxCue(p);
     setStage('aim');
@@ -1810,23 +2106,52 @@ async function tjRun(){
     guideDirty = true;
   }
 
-  function cueHitRed(red) {
-    if (hits.indexOf(red) >= 0) return;
-    hits.push(red);
+  /* every hole is worth 10 - the Korean club count, and the 수지 is the target
+     score itself (수지 150 = the game goes to 150). */
+  var SCORE_STEP = 10;
+  function myScore() { return mode === 'vs' ? (vs.turn === 1 ? vs.p1 : vs.p2) : score; }
+  function myTarget() { return mode === 'vs' ? (vs.turn === 1 ? m.p1t : m.p2t) : m.soloT; }
+  function myName() { return mode === 'vs' ? (vs.turn + 'P') : ''; }
+  function say(txt, ms) { toast(txt, ms || 1700); }
+
+  function cueHit(obj) {
+    if (hits.indexOf(obj) >= 0) return;
+    hits.push(obj);
     if (hits.length === 2) {
       if (shotCush >= 3) {
         scoredShot = true;
-        if (mode === 'vs') { if (vs.turn === 1) vs.p1++; else vs.p2++; }
-        else score++;
+        var mineBefore = myScore();
+        var otherBefore = mode === 'vs' ? (vs.turn === 1 ? vs.p2 : vs.p1) : 0;
+        if (mode === 'vs') { if (vs.turn === 1) vs.p1 += SCORE_STEP; else vs.p2 += SCORE_STEP; }
+        else score += SCORE_STEP;
         streak++; if (streak > bestStreak) bestStreak = streak;
-        popup(red.x, red.y, '+1 득점!', '#ffe27a');
-        toast('🎉 3쿠션 득점! 쿠션 ' + shotCush + '회' + (mode === 'vs' ? ' — ' + vs.turn + 'P 계속' : ''), 1600);
+        popup(obj.x, obj.y, '+' + SCORE_STEP + ' 득점!', '#ffe27a');
         sfxScore();
         flashUntil = performance.now() + 420;
         updateHud();
+        /* 홀인원 방송 멘트: 쿠션 수, 연속, 역전을 한 줄로 */
+        var line;
+        if (shotCush >= 5) line = '🎯 ' + shotCush + '쿠션 대회전!';
+        else if (shotCush === 4) line = '🎯 대회전 예술구!';
+        else if (streak >= 4) line = '🔥 하이런 ' + streak + '연타!';
+        else if (streak === 3) line = '🔥 하이런 3연타!';
+        else if (streak === 2) line = '나이스 샷! 2연속';
+        else if (mineBefore === 0) line = '첫 득점! 좋은 출발';
+        else line = '🎉 3쿠션 득점!';
+        if (mode === 'vs' && mineBefore + SCORE_STEP > otherBefore && mineBefore <= otherBefore) {
+          line = '⚡ 역전! ' + line;
+        }
+        say(line + '  +' + SCORE_STEP, 1900);
+        /* 10 points left on the 수지: the last-cushion call */
+        if (myTarget() > 0 && myTarget() - myScore() === SCORE_STEP) {
+          var nm = myName();
+          setTimeout(function () {
+            say(nm ? (nm + ' 쿠션 진입! 🔥') : '🔥 마지막 쿠션 진입!', 2200);
+          }, 1750);
+        }
       } else {
         streak = 0;
-        toast('아깝다! 쿠션 ' + shotCush + '회 (3회 필요)', 1500);
+        toast('아깝다! 쿠션 ' + shotCush + '회 (3회 필요) — 한 끗 차이', 1600);
         sfxMiss();
       }
       updateHud();
@@ -1842,37 +2167,49 @@ async function tjRun(){
       if (noHit) {
         if (m.quick) {
           penalty();
-          toast('빠꾸! -1점' + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : ''), 1800);
+          toast('앗! 빠꾸 -' + SCORE_STEP + '점' + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : ''), 1900);
           sfxQuick();
         } else {
           toast('노히트 — 미스', 1500);
           sfxMiss();
         }
       } else {
-        toast('한 개만 맞혔어요 — 미스', 1500);
+        toast('아깝다! 한 끗 차이 — 공 1개만 맞혔어요', 1600);
         sfxMiss();
       }
       streak = 0;
     }
+    lastCush = shotCush; lastHits = hits.length;
     updateHud();
     guideDirty = true;
     if (mode === 'vs') afterShotVs();
+    if (mode === 'solo') {
+      if (!scoredShot) misses++;
+      if (!m.soloDone && m.soloT > 0 && score >= m.soloT) {
+        m.soloDone = true;
+        sfxWin();
+        setTimeout(function () { if (running && mode === 'solo') showSoloWin(); }, 750);
+      }
+    }
     scoredShot = false;
     /* settle micro-drift so balls are truly at rest */
     for (var i = 0; i < balls.length; i++) {
-      if (balls[i].vx * balls[i].vx + balls[i].vy * balls[i].vy < 0.0009) {
-        balls[i].vx = 0; balls[i].vy = 0;
-      }
+      var b = balls[i];
+      if (b.vx * b.vx + b.vy * b.vy < STILL * STILL * 9) { b.vx = 0; b.vy = 0; }
+      b.wx = 0; b.wy = 0; b.wz = 0;
     }
+    /* a new turn starts from a clean cue ball: contact point back to dead centre */
+    spin.x = 0; spin.y = 0; elev = 0;
+    syncSpinPad();
   }
 
   /* 빠꾸: cue ball hit no object ball -> one point off (never below 0) */
   function penalty() {
     if (mode === 'vs') {
-      if (vs.turn === 1) vs.p1 = Math.max(0, vs.p1 - 1);
-      else vs.p2 = Math.max(0, vs.p2 - 1);
+      if (vs.turn === 1) vs.p1 = Math.max(0, vs.p1 - SCORE_STEP);
+      else vs.p2 = Math.max(0, vs.p2 - SCORE_STEP);
     } else {
-      score = Math.max(0, score - 1);
+      score = Math.max(0, score - SCORE_STEP);
     }
   }
 
@@ -1897,12 +2234,13 @@ async function tjRun(){
     }
     if (m.phase === 'over') return;
     vs.turn = vs.turn === 1 ? 2 : 1;
+    switchCue();
     if (vs.turn === 2 && reached1) {
       m.phase = 'final';
       toast('2P 마지막 이닝(후구) — 수지 ' + m.p2t + '점에 도전!', 2600);
-      setTimeout(function () { if (running && !m.over) toast('2P 차례', 1200); }, 2700);
+      setTimeout(function () { if (running && !m.over) toast('2P 차례 — 노란공', 1400); }, 2700);
     } else {
-      setTimeout(function () { if (running && !m.over) toast(vs.turn + 'P 차례예요', 1200); }, 1400);
+      setTimeout(function () { if (running && !m.over) toast(vs.turn + 'P 차례 — ' + (vs.turn === 1 ? '흰공' : '노란공'), 1400); }, 1400);
     }
     updateHud();
   }
@@ -1910,9 +2248,12 @@ async function tjRun(){
   function finishMatch(who) {
     m.over = true; m.result = who;
     winner = who === '1p' ? 1 : who === '2p' ? 2 : 0;
-    bResT.textContent = who === 'draw' ? '무승부' : (who === '1p' ? '🏆 1P 승리' : '🏆 2P 승리');
-    bResS.textContent = '1P ' + vs.p1 + ' : ' + vs.p2 + ' 2P';
+    bResT.textContent = who === 'draw' ? '무승부' : (who === '1p' ? '🏆 1P 승리!' : '🏆 2P 승리!');
+    bResS.innerHTML = '1P ' + vs.p1 + '/' + m.p1t + ' &nbsp;·&nbsp; ' + vs.p2 + '/' + m.p2t + ' 2P'
+      + '<span class="rsub">' + innings + '이닝 진행</span>';
     bResExt.hidden = (who !== 'draw');
+    bResNew.textContent = '새 판';
+    bResClose.textContent = '계속 보기';
     bRes.hidden = false;
     if (who === 'draw') { sfxScore(); toast('무승부 — 1점 연장으로 이어갈 수 있어요', 2200); }
     else { sfxWin(); toast(bResT.textContent + '!', 2600); }
@@ -1921,13 +2262,25 @@ async function tjRun(){
 
   function resetMatch(keepTargets) {
     vs = { turn: 1, p1: 0, p2: 0 };
-    score = 0; innings = 0; streak = 0; winner = 0;
-    m.phase = 'play'; m.over = false; m.result = '';
+    score = 0; innings = 0; streak = 0; winner = 0; misses = 0;
+    m.phase = 'play'; m.over = false; m.result = ''; m.soloDone = false;
     if (!keepTargets) { /* keep current 수지 */ }
     bRes.hidden = true; bSet.hidden = true;
     rack(); stopGaugeTone(); power = 0; setStage('aim');
     updateHud();
-    toast(mode === 'vs' ? ('2인 대전 — 1P ' + m.p1t + '점 · 2P ' + m.p2t + '점') : '연습 모드', 1600);
+    toast(mode === 'vs' ? ('2인 — 1P 흰공 ' + m.p1t + '점 · 2P 노란공 ' + m.p2t + '점') : (m.soloT > 0 ? ('연습 — 목표 ' + m.soloT + '점') : '목표 없이 자유 연습'), 1600);
+  }
+
+  /* solo target reached: the same result card, with the practice numbers */
+  function showSoloWin() {
+    bResT.textContent = '🏆 목표 달성!';
+    bResS.innerHTML = m.soloT + '점 달성'
+      + '<span class="rsub">' + innings + '이닝 · 실패 ' + misses + '</span>';
+    bResExt.hidden = true;
+    bResNew.textContent = '다시 도전';
+    bResClose.textContent = '계속 연습';
+    bRes.hidden = false;
+    toast('목표 ' + m.soloT + '점 달성!', 2000);
   }
 
   function popup(x, y, txt, col) { fx.push({ x: x, y: y, t: 0, txt: txt, col: col || '#fff' }); }
@@ -1936,7 +2289,7 @@ async function tjRun(){
   /* ---------- HUD / stage ---------- */
   function updateHud() {
     var solo = (mode === 'solo');
-    elScore.textContent = score;
+    elScore.textContent = (mode === 'solo' && m.soloT > 0) ? score + '/' + m.soloT : score;
     elP1.textContent = vs.p1 + '/' + m.p1t;
     elP2.textContent = vs.p2 + '/' + m.p2t;
     elInn.textContent = innings;
@@ -1948,6 +2301,7 @@ async function tjRun(){
     hudStreak.hidden = !solo;
     hudP1.classList.toggle('active', !solo && vs.turn === 1);
     hudP2.classList.toggle('active', !solo && vs.turn === 2);
+    updatePanels();
     if (elModes) {
       var bs = elModes.querySelectorAll('.mo');
       for (var i = 0; i < bs.length; i++) {
@@ -1955,6 +2309,134 @@ async function tjRun(){
         bs[i].classList.toggle('on', on);
         bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
       }
+    }
+  }
+
+  /* ---------- billiard-hall score boards (abacus + LED) ---------- */
+  function ledText(el, big, sub) {
+    if (!el) return;
+    el.innerHTML = big + (sub == null ? '' : '<i>' + sub + '</i>');
+  }
+  function drawAbacus(cvEl, target, got) {
+    if (!cvEl || cvEl.hidden) return;
+    var cssW = cvEl.clientWidth, cssH = cvEl.clientHeight;
+    if (cssW < 8 || cssH < 8) return;
+    var n = Math.max(1, Math.round((target || 0) / SCORE_STEP));     /* one bead per 10 points */
+    var r = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (cvEl.width !== Math.round(cssW * r) || cvEl.height !== Math.round(cssH * r)) {
+      cvEl.width = Math.round(cssW * r); cvEl.height = Math.round(cssH * r);
+    }
+    var g = cvEl.getContext('2d');
+    g.setTransform(r, 0, 0, r, 0, 0);
+    g.clearRect(0, 0, cssW, cssH);
+    var scored = Math.max(0, Math.min(n, Math.round((got || 0) / SCORE_STEP)));
+    var top = 4, bot = cssH - 4, span = bot - top;
+    var gap = Math.min(7, span * 0.04);
+    var step = Math.min(26, (span - gap) / n);
+    var bh = Math.max(3, step * 0.62), bw = Math.min(cssW - 8, 32);
+    var mid = cssW / 2;
+    var total = n * step + gap;
+    var y0 = top + Math.max(0, (span - total) / 2);
+    var wxs = [-bw * 0.32, bw * 0.32];
+
+    function beadPath(x, y, w, h) {
+      g.beginPath();
+      if (g.roundRect) g.roundRect(x, y, w, h, h / 2);
+      else g.rect(x, y, w, h);
+    }
+    /* steel wires: brushed highlight down the middle, dark edges */
+    wxs.forEach(function (dx) {
+      var wg = g.createLinearGradient(mid + dx - 1.2, 0, mid + dx + 1.2, 0);
+      wg.addColorStop(0, '#6f7885'); wg.addColorStop(.45, '#eef3f9');
+      wg.addColorStop(.55, '#b9c2cd'); wg.addColorStop(1, '#5d6673');
+      g.strokeStyle = wg; g.lineWidth = 1.7; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(mid + dx, top - 3); g.lineTo(mid + dx, bot + 3); g.stroke();
+      /* end caps */
+      g.beginPath(); g.arc(mid + dx, top - 3.4, 1.7, 0, 6.2832);
+      g.fillStyle = '#cfd7e2'; g.fill();
+      g.beginPath(); g.arc(mid + dx, bot + 3.4, 1.7, 0, 6.2832);
+      g.fillStyle = '#cfd7e2'; g.fill();
+    });
+
+    function drawBead(y, kind) {
+      var x = mid - bw / 2;
+      g.save();
+      if (kind !== 'empty') { g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 3.5; g.shadowOffsetY = 1.6; }
+      beadPath(x, y - bh / 2, bw, bh);
+      var gr = g.createLinearGradient(0, y - bh / 2, 0, y + bh / 2);
+      if (kind === 'red') {
+        gr.addColorStop(0, '#ffe6dc'); gr.addColorStop(.2, '#ff7457');
+        gr.addColorStop(.58, '#cf2a15'); gr.addColorStop(1, '#6b0b02');
+      } else if (kind === 'white') {
+        gr.addColorStop(0, '#ffffff'); gr.addColorStop(.28, '#f7f4e8');
+        gr.addColorStop(.72, '#cdc6b2'); gr.addColorStop(1, '#8e8776');
+      } else {
+        gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(1, 'rgba(255,255,255,.03)');
+      }
+      g.fillStyle = gr; g.fill();
+      g.restore();
+      beadPath(x, y - bh / 2, bw, bh);
+      g.strokeStyle = kind === 'empty' ? 'rgba(255,255,255,.22)' : 'rgba(24,16,8,.55)';
+      g.lineWidth = kind === 'empty' ? 0.9 : 0.8; g.stroke();
+      if (kind === 'empty') return;
+      /* gloss + shadow inside the bead so it reads as a round piece of plastic */
+      g.save();
+      beadPath(x, y - bh / 2, bw, bh); g.clip();
+      var hl = g.createLinearGradient(0, y - bh / 2, 0, y + bh * 0.12);
+      hl.addColorStop(0, 'rgba(255,255,255,.9)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = hl; g.fillRect(x, y - bh / 2, bw, bh * 0.6);
+      var sh = g.createLinearGradient(0, y + bh * 0.1, 0, y + bh / 2);
+      sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.28)');
+      g.fillStyle = sh; g.fillRect(x, y + bh * 0.1, bw, bh * 0.4);
+      g.beginPath();
+      g.arc(x + bw * 0.27, y - bh * 0.14, Math.max(0.55, bh * 0.11), 0, 6.2832);
+      g.fillStyle = 'rgba(255,255,255,.95)'; g.fill();
+      g.restore();
+    }
+
+    /* remaining beads on top, scored beads slid down past the gap: 4 white then 1 red */
+    var dark = n - scored, i, y;
+    for (i = 0; i < dark; i++) drawBead(y0 + bh / 2 + step * i, 'empty');
+    for (i = 0; i < scored; i++) {
+      var j = scored - 1 - i;                  /* 0 = the bead that just dropped */
+      drawBead(y0 + dark * step + gap + bh / 2 + step * i, (j % 5 === 4) ? 'red' : 'white');
+    }
+  }
+  /* left board = the striker, right board = the other player (or the practice log) */
+  function updatePanels() {
+    if (!elSideL) return;
+    var solo = (mode === 'solo');
+    var ls = solo ? score : vs.p1, lt = solo ? m.soloT : m.p1t;
+    elSlDot.hidden = false;
+    elSlName.textContent = solo ? '연습' : '1P';
+    elSlAbe.hidden = !(lt > 0);
+    ledText(elSlLed, ls, lt > 0 ? '/' + lt : '자유');
+    var nearCush = (lt > 0 && lt - ls === SCORE_STEP);
+    elSlCush.hidden = !nearCush;
+    if (elCushBadge) elCushBadge.hidden = !nearCush;
+    elSideL.classList.toggle('act', solo ? true : (vs.turn === 1 && !m.over));
+    drawAbacus(elSlAbe, lt, ls);
+    if (solo) {
+      elSrDot.hidden = true;
+      elSrName.textContent = '기록';
+      elSrAbe.hidden = true;
+      ledText(elSrLed, innings, '이닝');
+      elSrCush.hidden = true;
+      elSrL1.textContent = '하이런 ' + bestStreak;
+      elSrL2.textContent = innings ? (lastCush + '쿠션 ' + lastHits + '개') : '—';
+      elSideR.classList.remove('act');
+      elSideR.classList.add('info');
+    } else {
+      elSrDot.hidden = false;
+      elSrName.textContent = '2P';
+      elSrAbe.hidden = !(m.p2t > 0);
+      ledText(elSrLed, vs.p2, '/' + m.p2t);
+      elSrCush.hidden = !(m.p2t > 0 && m.p2t - vs.p2 === SCORE_STEP);
+      elSrL1.textContent = '이닝 ' + innings;
+      elSrL2.textContent = '하이런 ' + bestStreak;
+      elSideR.classList.remove('info');
+      elSideR.classList.toggle('act', vs.turn === 2 && !m.over);
+      drawAbacus(elSrAbe, m.p2t, vs.p2);
     }
   }
 
@@ -2010,6 +2492,7 @@ async function tjRun(){
     pwx.setTransform(dpr, 0, 0, dpr, 0, 0);
     pw = { w: pwW, h: pwH };
     buildBg();
+    if (typeof updatePanels === 'function') updatePanels();
   }
 
   function rrect(g, x, y, w, h, r) {
@@ -2171,7 +2654,7 @@ async function tjRun(){
       var dxs = b.vx / sp, dys = b.vy / sp;
       var len = Math.min(sp * 0.05 * view.scale, r * 3.4);
       var tg = cx.createLinearGradient(p.x, p.y, p.x - dxs * len, p.y - dys * len);
-      var base = b.kind === 0 ? '255,252,235' : '255,90,60';
+      var base = b.kind === 0 ? '255,252,235' : (b.kind === 3 ? '255,214,90' : '255,90,60');
       tg.addColorStop(0, 'rgba(' + base + ',.42)');
       tg.addColorStop(1, 'rgba(' + base + ',0)');
       cx.save();
@@ -2183,6 +2666,9 @@ async function tjRun(){
     if (b.kind === 0) {
       g.addColorStop(0, '#ffffff'); g.addColorStop(.42, '#fdf8ea');
       g.addColorStop(.8, '#e8e0c6'); g.addColorStop(1, '#b6ae97');
+    } else if (b.kind === 3) {
+      g.addColorStop(0, '#fffbe0'); g.addColorStop(.34, '#ffe14a');
+      g.addColorStop(.76, '#e2a800'); g.addColorStop(1, '#8f6600');
     } else {
       g.addColorStop(0, '#ff9d84'); g.addColorStop(.34, '#f4412b');
       g.addColorStop(.76, '#bf190b'); g.addColorStop(1, '#7a0a03');
@@ -2412,7 +2898,8 @@ async function tjRun(){
   /* ---------- spin pad (enlarged cue ball) ---------- */
   function spinInfo() {
     var y = Math.round(Math.abs(spin.y) * 100), x = Math.round(Math.abs(spin.x) * 100);
-    return (spin.y >= 0 ? '상 +' : '하 -') + y + ' · ' + (spin.x >= 0 ? '우 +' : '좌 -') + x + ' · 큐각 ' + Math.round(elev) + '\u00b0';
+    var who = (mode === 'vs') ? (vs.turn + 'P ' + (cue && cue.kind === 3 ? '노란공' : '흰공') + ' · ') : '';
+    return who + (spin.y >= 0 ? '상 +' : '하 -') + y + ' · ' + (spin.x >= 0 ? '우 +' : '좌 -') + x + ' · 큐각 ' + Math.round(elev) + '\u00b0';
   }
   function syncSpinPad() {
     var S = 208, c = spx;
@@ -2421,7 +2908,11 @@ async function tjRun(){
     c.clearRect(0, 0, S, S);
     /* ball body */
     var g = c.createRadialGradient(o - r0 * .36, o - r0 * .4, r0 * .05, o + r0 * .1, o + r0 * .14, r0 * 1.18);
-    g.addColorStop(0, '#ffffff'); g.addColorStop(.48, '#fffdf5'); g.addColorStop(.85, '#f0ebd9'); g.addColorStop(1, '#cfc7b0');
+    if (cue && cue.kind === 3) {
+      g.addColorStop(0, '#fffdf0'); g.addColorStop(.48, '#fff3a8'); g.addColorStop(.85, '#f0c81c'); g.addColorStop(1, '#a87a00');
+    } else {
+      g.addColorStop(0, '#ffffff'); g.addColorStop(.48, '#fffdf5'); g.addColorStop(.85, '#f0ebd9'); g.addColorStop(1, '#cfc7b0');
+    }
     c.beginPath(); c.arc(o, o, r0, 0, 6.2832); c.fillStyle = g; c.fill();
     c.strokeStyle = 'rgba(0,0,0,.32)'; c.lineWidth = 2.5; c.stroke();
     /* safe circle (max tip offset) */
@@ -2689,7 +3180,45 @@ async function tjRun(){
 
   /* ---------- 수지 settings sheet ---------- */
   var bSetBtn = document.getElementById('bSetBtn');
+  var optSolo = document.getElementById('optSolo');
+  var SOLO_TARGETS = [0, 30, 50, 100, 200];      /* 0 = 목표 없이 자유 연습 */
+  function sujiLabel(s) { return s ? (s + ' (' + ptsOfSuji(s) + '점)') : '무제한'; }
+  function setSoloSuji(s) {
+    m.soloS = s;
+    m.soloT = s ? ptsOfSuji(s) : 0;
+    m.soloDone = false;
+  }
+  function setPlayerSuji(i, s) {
+    if (i === 0) { m.p1s = s; m.p1t = ptsOfSuji(s); }
+    else { m.p2s = s; m.p2t = ptsOfSuji(s); }
+  }
   function renderOpts() {
+    var solo = (mode === 'solo');
+    var sb = document.getElementById('soloBlock'), vb = document.getElementById('vsBlock');
+    if (sb) sb.hidden = !solo;
+    if (vb) vb.hidden = solo;
+    if (optSolo && !optSolo.childNodes.length) {
+      SOLO_TARGETS.forEach(function (n) {
+        var bt = document.createElement('button');
+        bt.type = 'button';
+        bt.textContent = n ? n : '무제한';
+        bt.setAttribute('data-n', n);
+        bt.addEventListener('click', function () {
+          setSoloSuji(n);
+          renderOpts(); updateHud();
+          toast(n ? ('연습 수지 ' + n + ' — ' + ptsOfSuji(n) + '점 목표') : '목표 없이 자유 연습', 1400);
+        });
+        optSolo.appendChild(bt);
+      });
+    }
+    if (optSolo) {
+      for (var s = 0; s < optSolo.children.length; s++) {
+        optSolo.children[s].classList.toggle('on', +optSolo.children[s].getAttribute('data-n') === m.soloS);
+      }
+    }
+    var sv = document.getElementById('soloV'), sn = document.getElementById('soloN');
+    if (sv) sv.textContent = m.soloS ? m.soloS : '∞';
+    if (sn) sn.textContent = m.soloS ? (ptsOfSuji(m.soloS) + '점') : '자유';
     [optP1, optP2].forEach(function (box, i) {
       if (!box) return;
       if (!box.childNodes.length) {
@@ -2699,20 +3228,24 @@ async function tjRun(){
           bt.textContent = n;
           bt.setAttribute('data-n', n);
           bt.addEventListener('click', function () {
-            if (i === 0) m.p1t = n; else m.p2t = n;
+            setPlayerSuji(i, n);
             renderOpts(); updateHud();
+            toast((i === 0 ? '1P' : '2P') + ' 수지 ' + n + ' — ' + ptsOfSuji(n) + '점', 1200);
           });
           box.appendChild(bt);
         });
       }
-      var cur = i === 0 ? m.p1t : m.p2t;
+      var cur = i === 0 ? m.p1s : m.p2s;
       for (var k = 0; k < box.children.length; k++) {
         box.children[k].classList.toggle('on', +box.children[k].getAttribute('data-n') === cur);
       }
     });
     var v1 = document.getElementById('p1v'), v2 = document.getElementById('p2v');
-    if (v1) v1.textContent = m.p1t;
-    if (v2) v2.textContent = m.p2t;
+    var n1 = document.getElementById('p1n'), n2 = document.getElementById('p2n');
+    if (v1) v1.textContent = m.p1s;
+    if (v2) v2.textContent = m.p2s;
+    if (n1) n1.textContent = ptsOfSuji(m.p1s) + '점';
+    if (n2) n2.textContent = ptsOfSuji(m.p2s) + '점';
     if (bQuick) {
       bQuick.classList.toggle('on', m.quick);
       bQuick.textContent = m.quick ? 'ON' : 'OFF';
@@ -2721,14 +3254,16 @@ async function tjRun(){
   }
   document.querySelectorAll('.bsheet .stepper button').forEach(function (bt) {
     bt.addEventListener('click', function () {
-      var p = bt.parentNode.getAttribute('data-p') === '1' ? 1 : 2;
-      var d = bt.classList.contains('smin') ? -1 : 1;
-      if (p === 1) m.p1t = Math.max(1, Math.min(99, m.p1t + d));
-      else m.p2t = Math.max(1, Math.min(99, m.p2t + d));
+      var p = bt.parentNode.getAttribute('data-p');
+      var dir = bt.classList.contains('smin') ? -1 : 1;
+      if (p === 's') setSoloSuji(stepSuji(m.soloS, dir, true));
+      else if (p === '1') setPlayerSuji(0, stepSuji(m.p1s, dir, false));
+      else setPlayerSuji(1, stepSuji(m.p2s, dir, false));
       renderOpts(); updateHud();
+      toast('수지 ' + (p === 's' ? m.soloS : (p === '1' ? m.p1s : m.p2s)) + ' — '
+        + ((p === 's' ? m.soloT : (p === '1' ? m.p1t : m.p2t)) || '자유') + '점', 1000);
     });
   });
-
   if (bSetBtn) {
     bSetBtn.addEventListener('click', function () {
       ensureAudio();
@@ -2762,8 +3297,19 @@ async function tjRun(){
     guideDirty = true;
     toast(guideOn ? '가이드 점선 켬' : '가이드 점선 끔', 900);
   };
+  if (elBgm) {
+    elBgm.onclick = function () {
+      ensureAudio();
+      if (!bgm.on) bgm.on = true;
+      else if (bgm.idx < TRACKS.length - 1) { bgm.idx++; bgm.bar = 0; if (AC) bgm.next = AC.currentTime + 0.3; }
+      else bgm.on = false;
+      bgmApply();
+      toast(bgm.on ? ('BGM ' + (bgm.idx + 1) + ' — ' + TRACKS[bgm.idx].name) : 'BGM 꺼짐', 1300);
+    };
+  }
   elSound.onclick = function () {
     soundOn = !soundOn;
+    bgmApply();
     elSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
     elSound.textContent = soundOn ? '🔊' : '🔇';
     if (!soundOn) stopGaugeTone(); else if (powLive) startGaugeTone();
@@ -2805,7 +3351,7 @@ async function tjRun(){
       var sub = SUB, sdt = dt / sub;
       for (var s = 0; s < sub; s++) stepWorld(sdt);
       elCush.textContent = shotCush;
-      if (!moving()) endShot();
+      if (!moving()) endShot(); else settleIfDone(dt);
     }
     render(now, dt);
     requestAnimationFrame(frame);
@@ -2839,9 +3385,14 @@ async function tjRun(){
     syncSpinPad();
     last = performance.now();
     requestAnimationFrame(frame);
+    if (AC) bgmApply();
     setTimeout(function () { if (running) { layout(); guideDirty = true; } }, 60);
   }
-  function leave() { running = false; stopGaugeTone(); powLive = false; }
+  function leave() {
+    running = false; stopGaugeTone(); powLive = false;
+    if (bgm.timer) { clearInterval(bgm.timer); bgm.timer = null; }
+    if (bgm.gain && AC) { try { bgm.gain.gain.setTargetAtTime(0.0001, AC.currentTime, 0.2); } catch (e) { } }
+  }
 
   window.BILI = { enter: enter, leave: leave };
 
@@ -2866,7 +3417,13 @@ async function tjRun(){
         guideOn: guideOn, soundOn: soundOn, mode: mode, p1: vs.p1, p2: vs.p2, turn: vs.turn, winner: winner,
         stick: { x: stick.x, y: stick.y, live: stick.live }, powHold: powHold, turbo: aTurbo,
         p1t: m.p1t, p2t: m.p2t, phase: m.phase, over: m.over, result: m.result, quick: m.quick, innings: innings,
-        balls: balls.map(function (b) { return { kind: b.kind, x: b.x, y: b.y, vx: b.vx, vy: b.vy }; })
+        soloT: m.soloT, soloDone: m.soloDone, misses: misses, resShown: !bRes.hidden, running: running,
+        soloS: m.soloS, p1s: m.p1s, p2s: m.p2s, lastCush: lastCush, lastHits: lastHits,
+        badgeLeft: !elSlCush.hidden, badgeRight: !elSrCush.hidden, toast: toastTxt,
+        cueKind: cue ? cue.kind : -1, cueIndex: balls.indexOf(cue),
+        kinds: balls.map(function (b) { return b.kind; }),
+        resTitle: bResT.textContent, resSub: bResS.textContent,
+        balls: balls.map(function (b) { return { kind: b.kind, x: b.x, y: b.y, vx: b.vx, vy: b.vy, wx: b.wx, wy: b.wy, wz: b.wz }; })
       };
     },
     setAim: setAim, turbo: function () { return aTurbo; }, setElev: function (d) { elev = d; syncSpinPad(); guideDirty = true; },
@@ -2881,7 +3438,7 @@ async function tjRun(){
       var t = 0, dt = 1 / 120, lim = maxSec || 25;
       while (shotActive && t < lim) {
         for (var i = 0; i < 4; i++) stepWorld(dt / 4);
-        if (!moving()) endShot();
+        if (!moving()) endShot(); else settleIfDone(dt);
         t += dt;
       }
       silent = wasSilent;
@@ -2891,6 +3448,16 @@ async function tjRun(){
     setMode: function (mm) { setMode(mm); },
     setTargets: function (a, b) { m.p1t = a; m.p2t = b; renderOpts(); updateHud(); },
     setQuick: function (v) { m.quick = !!v; renderOpts(); },
+    /* test hooks for target/score flows (never shown to players) */
+    setScore: function (n) { score = Math.max(0, n); updateHud(); },
+    setVsScore: function (a, b) { vs.p1 = Math.max(0, a); vs.p2 = Math.max(0, b); updateHud(); },
+    setSoloTarget: function (n) { m.soloT = Math.max(0, n); m.soloDone = false; renderOpts(); updateHud(); },
+    setBgm: function (i, on) {
+      bgm.idx = Math.max(0, Math.min(TRACKS.length - 1, i | 0));
+      bgm.on = on !== false; bgm.bar = 0;
+      if (AC) bgm.next = AC.currentTime + 0.3;
+      bgmApply();
+    },
     resetMatch: function () { resetMatch(true); }
   };
 })();
