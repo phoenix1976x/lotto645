@@ -2775,7 +2775,7 @@ async function tjRun(){
       cx.beginPath(); cx.arc(bx, by, 8.5, 0, 6.2832); cx.fill();
       cx.strokeStyle = 'rgba(255,214,106,.8)'; cx.lineWidth = 1; cx.stroke();
       cx.fillStyle = '#ffd76a'; cx.font = 'bold 8px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.fillText(elev + '', bx, by + .5);
+      cx.fillText(Math.round(elev) + '', bx, by + .5);   /* 각도는 정수로만 찍는다(조이스틱 누적값이 소수로 남음) */
       cx.restore();
     }
   }
@@ -3266,18 +3266,28 @@ async function tjRun(){
     silent = savedSilent; shotActive = savedActive; simActive = false;
     return out;
   }
+  /* 당점 후보 — 무회전부터 상단·하단·좌우 회전과 대각까지 고르게 */
+  var REC_SPINS = [
+    [0, 0], [0, 0.45], [0, -0.45], [0.42, 0], [-0.42, 0],
+    [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]
+  ];
   function recCandidates() {
-    var list = [], base = aim;
-    var spins = [[0, 0], [0, 0.45], [0, -0.45], [0.4, 0], [-0.4, 0],
-                 [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]];
-    var pws = [0.95, 0.8, 1.0, 0.65], k, si, d, sgn;
-    for (k = 0; k < pws.length; k++) {
-      for (si = 0; si < spins.length; si++) {
-        for (d = 0; d <= 1.55; d += 0.075) {
-          for (sgn = -1; sgn <= 1; sgn += 2) {
-            if (d === 0 && sgn > 0) continue;
-            list.push({ aim: base + sgn * d, pw: pws[k], spin: spins[si] });
-          }
+    var list = [], base = aim, k, si, d, sgn;
+    var pws = [0.95, 0.8, 1.0, 0.65], pws2 = [0.95, 0.8, 1.0];
+    /* ① 지금 조준선 근처에서 무회전으로 가는 길부터 (예전과 같은 순서) */
+    for (d = 0; d <= 1.5; d += 0.075) {
+      for (sgn = -1; sgn <= 1; sgn += 2) {
+        if (d === 0 && sgn > 0) continue;
+        for (k = 0; k < pws.length; k++) list.push({ g: 0, aim: base + sgn * d, pw: pws[k], spin: REC_SPINS[0] });
+      }
+    }
+    /* ② 당점을 바꿔 가며 상단·하단·좌우 회전 길을 링처럼 넓혀 찾는다
+       (한 당점으로 길을 하나 찾으면 그 당점은 건너뛰어 네 길이 서로 다른 당점이 되게) */
+    for (d = 0; d <= 1.2; d += 0.05) {
+      for (si = 1; si < REC_SPINS.length; si++) {
+        for (sgn = -1; sgn <= 1; sgn += 2) {
+          if (d === 0 && sgn > 0) continue;
+          for (k = 0; k < pws2.length; k++) list.push({ g: si, aim: base + sgn * d, pw: pws2[k], spin: REC_SPINS[si] });
         }
       }
     }
@@ -3289,9 +3299,14 @@ async function tjRun(){
     if (Math.abs(sp[0]) > 0.05) t.push(sp[0] > 0 ? '우회전' : '좌회전');
     return t.length ? t.join('·') : '무회전';
   }
+  /* 당점 패드에 찍히는 숫자와 똑같은 표기 */
+  function recSpinVals(sp) {
+    var up = Math.round(sp[1] * 100), rt = Math.round(sp[0] * 100);
+    return '(' + (up >= 0 ? '상 +' : '하 -') + Math.abs(up) + ' · ' + (rt >= 0 ? '우 +' : '좌 -') + Math.abs(rt) + ')';
+  }
   function recClear() {
     rec.on = false; rec.path = null; rec.busy = false;
-    rec.routes = []; rec.idx = -1; rec.sig = '';
+    rec.routes = []; rec.idx = -1; rec.sig = ''; rec.got = {};
     if (elRecBtn) elRecBtn.classList.remove('on');
   }
   function recNext() {
@@ -3300,26 +3315,26 @@ async function tjRun(){
     var r = rec.routes[rec.idx];
     rec.on = true; rec.path = r.path;
     setAim(r.aim);
+    /* 힌트는 큐를 세우지 않고 계산했으니 큐각도 함께 0°로 맞춘다 */
+    elev = 0;
     spin.x = r.spin[0]; spin.y = r.spin[1]; syncSpinPad(); guideDirty = true;
     if (elRecBtn) elRecBtn.classList.add('on');
-    toast('💡 샷 힌트 ' + (rec.idx + 1) + '/' + rec.routes.length + ' · ' + recSpinText(r.spin)
-      + ' / 파워 ' + Math.round(r.pw * 100) + '% · ' + r.cush + '쿠션', 2600);
+    toast('💡 샷힌트 ' + (rec.idx + 1) + '/' + rec.routes.length + ' · ' + recSpinText(r.spin) + ' '
+      + recSpinVals(r.spin) + ' · 파워 ' + Math.round(r.pw * 100) + '% · ' + r.cush + '쿠션', 2600);
   }
   function recStep() {
-    var t0 = performance.now(), k, dup;
-    while (rec.i < rec.cands.length && performance.now() - t0 < 20 &&
-           performance.now() - rec.t0 < 3200 && rec.routes.length < 4) {
-      var c = rec.cands[rec.i++];
-      var r = simShot(c.aim, c.pw, c.spin[0], c.spin[1]);
+    var t0 = performance.now(), c, r;
+    if (!rec.got) rec.got = {};
+    while (rec.i < rec.cands.length && performance.now() - t0 < 18 &&
+           performance.now() - rec.t0 < 3400 && rec.routes.length < 4) {
+      c = rec.cands[rec.i++];
+      if (rec.got[c.g]) continue;           /* 이 당점으로는 이미 길을 찾았다 */
+      r = simShot(c.aim, c.pw, c.spin[0], c.spin[1]);
       if (!r.ok) continue;
-      dup = false;
-      for (k = 0; k < rec.routes.length; k++) {
-        if (Math.abs(rec.routes[k].aim - c.aim) < 0.26) { dup = true; break; }   /* same line, keep looking */
-      }
-      if (dup) continue;
+      rec.got[c.g] = true;
       rec.routes.push({ aim: c.aim, pw: c.pw, spin: c.spin, cush: r.cush, path: r.path });
     }
-    if (rec.routes.length >= 4 || rec.i >= rec.cands.length || performance.now() - rec.t0 >= 3200) {
+    if (rec.routes.length >= 4 || rec.i >= rec.cands.length || performance.now() - rec.t0 >= 3400) {
       rec.busy = false;
       if (rec.routes.length) { recNext(); }
       else {
@@ -3661,6 +3676,12 @@ async function tjRun(){
                    volume: +a.volume.toFixed(3), ended: a.ended, time: +a.currentTime.toFixed(1) } : null;
     },
     resetMatch: function () { resetMatch(true); },
+    /* hint search probe — one simulated shot, returns whether it scores and how long it took */
+    probe: function (a, p, sx, sy) {
+      var t0 = performance.now();
+      var r = simShot(a, p, sx, sy);
+      return { ok: r.ok, cush: r.cush, pts: r.path.length, ms: Math.round(performance.now() - t0) };
+    },
     finish: function (who) { finishMatch(who || '1p'); },
     soloWin: function () { showSoloWin(); },
     confetti: function () { confettiBurst(140); },
