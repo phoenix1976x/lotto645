@@ -3271,6 +3271,8 @@ async function tjRun(){
     [0, 0], [0, 0.45], [0, -0.45], [0.42, 0], [-0.42, 0],
     [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]
   ];
+  /* 당점 하나에 쓸 시뮬레이션 횟수 — 이 안에서 가장 짧은(쿠션 적은) 길을 고른다 */
+  var REC_TRIES = 24;
   function recCandidates() {
     var list = [], base = aim, k, si, d, sgn;
     var pws = [0.95, 0.8, 1.0, 0.65], pws2 = [0.95, 0.8, 1.0];
@@ -3306,7 +3308,8 @@ async function tjRun(){
   }
   function recClear() {
     rec.on = false; rec.path = null; rec.busy = false;
-    rec.routes = []; rec.idx = -1; rec.sig = ''; rec.got = {};
+    rec.routes = []; rec.idx = -1; rec.sig = '';
+    rec.got = {}; rec.tries = {}; rec.best = {}; rec.slot = {};
     if (elRecBtn) elRecBtn.classList.remove('on');
   }
   function recNext() {
@@ -3323,18 +3326,29 @@ async function tjRun(){
       + recSpinVals(r.spin) + ' · 파워 ' + Math.round(r.pw * 100) + '% · ' + r.cush + '쿠션', 2600);
   }
   function recStep() {
-    var t0 = performance.now(), c, r;
-    if (!rec.got) rec.got = {};
+    var t0 = performance.now(), c, r, g, k, closed = 0;
+    if (!rec.got) { rec.got = {}; rec.tries = {}; rec.best = {}; rec.slot = {}; }
+    for (k in rec.got) closed++;
     while (rec.i < rec.cands.length && performance.now() - t0 < 18 &&
-           performance.now() - rec.t0 < 3400 && rec.routes.length < 4) {
+           performance.now() - rec.t0 < 3400 && closed < 4) {
       c = rec.cands[rec.i++];
-      if (rec.got[c.g]) continue;           /* 이 당점으로는 이미 길을 찾았다 */
+      g = c.g;
+      if (rec.got[g]) continue;                       /* 이 당점은 찾기 끝 */
+      if ((rec.tries[g] || 0) >= REC_TRIES) { rec.got[g] = true; closed++; continue; }
+      rec.tries[g] = (rec.tries[g] || 0) + 1;
       r = simShot(c.aim, c.pw, c.spin[0], c.spin[1]);
       if (!r.ok) continue;
-      rec.got[c.g] = true;
-      rec.routes.push({ aim: c.aim, pw: c.pw, spin: c.spin, cush: r.cush, path: r.path });
+      var cand = { g: g, aim: c.aim, pw: c.pw, spin: c.spin, cush: r.cush, path: r.path };
+      if (rec.slot[g] == null) {                      /* 이 당점의 첫 길 */
+        rec.slot[g] = rec.routes.length; rec.best[g] = r.cush; rec.routes.push(cand);
+      } else if (r.cush < rec.best[g]) {              /* 같은 당점에서 더 짧은 길로 교체 */
+        rec.routes[rec.slot[g]] = cand; rec.best[g] = r.cush;
+      }
+      if (r.cush <= 3) { rec.got[g] = true; closed++; }   /* 3쿠션으로 떨어지면 그 당점은 끝 */
     }
-    if (rec.routes.length >= 4 || rec.i >= rec.cands.length || performance.now() - rec.t0 >= 3400) {
+    if (closed >= 4 || rec.i >= rec.cands.length || performance.now() - rec.t0 >= 3400) {
+      rec.routes.sort(function (a, b) { return a.cush - b.cush || a.g - b.g; });   /* 짧은 길·무회전 먼저 */
+      rec.routes = rec.routes.slice(0, 4);
       rec.busy = false;
       if (rec.routes.length) { recNext(); }
       else {
