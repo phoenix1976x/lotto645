@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Yeon+Sung&family=Song+Myung&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9ecf3;--fg:#1d2230;--mut:#6b7080;--paper:#fffdf6;--ink:#2a2a2a;--line:#cfcab8;--btn:#d8453a;--pbtn:#e87717;--btnfg:#fff;
---y:#f2b705;--b:#2f6fdb;--r:#d8453a;--g:#7a8090;--n:#2e9e5b;
+--y:#f2b705;--b:#2f6fdb;--r:#d8453a;--g:#6b7280;--n:#17804a;
 --d1:#e64938;--d2:#f58220;--d3:#eab000;--d4:#2a85e8;--d5:#8a4de8;--d6:#7d8390;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--fg:#eef0f5;--mut:#9aa0b0}}
@@ -56,12 +56,12 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-off
 .tag.off{border-color:transparent}
 .nums{flex:1;display:flex;justify-content:flex-end;gap:5px}
 .pnums{gap:4px}
-.ball{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
-.ball.y{background:var(--y);color:#2a2200}.ball.b{background:var(--b)}.ball.r{background:var(--r)}.ball.g{background:var(--g)}.ball.n{background:var(--n)}
+.ball{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ball.y{background:var(--y);color:#2a1c00}.ball.b{background:var(--b)}.ball.r{background:var(--r)}.ball.g{background:var(--g)}.ball.n{background:var(--n)}
 .ball.e{background:none;color:#aaa;font-weight:400}
 .jo{width:31px;height:31px;border-radius:50%;border:2px solid #b5bac2;box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 3px #b5bac2;display:grid;place-items:center;font-size:12px;font-weight:800;color:#222;background:#fff;flex:none}
 .jow{font-size:12px;font-weight:700;color:#555;margin-right:2px}
-.pball{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;color:#222;background:#fff;border:2px solid transparent}
+.pball{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;color:#1b1b1b;background:#fff;border:2px solid transparent}
 .pball.c1{border-color:var(--d1);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 3px var(--d1)}
 .pball.c2{border-color:var(--d2);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 3px var(--d2)}
 .pball.c3{border-color:var(--d3);box-shadow:inset 0 0 0 1.5px #fff,inset 0 0 0 3px var(--d3)}
@@ -106,7 +106,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-off
 .cd b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--btn)}
 .cd.pcd b{color:var(--pbtn)}
 .note{margin-top:18px;font-size:12px;color:var(--mut)}
-@media (max-width:380px){.grid45{grid-template-columns:repeat(7,1fr)}.ball{width:29px;height:29px;font-size:12px}.pball{width:27px;height:27px;font-size:12px}.jo{width:27px;height:27px;font-size:11px}.nums{gap:3px}}
+@media (max-width:380px){.grid45{grid-template-columns:repeat(7,1fr)}.ball{width:30px;height:30px;font-size:13px}.pball{width:27px;height:27px;font-size:12px}.jo{width:27px;height:27px;font-size:11px}.nums{gap:3px}}
 /* === 🔮 토정비결·사주 === */
 :root{--pj:#6b4de0;--pj2:#9a6bff}
 .privacy{margin:0 0 14px;padding:11px 13px;border-radius:11px;background:rgba(107,77,224,.09);border:1px solid rgba(107,77,224,.28);color:#4a3aa0;font-size:11.5px;line-height:1.65}
