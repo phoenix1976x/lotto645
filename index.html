@@ -326,7 +326,7 @@ body[data-tab="tojeong"]{background:#efe4c9;background-image:radial-gradient(cir
 /* ===== 🎱 3구 당구 (아케이드) ===== */
 body[data-tab="billiards"]{background:radial-gradient(circle at 50% -6%,#1d2739,#0a0d14 62%,#06080c);background-attachment:fixed}
 body[data-tab="billiards"]{overflow:hidden;height:100dvh}
-body[data-tab="billiards"] main{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body[data-tab="billiards"] main{padding:calc(4px + env(safe-area-inset-top,0px)) 8px calc(84px + env(safe-area-inset-bottom,0px))}
 body[data-tab="billiards"] .nav,body[data-tab="billiards"] .note{display:none}
 body[data-tab="billiards"] #paneBill{height:100%}
 body[data-tab="billiards"] .bwrap{display:flex;flex-direction:column;gap:4px;height:calc(100vh - 92px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}
@@ -334,28 +334,40 @@ body[data-tab="billiards"] .bwrap{display:flex;flex-direction:column;gap:4px;hei
 body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bmid{display:flex;gap:4px;flex:1 1 auto;min-height:0;align-items:stretch}
 .bmid .bcv{flex:1 1 auto;min-width:0;min-height:0;overflow:hidden}
-.bside{flex:0 0 46px;width:46px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 7px;
+.bside{flex:0 0 58px;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:7px;padding:7px 3px 8px;
  background:linear-gradient(180deg,#18202c,#0a0e15 60%,#070a10);border:1px solid rgba(255,255,255,.1);border-radius:10px;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 10px rgba(0,0,0,.45);overflow:hidden;transition:border-color .25s,box-shadow .25s}
-.bside.info{justify-content:space-evenly}
-.bside.act{border-color:rgba(255,214,106,.7);box-shadow:0 0 12px rgba(255,200,80,.32),inset 0 1px 0 rgba(255,255,255,.07)}
-.bside .shd{display:flex;align-items:center;gap:3px;flex:none;line-height:1}
-.bside .sd{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:inset 0 -1px 1px rgba(0,0,0,.45)}
+.bside.info{justify-content:space-evenly;gap:8px}
+.bside.free{justify-content:center}
+.bside.act{border-color:rgba(255,214,106,.7);box-shadow:0 0 12px rgba(255,200,80,.32),inset 0 1px 0 rgba(255,255,255,.07);margin-top:0}
+.bside .shd{display:flex;align-items:center;gap:4px;flex:none;line-height:1}
+.bside .sd{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:inset 0 -1px 1px rgba(0,0,0,.45)}
 .bside .sd.w{background:radial-gradient(circle at 35% 30%,#fff,#d8d2b8)}
 .bside .sd.y{background:radial-gradient(circle at 35% 30%,#ffe98a,#dda600)}
 .bside .sd[hidden]{display:none}
-.bside .snm{font-size:9px;font-weight:800;color:#a8bcd4;letter-spacing:-.03em;white-space:nowrap}
-.bside .abe{flex:1 1 auto;width:100%;min-height:24px;display:block}
-.bside .abe[hidden]{display:none}
-.bside .led{flex:none;width:100%;background:#04120b;border:1px solid rgba(110,255,175,.26);border-radius:5px;
- padding:3px 1px 4px;text-align:center;font:800 10px/1.05 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8dffb8;
- text-shadow:0 0 6px rgba(80,255,150,.85),0 0 1px rgba(180,255,210,.9);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
-.bside .led i{font-style:normal;font-size:8px;opacity:.72;letter-spacing:-.06em}
-.bside .scb{flex:none;font-size:7px;font-weight:900;color:#2a1600;background:linear-gradient(#ffe490,#efb32c);border-radius:5px;
+.bside .snm{font-size:11px;font-weight:900;color:#d5e3f6;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.bside .lcd{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;
+ background:linear-gradient(180deg,#07160f,#020b07 60%,#061510);border:1px solid rgba(120,255,180,.42);border-radius:9px;
+ padding:9px 1px 8px;box-shadow:inset 0 3px 8px rgba(0,0,0,.85),0 0 12px rgba(60,255,150,.14);overflow:hidden}
+.bside .lcd b{font:900 27px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#84ffb6;letter-spacing:-.07em;
+ font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(70,255,150,.95),0 0 3px rgba(220,255,235,.95)}
+.bside .lcd i{font-style:normal;font:800 10.5px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5fe39a;
+ letter-spacing:-.05em;opacity:.9;text-shadow:0 0 6px rgba(60,255,150,.55);white-space:nowrap}
+.bside .lcd[hidden]{display:none}
+.bside .pbar{flex:1 1 auto;width:15px;min-height:24px;margin:2px 0;border-radius:8px;padding:2px;display:flex;align-items:flex-end;
+ background:rgba(120,255,180,.06);border:1px solid rgba(120,255,180,.2);box-shadow:inset 0 2px 7px rgba(0,0,0,.75);overflow:hidden}
+.bside .pbar[hidden]{display:none}
+.bside .pbar span{display:block;width:100%;border-radius:6px;height:100%;
+ background:linear-gradient(180deg,#c8ffe0,#5dffa8 38%,#16c96d 78%,#0a8b48);
+ box-shadow:0 0 10px rgba(70,255,150,.7),inset 0 -2px 4px rgba(0,120,60,.45);transition:height .35s ease}
+.bside .scb{flex:none;font-size:8px;font-weight:900;color:#2a1600;background:linear-gradient(#ffe490,#efb32c);border-radius:5px;
  padding:2px 3px;line-height:1;text-align:center;white-space:nowrap;animation:cbflick .9s ease-in-out infinite alternate}
 .bside .scb[hidden]{display:none}
-.bside .sln{flex:none;width:100%;text-align:center;font:700 6.8px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;
- color:#7ce9a8;opacity:.92;text-shadow:0 0 5px rgba(80,255,150,.5);word-break:keep-all}
+.bside .stt{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1;padding-top:4px;border-top:1px solid rgba(255,255,255,.08)}
+.bside .stt em{font-style:normal;font-size:9px;font-weight:800;color:#a3b8d2;letter-spacing:-.02em;white-space:nowrap}
+.bside .stt b{font-size:18px;font-weight:900;color:#ffe27a;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 0 8px rgba(255,200,60,.4)}
+.bside .stt b.sm{font-size:10px;line-height:1.15;color:#b9f5d2;text-shadow:0 0 6px rgba(80,255,150,.35);white-space:normal;word-break:keep-all;text-align:center}
+.bside .stt[hidden]{display:none}
 @keyframes cbflick{from{box-shadow:0 0 0 rgba(255,200,80,0)}to{box-shadow:0 0 10px rgba(255,200,80,.95)}}
 .bwrap{color:#e8eef8;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
 .bhud{display:flex;align-items:center;gap:4px;height:24px;margin-bottom:0;flex:none}
@@ -428,6 +440,16 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .abtn.press{transform:translateY(3px)}
 .abtn.a.press{box-shadow:0 0 0 #0c2f72,0 3px 7px rgba(0,0,0,.5),inset 0 3px 9px rgba(0,0,0,.35)}
 .abtn.b.press{box-shadow:0 0 0 #6f1207,0 3px 7px rgba(0,0,0,.5),inset 0 2px 8px rgba(0,0,0,.35)}
+.bab .hintbtn{position:absolute;left:0;bottom:65px;width:54px;height:23px;border-radius:7px;padding:0;cursor:pointer;
+ border:1px solid rgba(255,214,106,.55);background:linear-gradient(#2b3446,#161d29);color:#ffe9a8;
+ font:900 9px/1 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.04em;
+ display:grid;place-items:center;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+ box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .05s}
+.bab .hintbtn[hidden]{display:none}
+.bab .hintbtn.on{background:linear-gradient(#ffe490,#efb32c);color:#231803;border-color:#ffe08a;
+ box-shadow:0 0 12px rgba(255,198,74,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.bab .hintbtn:active{transform:translateY(1px)}
+
 .bab .hintdot{display:none}
 
 .bcv{position:relative}
@@ -463,6 +485,21 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bsheet .sf button#bResExt{background:linear-gradient(#ffe490,#efb32c);color:#221703;border-color:#ffe08a}
 .bsheet .sh.rcard{text-align:center}
 .bsheet .rt{font-size:17px;font-weight:900;color:#ffe27a;margin:4px 0 6px;text-shadow:0 0 12px rgba(255,200,60,.5)}
+/* 쿠션 진입 축하 이벤트 창 */
+#bCushWin{background:rgba(10,5,0,.6)}
+.bsheet .sh.cwin{position:relative;max-width:250px;text-align:center;padding:16px 14px 14px;
+ border:1px solid rgba(255,214,106,.8);background:radial-gradient(circle at 50% -10%,#6b4406,#2a1a04 58%,#140d02);
+ box-shadow:0 0 0 2px rgba(255,214,106,.3),0 0 34px rgba(255,170,30,.6),0 18px 40px rgba(0,0,0,.7);
+ animation:cwpop .42s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes cwpop{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
+.bsheet .cwi{font-size:40px;line-height:1;filter:drop-shadow(0 0 14px rgba(255,150,40,.95));animation:cwfire .55s ease-in-out infinite alternate}
+@keyframes cwfire{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.14) rotate(5deg)}}
+.bsheet .cwt{font-size:25px;font-weight:900;color:#ffe27a;letter-spacing:-.02em;margin:3px 0 5px;
+ text-shadow:0 0 18px rgba(255,190,60,.95),0 2px 0 rgba(90,50,0,.6)}
+.bsheet .cws{font-size:11.5px;font-weight:800;color:#ffd9a0;word-break:keep-all}
+.bsheet .cwk{margin-top:11px;font:inherit;font-size:12px;font-weight:900;padding:8px 24px;border-radius:10px;border:1px solid #ffe08a;
+ background:linear-gradient(#ffe490,#efb32c);color:#231803;cursor:pointer;box-shadow:0 4px 0 #8a5f00}
+.bsheet .cwk:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5f00}
 .bsheet .rs{font-size:22px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;margin-bottom:10px}
 .bsheet .rsub{display:block;font-size:10.5px;font-weight:700;color:#9fb2ca;margin-top:5px;letter-spacing:-.01em}
 
@@ -571,7 +608,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 <div class="bwrap" id="bWrap">
   <div class="bhud" id="bHud">
     <button type="button" class="bhome" id="bHome">← 홈</button>
-    <span class="it" id="hudScore"><i>점수</i><b id="bScore">0</b></span>
+    <span class="it" id="hudScore"><i id="hudScoreK">남은</i><b id="bScore">0</b></span>
     <span class="it p1" id="hudP1" hidden><i><em class="cdw"></em>1P</i><b id="bP1">0</b></span>
     <span class="it p2" id="hudP2" hidden><i><em class="cdy"></em>2P</i><b id="bP2">0</b></span>
     <span class="it"><i>이닝</i><b id="bInn">0</b></span>
@@ -591,7 +628,6 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
     <span class="chips">
       <button type="button" class="chip" id="bGuide" aria-pressed="true">가이드 ON</button>
       <button type="button" class="chip sm" id="bHelpBtn" aria-label="당구 용어와 기술 보기">📖</button>
-      <button type="button" class="chip sm" id="bRecBtn" aria-label="샷 힌트 찾기 (연습 모드)">💡</button>
       <button type="button" class="chip sm" id="bBgm" aria-pressed="true" aria-label="배경음악 켜기·끄기·다음 곡">♪1</button>
       <button type="button" class="chip sm" id="bSound" aria-pressed="true" aria-label="사운드 켜기·끄기">🔊</button>
       <button type="button" class="chip sm" id="bSetBtn" aria-label="수지·규칙 설정">⚙</button>
@@ -600,11 +636,11 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
   </div>
   <div class="bhint" id="bHint">1단계 조준 · <b>A</b> 누른 채 스틱=3배속 · <b>A</b>=진행 · <b>B</b>=취소</div>
   <div class="bmid">
-    <aside class="bside" id="bSideL" aria-label="1P 점수 현황판">
-      <div class="shd"><span class="sd w" id="slDot"></span><span class="snm" id="slName">1P</span></div>
-      <canvas class="abe" id="slAbe" aria-label="1P 주판 점수판"></canvas>
-      <div class="led" id="slLed">0<i>/100</i></div>
-      <div class="scb" id="slCush" hidden>🔥쿠션</div>
+    <aside class="bside" id="bSideL" aria-label="내 점수 전광판">
+      <div class="shd"><span class="sd w" id="slDot"></span><span class="snm" id="slName">연습</span></div>
+      <div class="lcd" id="slLed"><b>0</b><i>/100</i></div>
+      <div class="pbar" id="slBarBox"><span id="slBar"></span></div>
+      <div class="scb" id="slCush" hidden>🔥 쿠션 진입</div>
     </aside>
     <div class="bcv">
     <canvas id="bTable" width="280" height="520" aria-label="3구 당구대"></canvas>
@@ -621,7 +657,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
           <div class="shr"><span>2P 수지</span><div class="stepper" data-p="2"><button type="button" class="smin" aria-label="2P 수지 한 단계 내리기">−</button><b id="p2v">100</b><button type="button" class="splus" aria-label="2P 수지 한 단계 올리기">+</button></div><em class="sn" id="p2n">10점</em></div>
           <div class="presets" id="optP2"></div>
         </div>
-        <div class="shr"><span>빠꾸 (-10점)</span><button type="button" class="tg on" id="bQuick" aria-pressed="true">ON</button></div>
+        <div class="shr"><span>빠꾸 (+10점)</span><button type="button" class="tg on" id="bQuick" aria-pressed="true">ON</button></div>
         <div class="bgmcr">🎵 Kevin MacLeod(incompetech.com) — "Airport Lounge", "Bossa Antigua", "Lobby Time"<br><span>Licensed under Creative Commons: By Attribution 4.0 · creativecommons.org/licenses/by/4.0/</span></div>
         <div class="sf"><button type="button" id="bSetClose">닫기</button></div>
       </div>
@@ -631,9 +667,9 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
         <div class="shh">📖 당구 용어 · 기술</div>
         <div class="hsec">기본 룰 · 수지</div>
         <ul class="hlist">
-          <li><b>3쿠션</b> 수구가 쿠션에 3번 이상 닿은 뒤 적구 2개를 차례로 맞히면 1득점입니다. 한 번에 <b>10점</b>이 올라요.</li>
-          <li><b>수지</b> 게임 목표 점수입니다(수지 30~500). 목표까지 10점이 남으면 <b>쿠션 진입</b> — 마지막 한 방이 남았다는 뜻이에요.</li>
-          <li><b>빠꾸</b> 공을 하나도 못 맞히면 -10점. 힘 조절이 안 될 땐 살짝만 쳐도 됩니다.</li>
+          <li><b>3쿠션</b> 수구가 쿠션에 3번 이상 닿은 뒤 적구 2개를 차례로 맞히면 1득점입니다. 한 번에 <b>10점이 줄어요</b>(남은 점수 차감).</li>
+          <li><b>수지</b> 시작할 때의 남은 점수입니다(수지 30~500). 전광판은 <b>수지 100 → 90 → … → 0</b> 으로 줄어들고, 남은 점수가 <b>10점</b>이 되면 <b>쿠션 진입</b> — 마지막 한 방이 남았다는 뜻이에요.</li>
+          <li><b>빠꾸</b> 공을 하나도 못 맞히면 <b>+10점 복구</b>(남은 점수가 10점 늘어납니다. 처음 수지를 넘지는 않아요). 힘 조절이 안 될 땐 살짝만 쳐도 됩니다.</li>
           <li><b>쫑(키스)</b> 제1적구를 맞고 나온 수구가 제2적구를 가로막아 못 맞히는 것.</li>
         </ul>
         <div class="hsec">당점과 구질</div>
@@ -657,21 +693,30 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
         <div class="sf"><button type="button" id="bHelpClose">닫기</button></div>
       </div>
     </div>
+    <div class="bsheet" id="bCushWin" hidden>
+      <div class="sh cwin">
+        <div class="cwi" aria-hidden="true">🔥</div>
+        <div class="cwt">쿠션 진입!</div>
+        <div class="cws" id="bCushWinS">남은 10점 — 마지막 한 방!</div>
+        <button type="button" class="cwk" id="bCushWinOk">확인</button>
+      </div>
+    </div>
     <div class="bsheet" id="bRes" hidden>
       <div class="sh rcard">
         <div class="rt" id="bResT">1P 승리</div>
         <div class="rs" id="bResS">10 : 8</div>
-        <div class="sf"><button type="button" id="bResNew">새 판</button><button type="button" id="bResExt" hidden>1점 연장</button><button type="button" id="bResClose">계속 보기</button></div>
+        <div class="sf"><button type="button" id="bResNew">새 판</button><button type="button" id="bResExt" hidden>10점 연장</button><button type="button" id="bResClose">계속 보기</button></div>
       </div>
     </div>
     </div>
-    <aside class="bside" id="bSideR" aria-label="2P·기록 현황판">
-      <div class="shd"><span class="sd y" id="srDot"></span><span class="snm" id="srName">2P</span></div>
-      <canvas class="abe" id="srAbe" aria-label="2P 주판 점수판"></canvas>
-      <div class="led" id="srLed">0<i>/100</i></div>
-      <div class="scb" id="srCush" hidden>🔥쿠션</div>
-      <div class="sln" id="srL1"></div>
-      <div class="sln" id="srL2"></div>
+    <aside class="bside info" id="bSideR" aria-label="2P·기록 전광판">
+      <div class="shd"><span class="sd y" id="srDot"></span><span class="snm" id="srName">기록</span></div>
+      <div class="lcd" id="srLed"><b>0</b><i>/100</i></div>
+      <div class="pbar" id="srBarBox"><span id="srBar"></span></div>
+      <div class="scb" id="srCush" hidden>🔥 쿠션 진입</div>
+      <div class="stt"><em>이닝</em><b id="srL1">0</b></div>
+      <div class="stt"><em>하이런</em><b id="srL2">0</b></div>
+      <div class="stt" id="srK3"><em>직전 샷</em><b id="srL3" class="sm">—</b></div>
     </aside>
   </div>
   <div class="bdeck" id="bDeck">
@@ -684,6 +729,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
       <span id="bSpinInfo">상 +0 · 우 +0 · 큐각 0°</span>
     </div>
     <div class="bab">
+      <button type="button" class="hintbtn" id="bRecBtn" aria-label="샷힌트 — 3쿠션 득점 길 찾기 (연습 모드)" hidden>💡 샷힌트</button>
       <button type="button" class="abtn b" id="bB" aria-label="B 취소">B</button>
       <button type="button" class="abtn a" id="bA" aria-label="A 실행">A</button>
     </div>
@@ -1599,14 +1645,15 @@ async function tjRun(){
   var elCush = document.getElementById('bCush'), elStreak = document.getElementById('bStreak');
   var elP1 = document.getElementById('bP1'), elP2 = document.getElementById('bP2');
   var hudScore = document.getElementById('hudScore'), hudP1 = document.getElementById('hudP1'), hudP2 = document.getElementById('hudP2');
+  var hudScoreK = document.getElementById('hudScoreK');
   var hudStreak = document.getElementById('hudStreak');
   var elModes = document.getElementById('bModes');
   var bSet = document.getElementById('bSet'), bRes = document.getElementById('bRes');
   var optP1 = document.getElementById('optP1'), optP2 = document.getElementById('optP2');
   var bQuick = document.getElementById('bQuick'), bResT = document.getElementById('bResT'), bResS = document.getElementById('bResS');
   var bResExt = document.getElementById('bResExt');
-  /* Korean club handicap (수지) ladder: the 수지 number is the handicap index and
-     the game is played to the matching number of points (수지 100 = 10점). */
+  /* 수지 is the points still on the board at the start: 수지 150 = the board counts
+     150 -> 0 as the shots go in (each successful 3-cushion shot takes 10 off). */
   var SUJI = [30, 50, 80, 100, 120, 150, 200, 250, 300, 400, 500];
   /* 수지 is the target score itself: 수지 150 = the game is played to 150 points
      (each successful 3-cushion shot is worth 10). */
@@ -1631,11 +1678,14 @@ async function tjRun(){
   var elHint = document.getElementById('bHint');
   var elSideL = document.getElementById('bSideL'), elSideR = document.getElementById('bSideR');
   var elSlDot = document.getElementById('slDot'), elSlName = document.getElementById('slName');
-  var elSlAbe = document.getElementById('slAbe'), elSlLed = document.getElementById('slLed');
+  var elSlLed = document.getElementById('slLed');
+  var elSlBarBox = document.getElementById('slBarBox'), elSlBar = document.getElementById('slBar');
   var elSlCush = document.getElementById('slCush');
   var elSrDot = document.getElementById('srDot'), elSrName = document.getElementById('srName');
-  var elSrAbe = document.getElementById('srAbe'), elSrLed = document.getElementById('srLed');
+  var elSrLed = document.getElementById('srLed');
+  var elSrBarBox = document.getElementById('srBarBox'), elSrBar = document.getElementById('srBar');
   var elSrCush = document.getElementById('srCush'), elSrL1 = document.getElementById('srL1'), elSrL2 = document.getElementById('srL2');
+  var elSrK3 = document.getElementById('srK3'), elSrL3 = document.getElementById('srL3');
   var elCushBadge = document.getElementById('bCushBadge');
   var spinCv = document.getElementById('bSpin'), spx = spinCv.getContext('2d');
 
@@ -1650,7 +1700,7 @@ async function tjRun(){
   var score = 0, innings = 0, streak = 0, bestStreak = 0, shotCush = 0, hits = [];
   var mode = 'solo';                       /* solo | vs */
   var vs = { turn: 1, p1: 0, p2: 0 };
-  var m = { p1t: 100, p2t: 100, phase: 'play', quick: true, over: false, result: '', soloT: 100, soloDone: false, p1s: 100, p2s: 100, soloS: 100 };
+  var m = { p1t: 100, p2t: 100, phase: 'play', quick: true, over: false, result: '', soloT: 100, soloDone: false, p1s: 100, p2s: 100, soloS: 100, cush: {} };
   var scoredShot = false, winner = 0, misses = 0;
   var lastCush = 0, lastHits = 0;
   var guideOn = true, soundOn = true;
@@ -1753,7 +1803,64 @@ async function tjRun(){
     tone(196, 0.45, .16, .1, 'square');
   }
   function sfxWin() {
-    [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, i * 0.1, .22, .13); });
+    /* 승리 팡파르: 빠르게 올라가는 아르페지오 + 긴 마지막 화음 */
+    [523, 659, 784, 1046].forEach(function (f, i) { tone(f, i * 0.09, .22, .12); });
+    tone(1318, 0.38, .32, .13);
+    [1046, 1318, 1568, 2093].forEach(function (f) { tone(f, 0.62, .75, .085, 'triangle'); });
+  }
+  /* ---------- 승리 세레모니: 컬러 컨페티 ---------- */
+  var cfCv = null, cfCtx = null, cfParts = [], cfRaf = 0, cfUntil = 0;
+  function confettiBurst(count) {
+    if (!cfCv) {
+      cfCv = document.createElement('canvas');
+      cfCv.id = 'bConfetti';
+      cfCv.setAttribute('aria-hidden', 'true');
+      cfCv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:60';
+      document.body.appendChild(cfCv);
+      cfCtx = cfCv.getContext('2d');
+    }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cfCv.width = Math.round(window.innerWidth * dpr);
+    cfCv.height = Math.round(window.innerHeight * dpr);
+    cfCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cols = ['#ffd76a', '#ff5f3f', '#4fc3ff', '#7cf0a8', '#ff8ad4', '#ffffff', '#b388ff', '#ffb300'];
+    var n = count || 140, i, a, sp;
+    for (i = 0; i < n; i++) {
+      a = -Math.PI / 2 + (Math.random() - 0.5) * 2.3;
+      sp = 4.5 + Math.random() * 8;
+      cfParts.push({
+        x: window.innerWidth * (0.15 + Math.random() * 0.7), y: window.innerHeight * 0.62,
+        vx: Math.cos(a) * sp * (0.55 + Math.random() * 0.9),
+        vy: Math.sin(a) * sp - Math.random() * 6,
+        w: 5 + Math.random() * 6, h: 8 + Math.random() * 9,
+        rot: Math.random() * 6.2832, vr: (Math.random() - 0.5) * 0.4,
+        col: cols[(Math.random() * cols.length) | 0], life: 1
+      });
+    }
+    cfUntil = performance.now() + 2600;
+    if (!cfRaf) cfRaf = requestAnimationFrame(cfStep);
+  }
+  function cfStep() {
+    if (!cfCtx) { cfRaf = 0; return; }
+    var W = window.innerWidth, H = window.innerHeight;
+    cfCtx.clearRect(0, 0, W, H);
+    var alive = 0, i, p;
+    for (i = 0; i < cfParts.length; i++) {
+      p = cfParts[i];
+      p.vy += 0.17; p.vx *= 0.995; p.vy *= 0.998;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.0055;
+      if (p.y > H + 40 || p.life <= 0) { cfParts.splice(i--, 1); continue; }
+      alive++;
+      cfCtx.save();
+      cfCtx.translate(p.x, p.y);
+      cfCtx.rotate(p.rot);
+      cfCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      cfCtx.fillStyle = p.col;
+      cfCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cfCtx.restore();
+    }
+    if (alive > 0 || performance.now() < cfUntil) cfRaf = requestAnimationFrame(cfStep);
+    else { cfRaf = 0; cfCtx.clearRect(0, 0, W, H); cfParts.length = 0; }
   }
   /* cue tip on phenolic: a short springy "톡" - bright noise attack + quick
      pitch-drop body, louder and harder the more power is put into the shot */
@@ -1886,6 +1993,11 @@ async function tjRun(){
     o.connect(g).connect(out()); o.start(t); o.stop(t + dur + 0.03);
   }
   function sfxScore() { tone(523, 0, .12, .12); tone(659, .09, .12, .12); tone(784, .18, .14, .13); tone(1046, .3, .26, .14); }
+  /* 쿠션 진입 축하: 짧게 올라가는 네 음 + 반짝이는 마무리 */
+  function sfxCushIn() {
+    [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, i * 0.075, .18, .12, 'triangle'); });
+    tone(2093, 0.32, .38, .075);
+  }
   function sfxMiss() { tone(330, 0, .12, .09, 'triangle'); tone(247, .1, .18, .09, 'triangle'); }
   function sfxCancel() { tone(300, 0, .07, .07, 'triangle'); }
   function startGaugeTone() {
@@ -2109,7 +2221,7 @@ async function tjRun(){
         if (mode === 'vs') { if (vs.turn === 1) vs.p1 += SCORE_STEP; else vs.p2 += SCORE_STEP; }
         else score += SCORE_STEP;
         streak++; if (streak > bestStreak) bestStreak = streak;
-        popup(obj.x, obj.y, '+' + SCORE_STEP + ' 득점!', '#ffe27a');
+        popup(obj.x, obj.y, (mode === 'solo' && !(m.soloT > 0)) ? '+' + SCORE_STEP : '-' + SCORE_STEP, '#ffe27a');
         sfxScore();
         flashUntil = performance.now() + 420;
         updateHud();
@@ -2125,14 +2237,8 @@ async function tjRun(){
         if (mode === 'vs' && mineBefore + SCORE_STEP > otherBefore && mineBefore <= otherBefore) {
           line = '⚡ 역전! ' + line;
         }
-        say(line + '  +' + SCORE_STEP, 1900);
-        /* 10 points left on the 수지: the last-cushion call */
-        if (myTarget() > 0 && myTarget() - myScore() === SCORE_STEP) {
-          var nm = myName();
-          setTimeout(function () {
-            say(nm ? (nm + ' 쿠션 진입! 🔥') : '🔥 마지막 쿠션 진입!', 2200);
-          }, 1750);
-        }
+        say(line + '  -' + SCORE_STEP + (myTarget() > 0 ? ' · 남은 ' + pointsLeft(myScore(), myTarget()) : ''), 1900);
+        /* 10 points left on the 수지: the last-cushion call (celebration popup fires from updatePanels) */
       } else {
         streak = 0;
         toast('아깝다! 쿠션 ' + shotCush + '회 (3회 필요) — 한 끗 차이', 1600);
@@ -2151,7 +2257,7 @@ async function tjRun(){
       if (noHit) {
         if (m.quick) {
           penalty();
-          toast('앗! 빠꾸 -' + SCORE_STEP + '점' + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : ''), 1900);
+          toast('앗! 빠꾸 +' + SCORE_STEP + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : (myTarget() > 0 ? ' · 남은 ' + pointsLeft(myScore(), myTarget()) : '')), 1900);
           sfxQuick();
         } else {
           toast('노히트 — 미스', 1500);
@@ -2233,38 +2339,39 @@ async function tjRun(){
     m.over = true; m.result = who;
     winner = who === '1p' ? 1 : who === '2p' ? 2 : 0;
     bResT.textContent = who === 'draw' ? '무승부' : (who === '1p' ? '🏆 1P 승리!' : '🏆 2P 승리!');
-    bResS.innerHTML = '1P ' + vs.p1 + '/' + m.p1t + ' &nbsp;·&nbsp; ' + vs.p2 + '/' + m.p2t + ' 2P'
+    bResS.innerHTML = '1P 남은 ' + pointsLeft(vs.p1, m.p1t) + '<br>2P 남은 ' + pointsLeft(vs.p2, m.p2t)
       + '<span class="rsub">' + innings + '이닝 진행</span>';
     bResExt.hidden = (who !== 'draw');
     bResNew.textContent = '새 판';
     bResClose.textContent = '계속 보기';
     bRes.hidden = false;
-    if (who === 'draw') { sfxScore(); toast('무승부 — 1점 연장으로 이어갈 수 있어요', 2200); }
-    else { sfxWin(); toast(bResT.textContent + '!', 2600); }
+    if (who === 'draw') { sfxScore(); toast('무승부 — 10점 연장으로 이어갈 수 있어요', 2200); }
+    else { sfxWin(); confettiBurst(150); toast(bResT.textContent + '!', 2600); }
     updateHud();
   }
 
   function resetMatch(keepTargets) {
     vs = { turn: 1, p1: 0, p2: 0 };
     score = 0; innings = 0; streak = 0; winner = 0; misses = 0;
-    m.phase = 'play'; m.over = false; m.result = ''; m.soloDone = false;
+    m.phase = 'play'; m.over = false; m.result = ''; m.soloDone = false; m.cush = {};
     if (!keepTargets) { /* keep current 수지 */ }
     bRes.hidden = true; bSet.hidden = true;
     rack(); stopGaugeTone(); power = 0; setStage('aim');
     updateHud();
-    toast(mode === 'vs' ? ('2인 — 1P 흰공 ' + m.p1t + '점 · 2P 노란공 ' + m.p2t + '점') : (m.soloT > 0 ? ('연습 — 목표 ' + m.soloT + '점') : '목표 없이 자유 연습'), 1600);
+    toast(mode === 'vs' ? ('2인 — 1P 흰공 수지 ' + m.p1t + ' · 2P 노란공 수지 ' + m.p2t + ' (남은 점수 ' + m.p1t + '부터 시작)') : (m.soloT > 0 ? ('연습 — 수지 ' + m.soloT + '에서 시작, 0까지 차감') : '목표 없이 자유 연습'), 1700);
   }
 
   /* solo target reached: the same result card, with the practice numbers */
   function showSoloWin() {
-    bResT.textContent = '🏆 목표 달성!';
-    bResS.innerHTML = m.soloT + '점 달성'
+    bResT.textContent = '🏆 수지 클리어!';
+    bResS.innerHTML = '수지 ' + m.soloT + ' 클리어'
       + '<span class="rsub">' + innings + '이닝 · 실패 ' + misses + '</span>';
     bResExt.hidden = true;
     bResNew.textContent = '다시 도전';
     bResClose.textContent = '계속 연습';
     bRes.hidden = false;
-    toast('목표 ' + m.soloT + '점 달성!', 2000);
+    confettiBurst(130);
+    toast('수지 ' + m.soloT + ' 클리어! 남은 0점', 2000);
   }
 
   function popup(x, y, txt, col) { fx.push({ x: x, y: y, t: 0, txt: txt, col: col || '#fff' }); }
@@ -2273,12 +2380,13 @@ async function tjRun(){
   /* ---------- HUD / stage ---------- */
   function updateHud() {
     var solo = (mode === 'solo');
-    elScore.textContent = (mode === 'solo' && m.soloT > 0) ? score + '/' + m.soloT : score;
-    elP1.textContent = vs.p1 + '/' + m.p1t;
-    elP2.textContent = vs.p2 + '/' + m.p2t;
+    elScore.textContent = (mode === 'solo' && m.soloT > 0) ? (pointsLeft(score, m.soloT) + '/' + m.soloT) : ((mode === 'solo') ? ('+' + score) : score);
+    elP1.textContent = pointsLeft(vs.p1, m.p1t) + '/' + m.p1t;
+    elP2.textContent = pointsLeft(vs.p2, m.p2t) + '/' + m.p2t;
     elInn.textContent = innings;
     elCush.textContent = shotCush;
     elStreak.textContent = streak;
+    if (hudScoreK) hudScoreK.textContent = (solo && m.soloT > 0) ? '남은' : '점수';
     hudScore.hidden = !solo;
     hudP1.hidden = solo;
     hudP2.hidden = solo;
@@ -2296,134 +2404,87 @@ async function tjRun(){
     }
   }
 
-  /* ---------- billiard-hall score boards (abacus + LED) ---------- */
-  function ledText(el, big, sub) {
+  /* ---------- billiard-hall LED score boards ---------- */
+  function lcdText(el, big, sub) {
     if (!el) return;
-    el.innerHTML = big + (sub == null ? '' : '<i>' + sub + '</i>');
+    el.innerHTML = '<b>' + big + '</b>' + (sub == null ? '' : '<i>' + sub + '</i>');
   }
-  function drawAbacus(cvEl, target, got) {
-    if (!cvEl || cvEl.hidden) return;
-    var cssW = cvEl.clientWidth, cssH = cvEl.clientHeight;
-    if (cssW < 8 || cssH < 8) return;
-    var n = Math.max(1, Math.round((target || 0) / SCORE_STEP));     /* one bead per 10 points */
-    var r = Math.min(window.devicePixelRatio || 1, 2.5);
-    if (cvEl.width !== Math.round(cssW * r) || cvEl.height !== Math.round(cssH * r)) {
-      cvEl.width = Math.round(cssW * r); cvEl.height = Math.round(cssH * r);
-    }
-    var g = cvEl.getContext('2d');
-    g.setTransform(r, 0, 0, r, 0, 0);
-    g.clearRect(0, 0, cssW, cssH);
-    var scored = Math.max(0, Math.min(n, Math.round((got || 0) / SCORE_STEP)));
-    var top = 4, bot = cssH - 4, span = bot - top;
-    var gap = Math.min(7, span * 0.04);
-    var step = Math.min(26, (span - gap) / n);
-    var bh = Math.max(3, step * 0.62), bw = Math.min(cssW - 8, 32);
-    var mid = cssW / 2;
-    var total = n * step + gap;
-    var y0 = top + Math.max(0, (span - total) / 2);
-    var wxs = [-bw * 0.32, bw * 0.32];
-
-    function beadPath(x, y, w, h) {
-      g.beginPath();
-      if (g.roundRect) g.roundRect(x, y, w, h, h / 2);
-      else g.rect(x, y, w, h);
-    }
-    /* steel wires: brushed highlight down the middle, dark edges */
-    wxs.forEach(function (dx) {
-      var wg = g.createLinearGradient(mid + dx - 1.2, 0, mid + dx + 1.2, 0);
-      wg.addColorStop(0, '#6f7885'); wg.addColorStop(.45, '#eef3f9');
-      wg.addColorStop(.55, '#b9c2cd'); wg.addColorStop(1, '#5d6673');
-      g.strokeStyle = wg; g.lineWidth = 1.7; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(mid + dx, top - 3); g.lineTo(mid + dx, bot + 3); g.stroke();
-      /* end caps */
-      g.beginPath(); g.arc(mid + dx, top - 3.4, 1.7, 0, 6.2832);
-      g.fillStyle = '#cfd7e2'; g.fill();
-      g.beginPath(); g.arc(mid + dx, bot + 3.4, 1.7, 0, 6.2832);
-      g.fillStyle = '#cfd7e2'; g.fill();
-    });
-
-    function drawBead(y, kind) {
-      var x = mid - bw / 2;
-      g.save();
-      if (kind !== 'empty') { g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 3.5; g.shadowOffsetY = 1.6; }
-      beadPath(x, y - bh / 2, bw, bh);
-      var gr = g.createLinearGradient(0, y - bh / 2, 0, y + bh / 2);
-      if (kind === 'red') {
-        gr.addColorStop(0, '#ffe6dc'); gr.addColorStop(.2, '#ff7457');
-        gr.addColorStop(.58, '#cf2a15'); gr.addColorStop(1, '#6b0b02');
-      } else if (kind === 'white') {
-        gr.addColorStop(0, '#ffffff'); gr.addColorStop(.28, '#f7f4e8');
-        gr.addColorStop(.72, '#cdc6b2'); gr.addColorStop(1, '#8e8776');
-      } else {
-        gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(1, 'rgba(255,255,255,.03)');
-      }
-      g.fillStyle = gr; g.fill();
-      g.restore();
-      beadPath(x, y - bh / 2, bw, bh);
-      g.strokeStyle = kind === 'empty' ? 'rgba(255,255,255,.22)' : 'rgba(24,16,8,.55)';
-      g.lineWidth = kind === 'empty' ? 0.9 : 0.8; g.stroke();
-      if (kind === 'empty') return;
-      /* gloss + shadow inside the bead so it reads as a round piece of plastic */
-      g.save();
-      beadPath(x, y - bh / 2, bw, bh); g.clip();
-      var hl = g.createLinearGradient(0, y - bh / 2, 0, y + bh * 0.12);
-      hl.addColorStop(0, 'rgba(255,255,255,.9)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = hl; g.fillRect(x, y - bh / 2, bw, bh * 0.6);
-      var sh = g.createLinearGradient(0, y + bh * 0.1, 0, y + bh / 2);
-      sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.28)');
-      g.fillStyle = sh; g.fillRect(x, y + bh * 0.1, bw, bh * 0.4);
-      g.beginPath();
-      g.arc(x + bw * 0.27, y - bh * 0.14, Math.max(0.55, bh * 0.11), 0, 6.2832);
-      g.fillStyle = 'rgba(255,255,255,.95)'; g.fill();
-      g.restore();
-    }
-
-    /* remaining beads on top, scored beads slid down past the gap: 4 white then 1 red */
-    var dark = n - scored, i, y;
-    for (i = 0; i < dark; i++) drawBead(y0 + bh / 2 + step * i, 'empty');
-    for (i = 0; i < scored; i++) {
-      var j = scored - 1 - i;                  /* 0 = the bead that just dropped */
-      drawBead(y0 + dark * step + gap + bh / 2 + step * i, (j % 5 === 4) ? 'red' : 'white');
-    }
+  /* club count-down: the board shows the points still left to make (수지 100 -> 100 ... 0) */
+  function pointsLeft(earned, target) {
+    return target > 0 ? Math.max(0, target - earned) : earned;
   }
   /* left board = the striker, right board = the other player (or the practice log) */
   function updatePanels() {
     if (!elSideL) return;
     var solo = (mode === 'solo');
     var ls = solo ? score : vs.p1, lt = solo ? m.soloT : m.p1t;
+    var free = !(lt > 0);
     elSlDot.hidden = false;
-    elSlName.textContent = solo ? '연습' : '1P';
-    elSlAbe.hidden = !(lt > 0);
-    ledText(elSlLed, ls, lt > 0 ? '/' + lt : '자유');
-    var nearCush = (lt > 0 && lt - ls === SCORE_STEP);
+    elSlName.textContent = '1P';
+    elSlLed.hidden = false;
+    lcdText(elSlLed, free ? '+' + ls : String(pointsLeft(ls, lt)), free ? '자유' : '수지 ' + lt);
+    var nearCush = (!free && pointsLeft(ls, lt) === SCORE_STEP);
     elSlCush.hidden = !nearCush;
     if (elCushBadge) elCushBadge.hidden = !nearCush;
+    if (nearCush) {
+      var who = solo ? 's' : 'p1';
+      if (!m.cush[who]) { m.cush[who] = true; cushEnter(who); }
+    }
     if (elRecBtn) elRecBtn.hidden = !solo;
+    elSlBarBox.hidden = free;
+    elSideL.classList.toggle('free', free);
+    if (!free) elSlBar.style.height = (100 * pointsLeft(ls, lt) / lt) + '%';
     elSideL.classList.toggle('act', solo ? true : (vs.turn === 1 && !m.over));
-    drawAbacus(elSlAbe, lt, ls);
     if (solo) {
       elSrDot.hidden = true;
       elSrName.textContent = '기록';
-      elSrAbe.hidden = true;
-      ledText(elSrLed, innings, '이닝');
+      elSrLed.hidden = true;
+      elSrBarBox.hidden = true;
       elSrCush.hidden = true;
-      elSrL1.textContent = '하이런 ' + bestStreak;
-      elSrL2.textContent = innings ? (lastCush + '쿠션·' + lastHits + '개') : '—';
+      elSrL1.textContent = innings;
+      elSrL2.textContent = bestStreak;
+      elSrL2.className = '';
+      elSrK3.hidden = false;
+      elSrL3.textContent = innings ? (lastCush + '쿠션·' + lastHits + '개') : '—';
+      elSrL3.className = 'sm';
       elSideR.classList.remove('act');
       elSideR.classList.add('info');
     } else {
       elSrDot.hidden = false;
       elSrName.textContent = '2P';
-      elSrAbe.hidden = !(m.p2t > 0);
-      ledText(elSrLed, vs.p2, '/' + m.p2t);
-      elSrCush.hidden = !(m.p2t > 0 && m.p2t - vs.p2 === SCORE_STEP);
-      elSrL1.textContent = '이닝 ' + innings;
-      elSrL2.textContent = '하이런 ' + bestStreak;
+      elSrLed.hidden = false;
+      lcdText(elSrLed, String(pointsLeft(vs.p2, m.p2t)), '수지 ' + m.p2t);
+      elSrBarBox.hidden = !(m.p2t > 0);
+      if (m.p2t > 0) elSrBar.style.height = (100 * pointsLeft(vs.p2, m.p2t) / m.p2t) + '%';
+      var near2 = (m.p2t > 0 && pointsLeft(vs.p2, m.p2t) === SCORE_STEP);
+      elSrCush.hidden = !near2;
+      if (near2 && !m.cush.p2) { m.cush.p2 = true; cushEnter('p2'); }
+      elSrL1.textContent = innings;
+      elSrL2.textContent = bestStreak;
+      elSrL2.className = '';
+      elSrK3.hidden = true;
       elSideR.classList.remove('info');
       elSideR.classList.toggle('act', vs.turn === 2 && !m.over);
-      drawAbacus(elSrAbe, m.p2t, vs.p2);
     }
   }
+
+  /* 쿠션 진입 축하 이벤트 창 — 남은 10점이 된 순간 한 번만 */
+  var bCushWin = document.getElementById('bCushWin'), bCushWinS = document.getElementById('bCushWinS');
+  var cushTimer = 0;
+  function cushClose() {
+    clearTimeout(cushTimer);
+    if (bCushWin) bCushWin.hidden = true;
+  }
+  function cushEnter(who) {
+    if (!bCushWin) return;
+    var nm = who === 'p2' ? '2P (노란공)' : (who === 'p1' ? '1P (흰공)' : '1P');
+    bCushWinS.textContent = nm + ' · 남은 10점 — 마지막 한 방!';
+    bCushWin.hidden = false;
+    sfxCushIn();
+    clearTimeout(cushTimer);
+    cushTimer = setTimeout(cushClose, 2600);
+  }
+  if (bCushWin) bCushWin.addEventListener('click', cushClose);
 
   function setMode(mm) {
     if (shotActive) return;
@@ -3409,15 +3470,15 @@ async function tjRun(){
     bQuick.addEventListener('click', function () {
       m.quick = !m.quick;
       renderOpts();
-      toast(m.quick ? '빠꾸 ON — 노히트는 -10점' : '빠꾸 OFF', 1200);
+      toast(m.quick ? '빠꾸 ON — 노히트는 +10점 복구' : '빠꾸 OFF', 1400);
     });
   }
   document.getElementById('bResNew').addEventListener('click', function () { resetMatch(false); });
   document.getElementById('bResClose').addEventListener('click', function () { bRes.hidden = true; });
   bResExt.addEventListener('click', function () {
-    m.p1t += 1; m.p2t += 1;
+    m.p1t += SCORE_STEP; m.p2t += SCORE_STEP;
     resetMatch(false);
-    toast('1점 연장 — 1P ' + m.p1t + '점 · 2P ' + m.p2t + '점', 2000);
+    toast('10점 연장 — 1P 수지 ' + m.p1t + ' · 2P 수지 ' + m.p2t, 2200);
   });
 
   /* chips */
@@ -3593,7 +3654,11 @@ async function tjRun(){
       return a ? { src: a.getAttribute('src'), idx: bgm.idx, on: bgm.on, paused: a.paused,
                    volume: +a.volume.toFixed(3), ended: a.ended, time: +a.currentTime.toFixed(1) } : null;
     },
-    resetMatch: function () { resetMatch(true); }
+    resetMatch: function () { resetMatch(true); },
+    finish: function (who) { finishMatch(who || '1p'); },
+    soloWin: function () { showSoloWin(); },
+    confetti: function () { confettiBurst(140); },
+    cushion: function (who) { cushEnter(who || 's'); }
   };
 })();
 
