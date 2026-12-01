@@ -1473,7 +1473,7 @@ async function tjRun(){
 
   /* ---------- table constants (metres) ---------- */
   var TBL = { W: 1.42, L: 2.84 };
-  var R = TBL.W / 40;                 /* ball radius ~ tableW/40 */
+  var R = TBL.W / 20;                 /* ball radius = tableW/20 (arcade size, 2x the old W/40) */
   var MASS = 0.2, INERT = 0.4 * MASS * R * R, GRAV = 9.81;
   var MU_SLIDE = 0.2, MU_ROLL = 0.02, SPIN_DECAY = 0.9;
   var CUSH_E = 0.76, CUSH_SPIN_K = 0.22, CUSH_SPIN_REV = -0.42;
