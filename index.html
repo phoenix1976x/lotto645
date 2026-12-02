@@ -484,7 +484,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bsheet .sf button{flex:1;font:inherit;font-size:11px;font-weight:800;padding:7px 4px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e3ecf8;cursor:pointer}
 .bsheet .sf button#bResExt{background:linear-gradient(#ffe490,#efb32c);color:#221703;border-color:#ffe08a}
 .bsheet .sh.rcard{text-align:center}
-.bsheet .rt{font-size:17px;font-weight:900;color:#ffe27a;margin:4px 0 6px;text-shadow:0 0 12px rgba(255,200,60,.5)}
+.bsheet .rt{font-size:22px;font-weight:900;color:#ffe27a;margin:6px 0 4px;text-shadow:0 0 16px rgba(255,200,60,.7);letter-spacing:1px}
 /* 캐릭터 팝업 & 말풍선 */
 .cw-char-wrap, .win-char-wrap{display:flex;flex-direction:column;align-items:center;position:relative;margin:0 auto 6px;width:100%}
 .cw-bubble, .win-bubble{
@@ -2280,7 +2280,7 @@ async function tjRun(){
         /* 방송 멘트: 쿠션 수, 연속, 역전을 한 줄로 */
         var line;
         if (inCush) {
-          line = '🏆 3쿠션 피니시! 수지 클리어!';
+          line = '🏆 3쿠션 피니시! 우승!';
         } else if (myTarget() > 0 && pointsLeft(myScore(), myTarget()) === 0) {
           line = '🔥 0점 도달! 마지막 쿠션 진입!';
         } else if (shotCush >= 5) {
@@ -2416,8 +2416,8 @@ async function tjRun(){
   function finishMatch(who) {
     m.over = true; m.result = who;
     winner = who === '1p' ? 1 : who === '2p' ? 2 : 0;
-    bResT.textContent = who === 'draw' ? '무승부' : (who === '1p' ? '🏆 1P 승리!' : '🏆 2P 승리!');
-    bResS.innerHTML = '1P ' + (m.p1Done ? '쿠션 클리어' : ('남은 ' + pointsLeft(vs.p1, m.p1t))) + '<br>2P ' + (m.p2Done ? '쿠션 클리어' : ('남은 ' + pointsLeft(vs.p2, m.p2t)))
+    bResT.textContent = who === 'draw' ? '무승부' : (who === '1p' ? '🏆 1P 우승!' : '🏆 2P 우승!');
+    bResS.innerHTML = (who === '1p' ? '1P 우승 달성!' : '2P 우승 달성!') + '<br>1P ' + (m.p1Done ? '피니시' : ('남은 ' + pointsLeft(vs.p1, m.p1t))) + ' · 2P ' + (m.p2Done ? '피니시' : ('남은 ' + pointsLeft(vs.p2, m.p2t)))
       + '<span class="rsub">' + innings + '이닝 진행</span>';
     bResExt.hidden = (who !== 'draw');
     bResNew.textContent = '새 판';
@@ -2457,8 +2457,8 @@ async function tjRun(){
 
   /* solo target reached: the same result card, with the practice numbers */
   function showSoloWin() {
-    bResT.textContent = '🏆 수지 클리어!';
-    bResS.innerHTML = '수지 ' + m.soloT + ' 클리어'
+    bResT.textContent = '🏆 우승!';
+    bResS.innerHTML = '🎉 우승을 축하합니다!'
       + '<span class="rsub">' + innings + '이닝 · 실패 ' + misses + '</span>';
     bResExt.hidden = true;
     bResNew.textContent = '다시 도전';
@@ -2477,7 +2477,7 @@ async function tjRun(){
     bRes.hidden = false;
     confettiBurst(140);
     playCharVoice(c.voice, c.line, c.pitch, c.rate);
-    toast('수지 ' + m.soloT + ' 클리어! 0점 쿠션 피니시', 2400);
+    toast('🏆 우승 달성!', 2400);
   }
 
   function popup(x, y, txt, col) { fx.push({ x: x, y: y, t: 0, txt: txt, col: col || '#fff' }); }
@@ -2634,7 +2634,7 @@ async function tjRun(){
     },
     {
       img: 'img/win_girl_3.webp', fallbackImg: 'img/win_girl_3.png',
-      voice: 'snd/win_voice_3.mp3', line: '수지 클리어... 역시 당신 실력, 너무 멋진데요?',
+      voice: 'snd/win_voice_3.mp3', line: '우승 축하해요... 역시 당신 실력, 너무 멋진데요?',
       style: '에메랄드 비키니 · 도발적 열정 톤', pitch: 0.88, rate: 0.96
     },
     {
