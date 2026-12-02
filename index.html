@@ -485,9 +485,33 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
 .bsheet .sf button#bResExt{background:linear-gradient(#ffe490,#efb32c);color:#221703;border-color:#ffe08a}
 .bsheet .sh.rcard{text-align:center}
 .bsheet .rt{font-size:17px;font-weight:900;color:#ffe27a;margin:4px 0 6px;text-shadow:0 0 12px rgba(255,200,60,.5)}
+/* 캐릭터 팝업 & 말풍선 */
+.cw-char-wrap, .win-char-wrap{display:flex;flex-direction:column;align-items:center;position:relative;margin:0 auto 6px;width:100%}
+.cw-bubble, .win-bubble{
+  position:relative;background:#ffe27a;color:#241500;font-size:12.5px;font-weight:900;
+  padding:6px 12px;border-radius:14px;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);
+  margin-bottom:8px;max-width:240px;word-break:keep-all;text-align:center;line-height:1.35;
+  animation:bubbleBounce .5s ease-in-out infinite alternate;
+}
+.cw-bubble::after, .win-bubble::after{
+  content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid #ffe27a;
+}
+.win-bubble{background:linear-gradient(135deg,#ff99bb,#ffe27a);color:#320a16;border-color:#ffe8f0}
+.win-bubble::after{border-top-color:#ff99bb}
+@keyframes bubbleBounce{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+
+.cw-char-img, .win-char-img{
+  width:160px;height:160px;object-fit:cover;object-position:center 20%;border-radius:18px;
+  border:2.5px solid rgba(255,226,122,.9);box-shadow:0 0 18px rgba(255,180,40,.55),0 8px 24px rgba(0,0,0,.6);
+  background:#111;animation:charPop .45s cubic-bezier(.2,1.5,.4,1) both;
+}
+.win-char-img{border-color:rgba(255,150,200,.95);box-shadow:0 0 24px rgba(255,100,180,.6),0 8px 24px rgba(0,0,0,.6)}
+@keyframes charPop{0%{transform:scale(.7) translateY(16px);opacity:0}70%{transform:scale(1.05) translateY(-3px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+
 /* 쿠션 진입 축하 이벤트 창 */
 #bCushWin{background:rgba(10,5,0,.6)}
-.bsheet .sh.cwin{position:relative;max-width:250px;text-align:center;padding:16px 14px 14px;
+.bsheet .sh.cwin{position:relative;max-width:280px;text-align:center;padding:14px 14px 16px;
  border:1px solid rgba(255,214,106,.8);background:radial-gradient(circle at 50% -10%,#6b4406,#2a1a04 58%,#140d02);
  box-shadow:0 0 0 2px rgba(255,214,106,.3),0 0 34px rgba(255,170,30,.6),0 18px 40px rgba(0,0,0,.7);
  animation:cwpop .42s cubic-bezier(.2,1.6,.4,1) both}
@@ -668,8 +692,8 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
         <div class="hsec">기본 룰 · 수지</div>
         <ul class="hlist">
           <li><b>기본 득점</b> 수구로 적구 2개를 모두 맞히면 <b>10점 득점</b>(남은 점수 차감)입니다. 어디를 먼저 닿든(공 먼저, 쿠션 먼저, 쿠션 몇 개든 상관없이) 공 2개를 다 맞히면 인정돼요!</li>
-          <li><b>쿠션 진입</b> 수지를 다 깎고 <b>남은 점수가 10점</b>이 되면 쿠션 진입! 마지막 1방만 <b>3쿠션 이상</b>으로 2개 공을 맞혀야 승리합니다.</li>
-          <li><b>수지</b> 시작할 때의 남은 점수입니다(수지 30~500). 전광판은 <b>수지 100 → 90 → … → 0</b> 으로 줄어들고, 남은 점수가 <b>10점</b>이 되면 <b>쿠션 진입</b> — 마지막 한 방이 남았다는 뜻이에요.</li>
+          <li><b>쿠션 진입</b> 수지 점수를 다 빼서 <b>전광판 0점(쿠션)에 도달</b>하면 쿠션 진입! 0점인 상태에서 마지막 한 방만 <b>3쿠션 이상</b>으로 2개 공을 맞혀야 승리합니다.</li>
+          <li><b>수지</b> 시작할 때의 점수입니다(수지 30~500). 전광판은 <b>수지 100 → 90 → … → 10 → 0(쿠션)</b> 으로 줄어들고, 0점에서 3쿠션을 성공하면 게임을 끝냅니다.</li>
           <li><b>빠꾸</b> 공을 하나도 못 맞히면 <b>+10점 복구</b>(남은 점수가 10점 늘어납니다. 처음 수지를 넘지는 않아요). 힘 조절이 안 될 땐 살짝만 쳐도 됩니다.</li>
           <li><b>쫑(키스)</b> 제1적구를 맞고 나온 수구가 제2적구를 가로막아 못 맞히는 것.</li>
         </ul>
@@ -696,14 +720,21 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
     </div>
     <div class="bsheet" id="bCushWin" hidden>
       <div class="sh cwin">
-        <div class="cwi" aria-hidden="true">🔥</div>
-        <div class="cwt">쿠션 진입!</div>
-        <div class="cws" id="bCushWinS">남은 10점 — 마지막 한 방!</div>
-        <button type="button" class="cwk" id="bCushWinOk">확인</button>
+        <div class="cw-char-wrap">
+          <div class="cw-bubble" id="bCushBubble">쿠션 진입! 마지막 3쿠션 가자!</div>
+          <img id="bCushImg" class="cw-char-img" src="img/cush_girl_1.webp" alt="쿠션 미소녀">
+        </div>
+        <div class="cwt">🔥 쿠션 진입!</div>
+        <div class="cws" id="bCushWinS">남은 0점 — 마지막 3쿠션으로 피니시!</div>
+        <button type="button" class="cwk" id="bCushWinOk">가자!</button>
       </div>
     </div>
     <div class="bsheet" id="bRes" hidden>
       <div class="sh rcard">
+        <div class="win-char-wrap" id="bWinCharWrap">
+          <div class="win-bubble" id="bWinBubble">와우... 대단해요. 승리를 축하드려요...</div>
+          <img id="bWinImg" class="win-char-img" src="img/win_girl_1.webp" alt="승리 축하">
+        </div>
         <div class="rt" id="bResT">1P 승리</div>
         <div class="rs" id="bResS">10 : 8</div>
         <div class="sf"><button type="button" id="bResNew">새 판</button><button type="button" id="bResExt" hidden>10점 연장</button><button type="button" id="bResClose">계속 보기</button></div>
@@ -1701,7 +1732,7 @@ async function tjRun(){
   var score = 0, innings = 0, streak = 0, bestStreak = 0, shotCush = 0, hits = [];
   var mode = 'solo';                       /* solo | vs */
   var vs = { turn: 1, p1: 0, p2: 0 };
-  var m = { p1t: 100, p2t: 100, phase: 'play', quick: true, over: false, result: '', soloT: 100, soloDone: false, p1s: 100, p2s: 100, soloS: 100, cush: {} };
+  var m = { p1t: 100, p2t: 100, phase: 'play', quick: true, over: false, result: '', soloT: 100, soloDone: false, p1Done: false, p2Done: false, p1s: 100, p2s: 100, soloS: 100, cush: {} };
   var scoredShot = false, winner = 0, misses = 0;
   var lastCush = 0, lastHits = 0;
   var guideOn = true, soundOn = true;
@@ -2211,53 +2242,76 @@ async function tjRun(){
   function myName() { return mode === 'vs' ? (vs.turn + 'P') : ''; }
   function say(txt, ms) { toast(txt, ms || 1700); }
 
-  /* 마지막 쿠션 진입 단계인지 확인: 남은 점수가 딱 10점(SCORE_STEP)일 때 */
+  /* 마지막 쿠션 진입 단계인지 확인: 자기 점수를 다 쳐서 남은 점수가 0점일 때 */
   function isCushionPhase() {
     var solo = (mode === 'solo');
     var s = solo ? score : (vs.turn === 1 ? vs.p1 : vs.p2);
     var t = solo ? m.soloT : (vs.turn === 1 ? m.p1t : m.p2t);
-    if (!(t > 0)) return false; /* 수지 목표가 없는 자유 연습은 항상 일반 득점 */
-    return pointsLeft(s, t) > 0 && pointsLeft(s, t) <= SCORE_STEP;
+    var done = solo ? m.soloDone : (vs.turn === 1 ? m.p1Done : m.p2Done);
+    if (!(t > 0) || done) return false; /* 수지 목표 없는 자유 연습이거나 이미 완료면 제외 */
+    return pointsLeft(s, t) === 0;
   }
 
   function cueHit(obj) {
     if (hits.indexOf(obj) >= 0) return;
     hits.push(obj);
     if (hits.length === 2) {
-      var needCush = isCushionPhase();
-      var cushionOk = !needCush || (shotCush >= 3);
+      var inCush = isCushionPhase();
+      var cushionOk = !inCush || (shotCush >= 3);
       if (cushionOk) {
         scoredShot = true;
         var mineBefore = myScore();
         var otherBefore = mode === 'vs' ? (vs.turn === 1 ? vs.p2 : vs.p1) : 0;
-        if (mode === 'vs') { if (vs.turn === 1) vs.p1 += SCORE_STEP; else vs.p2 += SCORE_STEP; }
-        else score += SCORE_STEP;
+        if (inCush) {
+          /* 0점 쿠션 상태에서 3쿠션 성공 -> 피니시! */
+          if (mode === 'solo') m.soloDone = true;
+          else if (vs.turn === 1) m.p1Done = true;
+          else m.p2Done = true;
+        } else {
+          /* 일반 득점: 10점 깎음 */
+          if (mode === 'vs') { if (vs.turn === 1) vs.p1 += SCORE_STEP; else vs.p2 += SCORE_STEP; }
+          else score += SCORE_STEP;
+        }
         streak++; if (streak > bestStreak) bestStreak = streak;
-        popup(obj.x, obj.y, (mode === 'solo' && !(m.soloT > 0)) ? '+' + SCORE_STEP : '-' + SCORE_STEP, '#ffe27a');
+        popup(obj.x, obj.y, inCush ? '🏆 피니시!' : ((mode === 'solo' && !(m.soloT > 0)) ? '+' + SCORE_STEP : '-' + SCORE_STEP), '#ffe27a');
         sfxScore();
         flashUntil = performance.now() + 420;
         updateHud();
-        /* 홀인원 방송 멘트: 쿠션 수, 연속, 역전을 한 줄로 */
+        /* 방송 멘트: 쿠션 수, 연속, 역전을 한 줄로 */
         var line;
-        if (needCush) line = '🏆 3쿠션 피니시! 수지 달성!';
-        else if (shotCush >= 5) line = '🎯 ' + shotCush + '쿠션 대회전!';
-        else if (shotCush === 4) line = '🎯 4쿠션 예술구!';
-        else if (shotCush >= 3) line = '🎯 깔끔한 3쿠션!';
-        else if (shotCush === 2) line = '✨ 2쿠션 나이스!';
-        else if (shotCush === 1) line = '✨ 1쿠션 나이스!';
-        else if (streak >= 4) line = '🔥 하이런 ' + streak + '연타!';
-        else if (streak === 3) line = '🔥 하이런 3연타!';
-        else if (streak === 2) line = '나이스 샷! 2연속';
-        else if (mineBefore === 0) line = '첫 득점! 좋은 출발';
-        else line = '🎉 득점 성공!';
+        if (inCush) {
+          line = '🏆 3쿠션 피니시! 수지 클리어!';
+        } else if (myTarget() > 0 && pointsLeft(myScore(), myTarget()) === 0) {
+          line = '🔥 0점 도달! 마지막 쿠션 진입!';
+        } else if (shotCush >= 5) {
+          line = '🎯 ' + shotCush + '쿠션 대회전!';
+        } else if (shotCush === 4) {
+          line = '🎯 4쿠션 예술구!';
+        } else if (shotCush >= 3) {
+          line = '🎯 깔끔한 3쿠션!';
+        } else if (shotCush === 2) {
+          line = '✨ 2쿠션 나이스!';
+        } else if (shotCush === 1) {
+          line = '✨ 1쿠션 나이스!';
+        } else if (streak >= 4) {
+          line = '🔥 하이런 ' + streak + '연타!';
+        } else if (streak === 3) {
+          line = '🔥 하이런 3연타!';
+        } else if (streak === 2) {
+          line = '나이스 샷! 2연속';
+        } else if (mineBefore === 0) {
+          line = '첫 득점! 좋은 출발';
+        } else {
+          line = '🎉 득점 성공!';
+        }
         if (mode === 'vs' && mineBefore + SCORE_STEP > otherBefore && mineBefore <= otherBefore) {
           line = '⚡ 역전! ' + line;
         }
-        say(line + '  -' + SCORE_STEP + (myTarget() > 0 ? ' · 남은 ' + pointsLeft(myScore(), myTarget()) : ''), 1900);
-        /* 10 points left on the 수지: the last-cushion call (celebration popup fires from updatePanels) */
+        var leftStr = myTarget() > 0 ? (pointsLeft(myScore(), myTarget()) === 0 ? ' · 0점 (쿠션 상태)' : ' · 남은 ' + pointsLeft(myScore(), myTarget())) : '';
+        say(line + (inCush ? '' : '  -' + SCORE_STEP) + leftStr, 1900);
       } else {
         streak = 0;
-        toast('🔥 쿠션 진입 중! 마지막은 3쿠션 이상 필요해요 (현재 ' + shotCush + '쿠션)', 1900);
+        toast('🔥 0점 쿠션 상태! 마지막은 3쿠션 이상 필요해요 (현재 ' + shotCush + '쿠션)', 1900);
         sfxMiss();
       }
       updateHud();
@@ -2291,8 +2345,7 @@ async function tjRun(){
     if (mode === 'vs') afterShotVs();
     if (mode === 'solo') {
       if (!scoredShot) misses++;
-      if (!m.soloDone && m.soloT > 0 && score >= m.soloT) {
-        m.soloDone = true;
+      if (m.soloDone && m.soloT > 0) {
         sfxWin();
         setTimeout(function () { if (running && mode === 'solo') showSoloWin(); }, 750);
       }
@@ -2312,38 +2365,44 @@ async function tjRun(){
   /* 빠꾸: cue ball hit no object ball -> ten points off (never below 0) */
   function penalty() {
     if (mode === 'vs') {
-      if (vs.turn === 1) vs.p1 = Math.max(0, vs.p1 - SCORE_STEP);
-      else vs.p2 = Math.max(0, vs.p2 - SCORE_STEP);
+      if (vs.turn === 1) {
+        vs.p1 = Math.max(0, vs.p1 - SCORE_STEP);
+        if (m.cush && vs.p1 < m.p1t) m.cush.p1 = false;
+      } else {
+        vs.p2 = Math.max(0, vs.p2 - SCORE_STEP);
+        if (m.cush && vs.p2 < m.p2t) m.cush.p2 = false;
+      }
     } else {
       score = Math.max(0, score - SCORE_STEP);
+      if (m.cush && score < m.soloT) m.cush.s = false;
     }
   }
 
   /* Korean 3C match flow: 1P first, equaliser (후구) for 2P when 1P reaches their 수지 */
   function afterShotVs() {
     if (m.over) return;
-    var reached1 = vs.p1 >= m.p1t, reached2 = vs.p2 >= m.p2t;
+    var done1 = m.p1Done, done2 = m.p2Done;
     if (scoredShot) {
-      if (vs.turn === 2 && reached2) {
-        if (reached1) { finishMatch('draw'); return; }      /* both reached -> draw */
+      if (vs.turn === 2 && done2) {
+        if (done1) { finishMatch('draw'); return; }          /* both finished -> draw */
         finishMatch('2p'); return;
       }
-      if (vs.turn === 1 && reached1 && m.phase === 'play') {
-        toast('1P 수지 도달! 이닝을 마치면 2P 후구', 1600);
+      if (vs.turn === 1 && done1 && m.phase === 'play') {
+        toast('1P 3쿠션 피니시 성공! 이닝을 마치면 2P 후구', 1800);
       }
       return;                                                /* scorer keeps the table */
     }
     /* inning over for the current player */
     if (m.phase === 'final') {                               /* 2P's last inning just ended */
-      finishMatch(reached2 ? 'draw' : '1p');
+      finishMatch(done2 ? (done1 ? 'draw' : '2p') : (done1 ? '1p' : 'draw'));
       return;
     }
     if (m.phase === 'over') return;
     vs.turn = vs.turn === 1 ? 2 : 1;
     switchCue();
-    if (vs.turn === 2 && reached1) {
+    if (vs.turn === 2 && done1) {
       m.phase = 'final';
-      toast('2P 마지막 이닝(후구) — 수지 ' + m.p2t + '점에 도전!', 2600);
+      toast('2P 마지막 이닝(후구) — 수지 ' + m.p2t + '점과 쿠션에 도전!', 2600);
       setTimeout(function () { if (running && !m.over) toast('2P 차례 — 노란공', 1400); }, 2700);
     } else {
       setTimeout(function () { if (running && !m.over) toast(vs.turn + 'P 차례 — ' + (vs.turn === 1 ? '흰공' : '노란공'), 1400); }, 1400);
@@ -2355,21 +2414,37 @@ async function tjRun(){
     m.over = true; m.result = who;
     winner = who === '1p' ? 1 : who === '2p' ? 2 : 0;
     bResT.textContent = who === 'draw' ? '무승부' : (who === '1p' ? '🏆 1P 승리!' : '🏆 2P 승리!');
-    bResS.innerHTML = '1P 남은 ' + pointsLeft(vs.p1, m.p1t) + '<br>2P 남은 ' + pointsLeft(vs.p2, m.p2t)
+    bResS.innerHTML = '1P ' + (m.p1Done ? '쿠션 클리어' : ('남은 ' + pointsLeft(vs.p1, m.p1t))) + '<br>2P ' + (m.p2Done ? '쿠션 클리어' : ('남은 ' + pointsLeft(vs.p2, m.p2t)))
       + '<span class="rsub">' + innings + '이닝 진행</span>';
     bResExt.hidden = (who !== 'draw');
     bResNew.textContent = '새 판';
     bResClose.textContent = '계속 보기';
     bRes.hidden = false;
-    if (who === 'draw') { sfxScore(); toast('무승부 — 10점 연장으로 이어갈 수 있어요', 2200); }
-    else { sfxWin(); confettiBurst(150); toast(bResT.textContent + '!', 2600); }
+    var elWrap = document.getElementById('bWinCharWrap');
+    if (who === 'draw') {
+      if (elWrap) elWrap.hidden = true;
+      sfxScore(); toast('무승부 — 10점 연장으로 이어갈 수 있어요', 2200);
+    } else {
+      /* 랜덤 글래머 수영복 승리 캐릭터 & 보이스 */
+      var c = WIN_CHARACTERS[Math.floor(Math.random() * WIN_CHARACTERS.length)];
+      var elImg = document.getElementById('bWinImg'), elBub = document.getElementById('bWinBubble');
+      if (elWrap) elWrap.hidden = false;
+      if (elImg) {
+        elImg.src = c.img;
+        elImg.onerror = function () { this.src = c.fallbackImg; };
+      }
+      if (elBub) elBub.textContent = c.line;
+      sfxWin(); confettiBurst(150);
+      playCharVoice(c.voice, c.line, c.pitch, c.rate);
+      toast(bResT.textContent + '!', 2600);
+    }
     updateHud();
   }
 
   function resetMatch(keepTargets) {
     vs = { turn: 1, p1: 0, p2: 0 };
     score = 0; innings = 0; streak = 0; winner = 0; misses = 0;
-    m.phase = 'play'; m.over = false; m.result = ''; m.soloDone = false; m.cush = {};
+    m.phase = 'play'; m.over = false; m.result = ''; m.soloDone = false; m.p1Done = false; m.p2Done = false; m.cush = {};
     if (!keepTargets) { /* keep current 수지 */ }
     bRes.hidden = true; bSet.hidden = true;
     rack(); stopGaugeTone(); power = 0; setStage('aim');
@@ -2385,9 +2460,21 @@ async function tjRun(){
     bResExt.hidden = true;
     bResNew.textContent = '다시 도전';
     bResClose.textContent = '계속 연습';
+
+    /* 랜덤 글래머 수영복 승리 캐릭터 & 보이스 */
+    var c = WIN_CHARACTERS[Math.floor(Math.random() * WIN_CHARACTERS.length)];
+    var elImg = document.getElementById('bWinImg'), elBub = document.getElementById('bWinBubble'), elWrap = document.getElementById('bWinCharWrap');
+    if (elWrap) elWrap.hidden = false;
+    if (elImg) {
+      elImg.src = c.img;
+      elImg.onerror = function () { this.src = c.fallbackImg; };
+    }
+    if (elBub) elBub.textContent = c.line;
+
     bRes.hidden = false;
-    confettiBurst(130);
-    toast('수지 ' + m.soloT + ' 클리어! 남은 0점', 2000);
+    confettiBurst(140);
+    playCharVoice(c.voice, c.line, c.pitch, c.rate);
+    toast('수지 ' + m.soloT + ' 클리어! 0점 쿠션 피니시', 2400);
   }
 
   function popup(x, y, txt, col) { fx.push({ x: x, y: y, t: 0, txt: txt, col: col || '#fff' }); }
@@ -2396,9 +2483,9 @@ async function tjRun(){
   /* ---------- HUD / stage ---------- */
   function updateHud() {
     var solo = (mode === 'solo');
-    elScore.textContent = (mode === 'solo' && m.soloT > 0) ? (pointsLeft(score, m.soloT) + '/' + m.soloT) : ((mode === 'solo') ? ('+' + score) : score);
-    elP1.textContent = pointsLeft(vs.p1, m.p1t) + '/' + m.p1t;
-    elP2.textContent = pointsLeft(vs.p2, m.p2t) + '/' + m.p2t;
+    elScore.textContent = (mode === 'solo' && m.soloT > 0) ? (pointsLeft(score, m.soloT) === 0 ? '쿠션' : (pointsLeft(score, m.soloT) + '/' + m.soloT)) : ((mode === 'solo') ? ('+' + score) : score);
+    elP1.textContent = (pointsLeft(vs.p1, m.p1t) === 0 ? '쿠션' : pointsLeft(vs.p1, m.p1t)) + '/' + m.p1t;
+    elP2.textContent = (pointsLeft(vs.p2, m.p2t) === 0 ? '쿠션' : pointsLeft(vs.p2, m.p2t)) + '/' + m.p2t;
     elInn.textContent = innings;
     elCush.textContent = shotCush;
     elStreak.textContent = streak;
@@ -2438,11 +2525,12 @@ async function tjRun(){
     elSlDot.hidden = false;
     elSlName.textContent = '1P';
     elSlLed.hidden = false;
-    lcdText(elSlLed, free ? '+' + ls : String(pointsLeft(ls, lt)), free ? '자유' : '수지 ' + lt);
-    var nearCush = (!free && pointsLeft(ls, lt) === SCORE_STEP);
-    elSlCush.hidden = !nearCush;
-    if (elCushBadge) elCushBadge.hidden = !nearCush;
-    if (nearCush) {
+    lcdText(elSlLed, free ? '+' + ls : (doneL ? '완료' : (inCushL ? '쿠션' : String(pointsLeft(ls, lt)))), free ? '자유' : (doneL ? '승리' : (inCushL ? '0점 도달' : '수지 ' + lt)));
+    var inCushL = (!free && pointsLeft(ls, lt) === 0);
+    var doneL = solo ? m.soloDone : m.p1Done;
+    elSlCush.hidden = !inCushL;
+    if (elCushBadge) elCushBadge.hidden = !inCushL;
+    if (inCushL) {
       var who = solo ? 's' : 'p1';
       if (!m.cush[who]) { m.cush[who] = true; cushEnter(who); }
     }
@@ -2469,12 +2557,13 @@ async function tjRun(){
       elSrDot.hidden = false;
       elSrName.textContent = '2P';
       elSrLed.hidden = false;
-      lcdText(elSrLed, String(pointsLeft(vs.p2, m.p2t)), '수지 ' + m.p2t);
+      lcdText(elSrLed, doneR ? '완료' : (inCushR ? '쿠션' : String(pointsLeft(vs.p2, m.p2t))), doneR ? '승리' : (inCushR ? '0점 도달' : '수지 ' + m.p2t));
       elSrBarBox.hidden = !(m.p2t > 0);
       if (m.p2t > 0) elSrBar.style.height = (100 * pointsLeft(vs.p2, m.p2t) / m.p2t) + '%';
-      var near2 = (m.p2t > 0 && pointsLeft(vs.p2, m.p2t) === SCORE_STEP);
-      elSrCush.hidden = !near2;
-      if (near2 && !m.cush.p2) { m.cush.p2 = true; cushEnter('p2'); }
+      var inCushR = (m.p2t > 0 && pointsLeft(vs.p2, m.p2t) === 0);
+      var doneR = m.p2Done;
+      elSrCush.hidden = !inCushR;
+      if (inCushR && !m.cush.p2) { m.cush.p2 = true; cushEnter('p2'); }
       elSrL1.textContent = innings;
       elSrL2.textContent = bestStreak;
       elSrL2.className = '';
@@ -2484,21 +2573,148 @@ async function tjRun(){
     }
   }
 
-  /* 쿠션 진입 축하 이벤트 창 — 남은 10점이 된 순간 한 번만 */
+  /* 미소녀 수영복 쿠션 진입 캐릭터 8종 (수영복 스타일 & 다양한 목소리 멘트) */
+  var CUSH_CHARACTERS = [
+    {
+      img: 'img/cush_girl_1.webp', fallbackImg: 'img/cush_girl_1.png',
+      voice: 'snd/cush_voice_1.mp3', line: '쿠션 진입! 마지막 3쿠션 가자!',
+      style: '레드 스포티 원피스 · 상큼발랄 톤', pitch: 1.35, rate: 1.16
+    },
+    {
+      img: 'img/cush_girl_2.webp', fallbackImg: 'img/cush_girl_2.png',
+      voice: 'snd/cush_voice_2.mp3', line: '0점 도달! 이제 쓰리쿠션이야, 힘내!',
+      style: '민트 스트라이프 · 달콤애교 톤', pitch: 1.42, rate: 1.14
+    },
+    {
+      img: 'img/cush_girl_3.webp', fallbackImg: 'img/cush_girl_3.png',
+      voice: 'snd/cush_voice_3.mp3', line: '와, 대단해! 마지막 한 방 보여줘!',
+      style: '써니 옐로우 비키니 · 또렷명랑 톤', pitch: 1.3, rate: 1.12
+    },
+    {
+      img: 'img/cush_girl_4.webp', fallbackImg: 'img/cush_girl_4.png',
+      voice: 'snd/cush_voice_4.mp3', line: '오빠, 쿠션 찬스야! 멋지게 날려줘!',
+      style: '로열블루 래시가드 · 깜찍윙크 톤', pitch: 1.3, rate: 1.18
+    },
+    {
+      img: 'img/cush_girl_1.webp', fallbackImg: 'img/cush_girl_1.png',
+      voice: 'snd/cush_voice_5.mp3', line: '다 왔다! 3쿠션 한 방이면 끝이야!',
+      style: '레드 비치웨어 · 파이팅 톤', pitch: 1.32, rate: 1.15
+    },
+    {
+      img: 'img/cush_girl_2.webp', fallbackImg: 'img/cush_girl_2.png',
+      voice: 'snd/cush_voice_6.mp3', line: '오빠! 이번 판 진짜 멋지게 끝내줘!',
+      style: '민트 스트라이프 · 애교 응원 톤', pitch: 1.38, rate: 1.16
+    },
+    {
+      img: 'img/cush_girl_3.webp', fallbackImg: 'img/cush_girl_3.png',
+      voice: 'snd/cush_voice_7.mp3', line: '0점 클리어 완료! 마지막 쿠션 집중!',
+      style: '써니 옐로우 · 집중 화이팅 톤', pitch: 1.28, rate: 1.12
+    },
+    {
+      img: 'img/cush_girl_4.webp', fallbackImg: 'img/cush_girl_4.png',
+      voice: 'snd/cush_voice_8.mp3', line: '마지막 한 방이야! 3쿠션 날려줘!',
+      style: '로열블루 래시가드 · 쾌활발랄 톤', pitch: 1.34, rate: 1.14
+    }
+  ];
+
+  /* 글래머 수영복 승리 세레머니 캐릭터 8종 (화려한 수영복 스타일 & 다양한 섹시 보이스) */
+  var WIN_CHARACTERS = [
+    {
+      img: 'img/win_girl_1.webp', fallbackImg: 'img/win_girl_1.png',
+      voice: 'snd/win_voice_1.mp3', line: '와우... 대단해요. 승리를 축하드려요...',
+      style: '골드&블랙 메탈릭 · 고혹적 딥 톤', pitch: 0.82, rate: 0.92
+    },
+    {
+      img: 'img/win_girl_2.webp', fallbackImg: 'img/win_girl_2.png',
+      voice: 'snd/win_voice_2.mp3', line: '정말 완벽한 샷이었어요... 최고예요...',
+      style: '크림슨 레드 모노키니 · 매혹적 속삭임', pitch: 0.86, rate: 0.94
+    },
+    {
+      img: 'img/win_girl_3.webp', fallbackImg: 'img/win_girl_3.png',
+      voice: 'snd/win_voice_3.mp3', line: '수지 클리어... 역시 당신 실력, 너무 멋진데요?',
+      style: '에메랄드 비키니 · 도발적 열정 톤', pitch: 0.88, rate: 0.96
+    },
+    {
+      img: 'img/win_girl_4.webp', fallbackImg: 'img/win_girl_4.png',
+      voice: 'snd/win_voice_4.mp3', line: '오늘 승리의 주인공은... 바로 당신이에요...',
+      style: '로열 퍼플 스윔웨어 · 감미로운 톤', pitch: 0.84, rate: 0.92
+    },
+    {
+      img: 'img/win_girl_1.webp', fallbackImg: 'img/win_girl_1.png',
+      voice: 'snd/win_voice_5.mp3', line: '어쩜... 이렇게 멋지게 이길 수가 있죠?',
+      style: '골드&블랙 비키니 · 우아한 칭찬 톤', pitch: 0.84, rate: 0.94
+    },
+    {
+      img: 'img/win_girl_2.webp', fallbackImg: 'img/win_girl_2.png',
+      voice: 'snd/win_voice_6.mp3', line: '완벽한 3쿠션이었어요... 반해버리겠는걸요?',
+      style: '크림슨 레드 모노키니 · 달콤유혹 톤', pitch: 0.82, rate: 0.93
+    },
+    {
+      img: 'img/win_girl_3.webp', fallbackImg: 'img/win_girl_3.png',
+      voice: 'snd/win_voice_7.mp3', line: '당신의 멋진 플레이... 다음 판도 기대할게요...',
+      style: '에메랄드 비키니 · 럭셔리 칭찬 톤', pitch: 0.86, rate: 0.94
+    },
+    {
+      img: 'img/win_girl_4.webp', fallbackImg: 'img/win_girl_4.png',
+      voice: 'snd/win_voice_8.mp3', line: '승리의 밤이네요... 오늘 정말 최고였어요...',
+      style: '로열 퍼플 칵테일 · 감미로운 여운 톤', pitch: 0.81, rate: 0.92
+    }
+  ];
+
+  var vAudio = new Audio();
+  vAudio.preload = 'auto';
+
+  function playCharVoice(src, fallbackText, fallbackPitch, fallbackRate) {
+    if (!soundOn) return;
+    try {
+      vAudio.pause();
+      vAudio.currentTime = 0;
+      vAudio.src = src;
+      var p = vAudio.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          try {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+              var u = new SpeechSynthesisUtterance(fallbackText);
+              u.lang = 'ko-KR';
+              u.pitch = fallbackPitch || 1.0;
+              u.rate = fallbackRate || 1.0;
+              window.speechSynthesis.speak(u);
+            }
+          } catch (e) {}
+        });
+      }
+    } catch (e) {}
+  }
+
+  /* 쿠션 진입 축하 이벤트 창 — 남은 0점이 된 순간 미소녀 수영복 캐릭터 등장! */
   var bCushWin = document.getElementById('bCushWin'), bCushWinS = document.getElementById('bCushWinS');
+  var bCushImg = document.getElementById('bCushImg'), bCushBubble = document.getElementById('bCushBubble');
   var cushTimer = 0;
   function cushClose() {
     clearTimeout(cushTimer);
     if (bCushWin) bCushWin.hidden = true;
+    try { vAudio.pause(); } catch(e){}
   }
   function cushEnter(who) {
     if (!bCushWin) return;
     var nm = who === 'p2' ? '2P (노란공)' : (who === 'p1' ? '1P (흰공)' : '1P');
-    bCushWinS.textContent = nm + ' · 남은 10점 — 마지막 한 방!';
+    bCushWinS.textContent = nm + ' · 0점 도달! 마지막 3쿠션으로 피니시!';
+
+    /* 랜덤 미소녀 수영복 캐릭터 & 보이스 선택 */
+    var c = CUSH_CHARACTERS[Math.floor(Math.random() * CUSH_CHARACTERS.length)];
+    if (bCushImg) {
+      bCushImg.src = c.img;
+      bCushImg.onerror = function () { this.src = c.fallbackImg; };
+    }
+    if (bCushBubble) bCushBubble.textContent = c.line;
+
     bCushWin.hidden = false;
     sfxCushIn();
+    playCharVoice(c.voice, c.line, c.pitch, c.rate);
     clearTimeout(cushTimer);
-    cushTimer = setTimeout(cushClose, 2600);
+    cushTimer = setTimeout(cushClose, 3800);
   }
   if (bCushWin) bCushWin.addEventListener('click', cushClose);
 
