@@ -694,7 +694,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
           <li><b>기본 득점</b> 수구로 적구 2개를 모두 맞히면 <b>10점 득점</b>(남은 점수 차감)입니다. 어디를 먼저 닿든(공 먼저, 쿠션 먼저, 쿠션 몇 개든 상관없이) 공 2개를 다 맞히면 인정돼요!</li>
           <li><b>쿠션 진입</b> 수지 점수를 다 빼서 <b>전광판 0점(쿠션)에 도달</b>하면 쿠션 진입! 0점인 상태에서 마지막 한 방만 <b>3쿠션 이상</b>으로 2개 공을 맞혀야 승리합니다.</li>
           <li><b>수지</b> 시작할 때의 점수입니다(수지 30~500). 전광판은 <b>수지 100 → 90 → … → 10 → 0(쿠션)</b> 으로 줄어들고, 0점에서 3쿠션을 성공하면 게임을 끝냅니다.</li>
-          <li><b>빠꾸</b> 공을 하나도 못 맞히면 <b>+10점 복구</b>(남은 점수가 10점 늘어납니다. 처음 수지를 넘지는 않아요). 힘 조절이 안 될 땐 살짝만 쳐도 됩니다.</li>
+          <li><b>빠꾸</b> 공을 하나도 못 맞히면 <b>+10점 복구</b>(남은 점수가 10점 늘어납니다. 처음 수지를 넘지 않으며, <b>쿠션 진입 후엔 빠꾸 없음</b>). 힘 조절이 안 될 땐 살짝만 쳐도 됩니다.</li>
           <li><b>쫑(키스)</b> 제1적구를 맞고 나온 수구가 제2적구를 가로막아 못 맞히는 것.</li>
         </ul>
         <div class="hsec">당점과 구질</div>
@@ -2325,10 +2325,13 @@ async function tjRun(){
     var noHit = hits.length === 0;
     if (!scoredShot) {
       if (noHit) {
-        if (m.quick) {
+        if (m.quick && !isCushionPhase()) {
           penalty();
           toast('앗! 빠꾸 +' + SCORE_STEP + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : (myTarget() > 0 ? ' · 남은 ' + pointsLeft(myScore(), myTarget()) : '')), 1900);
           sfxQuick();
+        } else if (isCushionPhase()) {
+          toast('노히트 — 쿠션 유지 (빠꾸 없음)' + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : ''), 1600);
+          sfxMiss();
         } else {
           toast('노히트 — 미스', 1500);
           sfxMiss();
