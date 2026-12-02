@@ -667,7 +667,8 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
         <div class="shh">📖 당구 용어 · 기술</div>
         <div class="hsec">기본 룰 · 수지</div>
         <ul class="hlist">
-          <li><b>3쿠션</b> 수구가 쿠션에 3번 이상 닿은 뒤 적구 2개를 차례로 맞히면 1득점입니다. 한 번에 <b>10점이 줄어요</b>(남은 점수 차감).</li>
+          <li><b>기본 득점</b> 수구로 적구 2개를 모두 맞히면 <b>10점 득점</b>(남은 점수 차감)입니다. 어디를 먼저 닿든(공 먼저, 쿠션 먼저, 쿠션 몇 개든 상관없이) 공 2개를 다 맞히면 인정돼요!</li>
+          <li><b>쿠션 진입</b> 수지를 다 깎고 <b>남은 점수가 10점</b>이 되면 쿠션 진입! 마지막 1방만 <b>3쿠션 이상</b>으로 2개 공을 맞혀야 승리합니다.</li>
           <li><b>수지</b> 시작할 때의 남은 점수입니다(수지 30~500). 전광판은 <b>수지 100 → 90 → … → 0</b> 으로 줄어들고, 남은 점수가 <b>10점</b>이 되면 <b>쿠션 진입</b> — 마지막 한 방이 남았다는 뜻이에요.</li>
           <li><b>빠꾸</b> 공을 하나도 못 맞히면 <b>+10점 복구</b>(남은 점수가 10점 늘어납니다. 처음 수지를 넘지는 않아요). 힘 조절이 안 될 땐 살짝만 쳐도 됩니다.</li>
           <li><b>쫑(키스)</b> 제1적구를 맞고 나온 수구가 제2적구를 가로막아 못 맞히는 것.</li>
@@ -729,7 +730,7 @@ body[data-tab="billiards"] .bcv{flex:1 1 auto;min-height:0}
       <span id="bSpinInfo">상 +0 · 우 +0 · 큐각 0°</span>
     </div>
     <div class="bab">
-      <button type="button" class="hintbtn" id="bRecBtn" aria-label="샷힌트 — 3쿠션 득점 길 찾기 (연습 모드)" hidden>💡 샷힌트</button>
+      <button type="button" class="hintbtn" id="bRecBtn" aria-label="샷힌트 — 3구 득점 길 찾기 (연습 모드)" hidden>💡 샷힌트</button>
       <button type="button" class="abtn b" id="bB" aria-label="B 취소">B</button>
       <button type="button" class="abtn a" id="bA" aria-label="A 실행">A</button>
     </div>
@@ -2210,11 +2211,22 @@ async function tjRun(){
   function myName() { return mode === 'vs' ? (vs.turn + 'P') : ''; }
   function say(txt, ms) { toast(txt, ms || 1700); }
 
+  /* 마지막 쿠션 진입 단계인지 확인: 남은 점수가 딱 10점(SCORE_STEP)일 때 */
+  function isCushionPhase() {
+    var solo = (mode === 'solo');
+    var s = solo ? score : (vs.turn === 1 ? vs.p1 : vs.p2);
+    var t = solo ? m.soloT : (vs.turn === 1 ? m.p1t : m.p2t);
+    if (!(t > 0)) return false; /* 수지 목표가 없는 자유 연습은 항상 일반 득점 */
+    return pointsLeft(s, t) > 0 && pointsLeft(s, t) <= SCORE_STEP;
+  }
+
   function cueHit(obj) {
     if (hits.indexOf(obj) >= 0) return;
     hits.push(obj);
     if (hits.length === 2) {
-      if (shotCush >= 3) {
+      var needCush = isCushionPhase();
+      var cushionOk = !needCush || (shotCush >= 3);
+      if (cushionOk) {
         scoredShot = true;
         var mineBefore = myScore();
         var otherBefore = mode === 'vs' ? (vs.turn === 1 ? vs.p2 : vs.p1) : 0;
@@ -2227,13 +2239,17 @@ async function tjRun(){
         updateHud();
         /* 홀인원 방송 멘트: 쿠션 수, 연속, 역전을 한 줄로 */
         var line;
-        if (shotCush >= 5) line = '🎯 ' + shotCush + '쿠션 대회전!';
-        else if (shotCush === 4) line = '🎯 대회전 예술구!';
+        if (needCush) line = '🏆 3쿠션 피니시! 수지 달성!';
+        else if (shotCush >= 5) line = '🎯 ' + shotCush + '쿠션 대회전!';
+        else if (shotCush === 4) line = '🎯 4쿠션 예술구!';
+        else if (shotCush >= 3) line = '🎯 깔끔한 3쿠션!';
+        else if (shotCush === 2) line = '✨ 2쿠션 나이스!';
+        else if (shotCush === 1) line = '✨ 1쿠션 나이스!';
         else if (streak >= 4) line = '🔥 하이런 ' + streak + '연타!';
         else if (streak === 3) line = '🔥 하이런 3연타!';
         else if (streak === 2) line = '나이스 샷! 2연속';
         else if (mineBefore === 0) line = '첫 득점! 좋은 출발';
-        else line = '🎉 3쿠션 득점!';
+        else line = '🎉 득점 성공!';
         if (mode === 'vs' && mineBefore + SCORE_STEP > otherBefore && mineBefore <= otherBefore) {
           line = '⚡ 역전! ' + line;
         }
@@ -2241,7 +2257,7 @@ async function tjRun(){
         /* 10 points left on the 수지: the last-cushion call (celebration popup fires from updatePanels) */
       } else {
         streak = 0;
-        toast('아깝다! 쿠션 ' + shotCush + '회 (3회 필요) — 한 끗 차이', 1600);
+        toast('🔥 쿠션 진입 중! 마지막은 3쿠션 이상 필요해요 (현재 ' + shotCush + '쿠션)', 1900);
         sfxMiss();
       }
       updateHud();
@@ -3255,11 +3271,12 @@ async function tjRun(){
         if (bx * bx + by * by <= (2 * R + 0.004) * (2 * R + 0.004)) { seen[i] = true; touched++; }
       }
       if (path.length === 0 || (t % 0.05) < dt) path.push({ x: cue.x, y: cue.y });
-      if (shotCush >= 3 && touched >= 2) { ok = true; path.push({ x: cue.x, y: cue.y }); break; }
+      var needCush = isCushionPhase();
+      if ((!needCush || shotCush >= 3) && touched >= 2) { ok = true; path.push({ x: cue.x, y: cue.y }); break; }
       t += dt;
       if (!moving()) break;
       /* nothing can score once the ball is slow and both objects are untouched */
-      if (t > 1.2 && (cue.vx * cue.vx + cue.vy * cue.vy) < 0.09 && touched < 2 && shotCush < 3) break;
+      if (t > 1.2 && (cue.vx * cue.vx + cue.vy * cue.vy) < 0.09 && touched < 2 && (!needCush || shotCush < 3)) break;
     }
     var out = { ok: ok, cush: shotCush, path: path };
     balls = savedBalls; cue = savedCue; hits = savedHits; shotCush = savedCush;
@@ -3344,7 +3361,7 @@ async function tjRun(){
       } else if (r.cush < rec.best[g]) {              /* 같은 당점에서 더 짧은 길로 교체 */
         rec.routes[rec.slot[g]] = cand; rec.best[g] = r.cush;
       }
-      if (r.cush <= 3) { rec.got[g] = true; closed++; }   /* 3쿠션으로 떨어지면 그 당점은 끝 */
+      var needCush = isCushionPhase(); if (!needCush || r.cush <= 3) { rec.got[g] = true; closed++; }
     }
     if (closed >= 4 || rec.i >= rec.cands.length || performance.now() - rec.t0 >= 3400) {
       rec.routes.sort(function (a, b) { return a.cush - b.cush || a.g - b.g; });   /* 짧은 길·무회전 먼저 */
@@ -3673,6 +3690,7 @@ async function tjRun(){
       return { score: score, p1: vs.p1, p2: vs.p2, turn: vs.turn, cushions: shotCush, innings: innings, hits: hits.length, phase: m.phase, over: m.over, result: m.result, seconds: +t.toFixed(2) };
     },
     setMode: function (mm) { setMode(mm); },
+    setScore: function (s) { score = s; updateHud(); },
     setTargets: function (a, b) { m.p1t = a; m.p2t = b; renderOpts(); updateHud(); },
     setQuick: function (v) { m.quick = !!v; renderOpts(); },
     /* test hooks for target/score flows (never shown to players) */
