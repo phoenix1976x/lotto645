@@ -1801,10 +1801,10 @@ async function tjRun(){
   function rack() {
     shotActive = false; shotCush = 0; hits = []; foulShot = false; shotScoredAsCush = false; recClear();
     balls = [
-      mkBall(TBL.W * 0.5 + SIDE_SPOT, TBL.L * 0.75, 0),      /* 1P / solo white (하단 우측) */
-      mkBall(TBL.W * 0.5, TBL.L * 0.125, 3),                 /* 2P / opponent yellow (상단 1/8 중앙) */
-      mkBall(TBL.W * 0.5, TBL.L * 0.75, 1),                  /* red 1 (하단 1/4 스팟) */
-      mkBall(TBL.W * 0.5, TBL.L * 0.25, 1)                   /* red 2 (상단 1/4 스팟) */
+      mkBall(TBL.W * 0.68, TBL.L * 0.75, 0),                 /* 1P / solo white (하단 우측 비율) */
+      mkBall(TBL.W * 0.50, TBL.L * 0.14, 3),                 /* 2P / opponent yellow (상단 중앙) */
+      mkBall(TBL.W * 0.50, TBL.L * 0.75, 1),                 /* red 1 (하단 1/4 스팟) */
+      mkBall(TBL.W * 0.50, TBL.L * 0.27, 1)                  /* red 2 (상단 1/4 스팟) */
     ];
     cue = cueBallOf(vs.turn);
     reds = balls.slice(2);
