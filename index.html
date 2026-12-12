@@ -1801,7 +1801,7 @@ async function tjRun(){
   function rack() {
     shotActive = false; shotCush = 0; hits = []; foulShot = false; shotScoredAsCush = false; recClear();
     balls = [
-      mkBall(TBL.W * 0.5 - SIDE_SPOT, TBL.L * 0.75, 0),      /* 1P / solo white (하단 좌측) */
+      mkBall(TBL.W * 0.5 + SIDE_SPOT, TBL.L * 0.75, 0),      /* 1P / solo white (하단 우측) */
       mkBall(TBL.W * 0.5, TBL.L * 0.125, 3),                 /* 2P / opponent yellow (상단 1/8 중앙) */
       mkBall(TBL.W * 0.5, TBL.L * 0.75, 1),                  /* red 1 (하단 1/4 스팟) */
       mkBall(TBL.W * 0.5, TBL.L * 0.25, 1)                   /* red 2 (상단 1/4 스팟) */
@@ -1809,7 +1809,7 @@ async function tjRun(){
     cue = cueBallOf(vs.turn);
     reds = balls.slice(2);
     spin.x = 0; spin.y = 0; elev = 0;
-    aimCueAtNearest();
+    aim = Math.atan2(balls[3].y - cue.y, balls[3].x - cue.x);
     guideDirty = true;
     syncSpinPad();
   }
