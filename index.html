@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>로또 6/45 · 연금복권 720+ · 오늘·내일 운세 · 3구 당구</title>
-<meta name="description" content="로또 6/45(자동·반자동), 연금복권 720+(낱장·세트), 오늘·내일 운세(일진·금전운·로또운은 재미용), 토정비결 144괘·사주, 옛날 오락실 3구 당구 게임까지 한 페이지에서">
+<title>로또 6/45 · 연금복권 720+ · 오늘·내일 운세 · 4구 당구</title>
+<meta name="description" content="로또 6/45(자동·반자동), 연금복권 720+(낱장·세트), 오늘·내일 운세(일진·금전운·로또운은 재미용), 토정비결 144괘·사주, 옛날 오락실 4구 당구 게임까지 한 페이지에서">
 <meta property="og:title" content="로또 6/45 · 연금복권 720+ · 오늘·내일 운세">
 <meta property="og:description" content="오늘·내일 일진으로 보는 무료 운세(금전운·주식 컨디션은 재미용) + 로또·연금복권 번호 뽑기 + 토정비결 144괘·사주까지 한 페이지에서">
 <meta property="og:type" content="website">
@@ -323,7 +323,7 @@ body[data-tab="tojeong"]{background:#efe4c9;background-image:radial-gradient(cir
 #paneTojeong .cred a{color:#9c2f22}
 @media (prefers-color-scheme:dark){#paneTojeong{color:#2f2418}#paneTojeong .privacy{color:#6a3a20}#paneTojeong .sumline{color:#7a3a20}}
 
-/* ===== 🎱 3구 당구 (아케이드) ===== */
+/* ===== 🎱 4구 당구 (아케이드) ===== */
 body[data-tab="billiards"]{background:radial-gradient(circle at 50% -6%,#1d2739,#0a0d14 62%,#06080c);background-attachment:fixed}
 body[data-tab="billiards"]{overflow:hidden;height:100dvh}
 body[data-tab="billiards"] main{padding:calc(4px + env(safe-area-inset-top,0px)) 8px calc(84px + env(safe-area-inset-bottom,0px))}
@@ -561,7 +561,7 @@ body[data-tab="billiards"] .ebook-banner{display:none}
 <main>
 <nav class="nav" role="tablist" aria-label="피닉스 놀이터">
 <a class="tbtn twhale" href="https://phoenix1976x.github.io/gorae/game.html"><span class="in"><span class="row1"><span class="te" aria-hidden="true">🐋</span><span class="nm">고래슬롯</span></span><span class="sb">슬롯 게임 열기</span></span></a>
-<button type="button" class="tbtn tbill" id="tabBill" role="tab" aria-selected="false"><span class="in"><span class="row1"><span class="te" aria-hidden="true">🎱</span><span class="nm">3구 당구</span></span><span class="sb">오락실 3쿠션</span></span></button>
+<button type="button" class="tbtn tbill" id="tabBill" role="tab" aria-selected="false"><span class="in"><span class="row1"><span class="te" aria-hidden="true">🎱</span><span class="nm">4구 당구</span></span><span class="sb">오락실 4구</span></span></button>
 <button type="button" class="tbtn tonjeong on" id="tabTojeong" role="tab" aria-selected="true"><span class="in"><span class="row1"><span class="te" aria-hidden="true">🔮</span><span class="nm">운세</span></span><span class="sb">오늘·내일 · 토정·사주</span></span></button>
 <button type="button" class="tbtn tlotto" id="tabLotto" role="tab" aria-selected="false"><span class="in"><span class="row1"><span class="te" aria-hidden="true">🎱</span><span class="nm">로또</span></span><span class="sb">6/45 · 연금복권 720+</span></span></button>
 </nav>
@@ -651,7 +651,7 @@ body[data-tab="billiards"] .ebook-banner{display:none}
 <p class="cred">사주·만세력 엔진 <b>ssaju</b>(MIT © Jin) · 토정비결 144괘·작괘 <b>mcp-tojeong</b>(MIT © Lee, JungHoon) · 음양력·간지 <b>korean-lunar-calendar</b>(MIT © Jinil Lee)를 브라우저에서 그대로 계산합니다. 자세한 라이선스는 <a href="https://github.com/phoenix1976x/lotto645/blob/main/THIRD-PARTY-LICENSES.md" target="_blank" rel="noopener">THIRD-PARTY-LICENSES.md</a>에 있어요.</p>
 </section>
 
-<section class="pane" id="paneBill" role="tabpanel" aria-label="3구 당구">
+<section class="pane" id="paneBill" role="tabpanel" aria-label="4구 당구">
 <div class="bwrap" id="bWrap">
   <div class="bhud" id="bHud">
     <button type="button" class="bhome" id="bHome">← 홈</button>
@@ -690,7 +690,7 @@ body[data-tab="billiards"] .ebook-banner{display:none}
       <div class="scb" id="slCush" hidden>🔥 쿠션 진입</div>
     </aside>
     <div class="bcv">
-    <canvas id="bTable" width="280" height="520" aria-label="3구 당구대"></canvas>
+    <canvas id="bTable" width="280" height="520" aria-label="4구 당구대"></canvas>
     <div class="bsheet" id="bSet" hidden>
       <div class="sh">
         <div class="shh">수지 · 규칙 설정</div>
@@ -712,12 +712,13 @@ body[data-tab="billiards"] .ebook-banner{display:none}
     <div class="bsheet" id="bHelp" hidden>
       <div class="sh help">
         <div class="shh">📖 당구 용어 · 기술</div>
-        <div class="hsec">기본 룰 · 수지</div>
+        <div class="hsec">기본 룰 · 수지 (정식 4구)</div>
         <ul class="hlist">
-          <li><b>기본 득점</b> 수구로 적구 2개를 모두 맞히면 <b>10점 득점</b>(남은 점수 차감)입니다. 어디를 먼저 닿든(공 먼저, 쿠션 먼저, 쿠션 몇 개든 상관없이) 공 2개를 다 맞히면 인정돼요!</li>
-          <li><b>쿠션 진입</b> 수지 점수를 다 빼서 <b>전광판 0점(쿠션)에 도달</b>하면 쿠션 진입! 0점인 상태에서 마지막 한 방만 <b>3쿠션 이상</b>으로 2개 공을 맞혀야 승리합니다.</li>
-          <li><b>수지</b> 시작할 때의 점수입니다(수지 30~500). 전광판은 <b>수지 100 → 90 → … → 10 → 0(쿠션)</b> 으로 줄어들고, 0점에서 3쿠션을 성공하면 게임을 끝냅니다.</li>
-          <li><b>빠꾸</b> 공을 하나도 못 맞히면 <b>+10점 복구</b>(남은 점수가 10점 늘어납니다. 처음 수지를 넘지 않으며, <b>쿠션 진입 후엔 빠꾸 없음</b>). 힘 조절이 안 될 땐 살짝만 쳐도 됩니다.</li>
+          <li><b>사용 공 (4구)</b> 흰 공(1P)·노란 공(2P/상대)·빨간 공 2개 총 4개의 공으로 칩니다.</li>
+          <li><b>기본 득점</b> 내 공(수구)으로 <b>빨간 공 2개</b>를 모두 맞히면 <b>10점 득점</b>(남은 점수 차감)입니다.</li>
+          <li><b>파울 (상대 공)</b> 내 공이 상대 공(1P는 노란 공, 2P는 흰 공)을 맞히면 득점 무효와 함께 <b>+10점 감점(빠꾸)</b> 및 턴이 넘어갑니다.</li>
+          <li><b>쿠션 진입</b> 수지 점수를 다 빼서 <b>전광판 0점(쿠션)에 도달</b>하면 쿠션 진입! 0점인 상태에서 마지막 한 방만 <b>3쿠션 이상</b>으로 빨간 공 2개를 맞혀야 승리합니다.</li>
+          <li><b>빠꾸</b> 공을 하나도 못 맞히거나 상대 공을 맞히면 <b>+10점 복구</b>(처음 수지를 넘지 않으며, <b>쿠션 진입 후엔 빠꾸 없음</b>).</li>
           <li><b>쫑(키스)</b> 제1적구를 맞고 나온 수구가 제2적구를 가로막아 못 맞히는 것.</li>
         </ul>
         <div class="hsec">당점과 구질</div>
@@ -728,7 +729,7 @@ body[data-tab="billiards"] .ebook-banner{display:none}
           <li><b>좌·우(횡회전·잉글리시)</b> 쿠션에서 각도가 바뀝니다. 순회전은 넓게 뻗고, 역회전은 짧게 꺾입니다.</li>
           <li><b>마세이</b> 큐를 세워 찍어치는 곡구. 큐각을 45° 넘게 세우면 공이 곡선으로 휩니다.</li>
         </ul>
-        <div class="hsec">자주 쓰는 3구 기술</div>
+        <div class="hsec">자주 쓰는 4구 · 쿠션 기술</div>
         <ul class="hlist">
           <li><b>뒤돌려치기</b> 수구를 쿠션에 먼저 보내 적구 뒤쪽으로 돌아와 맞히기.</li>
           <li><b>옆돌리기(학꼬)</b> 긴 쿠션을 타고 크게 돌아 적구를 맞히기.</li>
@@ -784,7 +785,7 @@ body[data-tab="billiards"] .ebook-banner{display:none}
       <span id="bSpinInfo">상 +0 · 우 +0 · 큐각 0°</span>
     </div>
     <div class="bab">
-      <button type="button" class="hintbtn" id="bRecBtn" aria-label="샷힌트 — 3구 득점 길 찾기 (연습 모드)" hidden>💡 샷힌트</button>
+      <button type="button" class="hintbtn" id="bRecBtn" aria-label="샷힌트 — 4구 득점 길 찾기 (연습 모드)" hidden>💡 샷힌트</button>
       <button type="button" class="abtn b" id="bB" aria-label="B 취소">B</button>
       <button type="button" class="abtn a" id="bA" aria-label="A 실행">A</button>
     </div>
@@ -806,7 +807,7 @@ body[data-tab="billiards"] .ebook-banner{display:none}
 </div>
 </a>
 
-<p class="note">배경음악: Kevin MacLeod(incompetech.com) — "Airport Lounge", "Bossa Antigua", "Lobby Time"<br>Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/<br>고래슬롯 타일은 별도 게임 화면으로 연결되고, 3구 당구는 이 페이지 안에서 바로 즐기는 오락실 게임이에요(기록은 이 기기에만 남고 서버로 보내지 않아요).<br>재미로 즐겨주세요. 로또·연금복권은 모든 번호의 당첨 확률이 같고 동행복권과는 관련이 없는 페이지예요. 토정비결·사주는 옛 풍습을 바탕으로 한 참고·재미용이며 중요한 결정의 근거로 쓰지 마세요. 오늘·내일 운세의 금전운·주식 컨디션·로또운은 재미·참고용일 뿐 투자 권유나 매매 판단 근거가 아니고, 로또 당첨 확률은 모든 번호가 같습니다.<br>© Phoenix Academy (@phoenix1976x)</p>
+<p class="note">배경음악: Kevin MacLeod(incompetech.com) — "Airport Lounge", "Bossa Antigua", "Lobby Time"<br>Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/<br>고래슬롯 타일은 별도 게임 화면으로 연결되고, 4구 당구는 이 페이지 안에서 바로 즐기는 오락실 게임이에요(기록은 이 기기에만 남고 서버로 보내지 않아요).<br>재미로 즐겨주세요. 로또·연금복권은 모든 번호의 당첨 확률이 같고 동행복권과는 관련이 없는 페이지예요. 토정비결·사주는 옛 풍습을 바탕으로 한 참고·재미용이며 중요한 결정의 근거로 쓰지 마세요. 오늘·내일 운세의 금전운·주식 컨디션·로또운은 재미·참고용일 뿐 투자 권유나 매매 판단 근거가 아니고, 로또 당첨 확률은 모든 번호가 같습니다.<br>© Phoenix Academy (@phoenix1976x)</p>
 </main>
 <script>
 function p2(n){return n<10?'0'+n:''+n}
@@ -814,7 +815,7 @@ function fmt(d){return d.getFullYear()+'/'+p2(d.getMonth()+1)+'/'+p2(d.getDate()
 
 var TABKEYS=['tojeong','lotto','billiards'];
 var TABIDS={tojeong:['tabTojeong','paneTojeong'],lotto:['tabLotto','paneLotto'],billiards:['tabBill','paneBill']};
-var TAB_ALIAS={tojeong:'tojeong',saju:'tojeong',daily:'tojeong',fortune:'tojeong',today:'tojeong',unse:'tojeong',lotto:'lotto','645':'lotto',lotto645:'lotto','720':'720',pension:'720',yeongeum:'720',billiards:'billiards',billiard:'billiards',danggu:'billiards',pool:'billiards','3cushion':'billiards','3gu':'billiards'};
+var TAB_ALIAS={tojeong:'tojeong',saju:'tojeong',daily:'tojeong',fortune:'tojeong',today:'tojeong',unse:'tojeong',lotto:'lotto','645':'lotto',lotto645:'lotto','720':'720',pension:'720',yeongeum:'720',billiards:'billiards',billiard:'billiards',danggu:'billiards',pool:'billiards','4cushion':'billiards','4gu':'billiards','3cushion':'billiards','3gu':'billiards'};
 function tabKey(x){x=String(x||'').toLowerCase();return TAB_ALIAS[x]||null}
 function markTiles(which,sub){
   var t1=document.getElementById('tabTojeong'),t2=document.getElementById('tabLotto'),t3=document.getElementById('tabBill');
@@ -1684,7 +1685,7 @@ async function tjRun(){
 }
 </script>
 <script>
-/* ===== 🎱 3-cushion arcade billiards ===== */
+/* ===== 🎱 4-ball arcade billiards ===== */
 (function () {
   'use strict';
   var cv = document.getElementById('bTable');
@@ -1769,7 +1770,7 @@ async function tjRun(){
   var mode = 'solo';                       /* solo | vs */
   var vs = { turn: 1, p1: 0, p2: 0 };
   var m = { p1t: 100, p2t: 100, phase: 'play', quick: true, over: false, result: '', soloT: 100, soloDone: false, p1Done: false, p2Done: false, p1s: 100, p2s: 100, soloS: 100, cush: {} };
-  var scoredShot = false, winner = 0, misses = 0;
+  var scoredShot = false, foulShot = false, shotScoredAsCush = false, winner = 0, misses = 0;
   var lastCush = 0, lastHits = 0;
   var guideOn = true, soundOn = true;
   var fx = [], toastTxt = '', toastUntil = 0;
@@ -1781,9 +1782,7 @@ async function tjRun(){
   /* ---------- balls ---------- */
   function mkBall(x, y, kind) { return { x: x, y: y, vx: 0, vy: 0, wx: 0, wy: 0, wz: 0, kind: kind }; }
 
-  /* 3C setup.  Solo: white cue + two reds.  Two players: a white ball for 1P,
-     a yellow ball for 2P and one shared red - the striker is whichever cue ball
-     belongs to the player on turn, the other two balls are the objects. */
+  /* 4-ball setup (Solo & 2P): 1P white (kind 0), 2P/opponent yellow (kind 3), two reds (kind 1). */
   var SIDE_SPOT = 0.1825;
   function cueBallOf(turn) {
     if (mode !== 'vs') return balls[0];
@@ -1793,32 +1792,24 @@ async function tjRun(){
     var t = null, best = 1e9;
     for (var i = 0; i < balls.length; i++) {
       var b = balls[i];
-      if (b === cue) continue;
+      if (b === cue || b.kind !== 1) continue;
       var d = (b.x - cue.x) * (b.x - cue.x) + (b.y - cue.y) * (b.y - cue.y);
       if (d < best) { best = d; t = b; }
     }
     if (t) aim = Math.atan2(t.y - cue.y, t.x - cue.x);
   }
   function rack() {
-    shotActive = false; shotCush = 0; hits = []; recClear();
-    if (mode === 'vs') {
-      balls = [
-        mkBall(TBL.W * 0.5 - SIDE_SPOT, TBL.L * 0.75, 0),      /* 1P white */
-        mkBall(TBL.W * 0.5 + SIDE_SPOT, TBL.L * 0.75, 3),      /* 2P yellow */
-        mkBall(TBL.W * 0.5, TBL.L * 0.25, 1)                   /* shared red */
-      ];
-    } else {
-      var side = Math.random() < 0.5 ? -1 : 1;
-      balls = [
-        mkBall(TBL.W * 0.5 + side * SIDE_SPOT, TBL.L * 0.75, 0),  /* cue */
-        mkBall(TBL.W * 0.5, TBL.L * 0.25, 1),                     /* foot spot */
-        mkBall(TBL.W * 0.5, TBL.L * 0.75, 1)                      /* head spot */
-      ];
-    }
+    shotActive = false; shotCush = 0; hits = []; foulShot = false; shotScoredAsCush = false; recClear();
+    balls = [
+      mkBall(TBL.W * 0.5 - SIDE_SPOT, TBL.L * 0.75, 0),      /* 1P / solo white */
+      mkBall(TBL.W * 0.5 + SIDE_SPOT, TBL.L * 0.75, 3),      /* 2P / opponent yellow */
+      mkBall(TBL.W * 0.5, TBL.L * 0.50, 1),                  /* red 1 (center spot) */
+      mkBall(TBL.W * 0.5, TBL.L * 0.25, 1)                   /* red 2 (foot spot) */
+    ];
     cue = cueBallOf(vs.turn);
-    reds = balls.slice(1);
+    reds = balls.slice(2);
     spin.x = 0; spin.y = 0; elev = 0;
-    aim = Math.atan2(balls[mode === 'vs' ? 2 : 1].y - cue.y, balls[mode === 'vs' ? 2 : 1].x - cue.x);
+    aimCueAtNearest();
     guideDirty = true;
     syncSpinPad();
   }
@@ -2289,13 +2280,42 @@ async function tjRun(){
   }
 
   function cueHit(obj) {
-    if (hits.indexOf(obj) >= 0) return;
+    if (obj === cue) return;
+    if (obj.kind !== 1) {
+      if (!foulShot) {
+        foulShot = true;
+        if (scoredShot) {
+          scoredShot = false;
+          if (shotScoredAsCush) {
+            if (mode === 'solo') m.soloDone = false;
+            else if (vs.turn === 1) m.p1Done = false;
+            else m.p2Done = false;
+          } else {
+            if (mode === 'vs') {
+              if (vs.turn === 1) vs.p1 = Math.max(0, vs.p1 - SCORE_STEP);
+              else vs.p2 = Math.max(0, vs.p2 - SCORE_STEP);
+            } else {
+              score = Math.max(0, score - SCORE_STEP);
+            }
+          }
+          shotScoredAsCush = false;
+        }
+        streak = 0;
+        popup(obj.x, obj.y, '🚫 파울!', '#ff7b7b');
+        toast('🚫 파울! 상대 공을 맞혔어요' + (!isCushionPhase() ? ' (+' + SCORE_STEP + '점)' : ''), 1900);
+        sfxQuick();
+        updateHud();
+      }
+      return;
+    }
+    if (foulShot || hits.indexOf(obj) >= 0) return;
     hits.push(obj);
     if (hits.length === 2) {
       var inCush = isCushionPhase();
       var cushionOk = !inCush || (shotCush >= 3);
       if (cushionOk) {
         scoredShot = true;
+        shotScoredAsCush = inCush;
         var mineBefore = myScore();
         var otherBefore = mode === 'vs' ? (vs.turn === 1 ? vs.p2 : vs.p1) : 0;
         if (inCush) {
@@ -2360,7 +2380,14 @@ async function tjRun(){
     powHold = 0; power = 0;           /* balls have stopped: clear the held gauge */
     var noHit = hits.length === 0;
     if (!scoredShot) {
-      if (noHit) {
+      if (foulShot) {
+        if (!isCushionPhase()) {
+          penalty();
+          toast('🚫 파울! 상대 공 맞힘 +' + SCORE_STEP + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : (myTarget() > 0 ? ' · 남은 ' + pointsLeft(myScore(), myTarget()) : '')), 1900);
+        } else {
+          toast('🚫 파울! 쿠션 상태 유지 (빠꾸 없음)' + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : ''), 1600);
+        }
+      } else if (noHit) {
         if (m.quick && !isCushionPhase()) {
           penalty();
           toast('앗! 빠꾸 +' + SCORE_STEP + (mode === 'vs' ? ' · ' + vs.turn + 'P 턴 종료' : (myTarget() > 0 ? ' · 남은 ' + pointsLeft(myScore(), myTarget()) : '')), 1900);
@@ -2390,6 +2417,8 @@ async function tjRun(){
       }
     }
     scoredShot = false;
+    foulShot = false;
+    shotScoredAsCush = false;
     /* settle micro-drift so balls are truly at rest */
     for (var i = 0; i < balls.length; i++) {
       var b = balls[i];
@@ -3513,18 +3542,22 @@ async function tjRun(){
     var savedBalls = balls, savedCue = cue, savedHits = hits, savedCush = shotCush,
         savedSilent = silent, savedActive = shotActive;
     balls = savedBalls.map(function (b) { return mkBall(b.x, b.y, b.kind); });
-    cue = balls[0];
+    cue = balls[mode === 'vs' && vs.turn === 2 ? 1 : 0];
     hits = []; shotCush = 0; silent = true; shotActive = false; simActive = true;
     shootBall(cue, angle, pw, sx, sy, 0);
-    var seen = [], touched = 0, path = [], dt = 1 / 120, t = 0, ok = false, i;
+    var seen = [], touched = 0, foul = false, path = [], dt = 1 / 120, t = 0, ok = false, i;
     for (i = 0; i < balls.length; i++) seen.push(false);
     while (t < 4.8) {
       stepWorld(dt);
-      for (i = 1; i < balls.length; i++) {
-        if (seen[i]) continue;
+      for (i = 0; i < balls.length; i++) {
+        if (balls[i] === cue) continue;
         var bx = balls[i].x - cue.x, by = balls[i].y - cue.y;
-        if (bx * bx + by * by <= (2 * R + 0.004) * (2 * R + 0.004)) { seen[i] = true; touched++; }
+        if (bx * bx + by * by <= (2 * R + 0.004) * (2 * R + 0.004)) {
+          if (balls[i].kind !== 1) { foul = true; break; }
+          if (!seen[i]) { seen[i] = true; touched++; }
+        }
       }
+      if (foul) break;
       if (path.length === 0 || (t % 0.05) < dt) path.push({ x: cue.x, y: cue.y });
       var needCush = isCushionPhase();
       if ((!needCush || shotCush >= 3) && touched >= 2) { ok = true; path.push({ x: cue.x, y: cue.y }); break; }
@@ -3533,7 +3566,7 @@ async function tjRun(){
       /* nothing can score once the ball is slow and both objects are untouched */
       if (t > 1.2 && (cue.vx * cue.vx + cue.vy * cue.vy) < 0.09 && touched < 2 && (!needCush || shotCush < 3)) break;
     }
-    var out = { ok: ok, cush: shotCush, path: path };
+    var out = { ok: ok && !foul, cush: shotCush, path: path };
     balls = savedBalls; cue = savedCue; hits = savedHits; shotCush = savedCush;
     silent = savedSilent; shotActive = savedActive; simActive = false;
     return out;
@@ -3897,7 +3930,7 @@ async function tjRun(){
   /* opened straight from a shared link (#billiards) */
   (function () {
     var h = (location.hash || '').replace('#', '').toLowerCase();
-    if (/^(billiards|billiard|danggu|pool|3cushion|3gu)$/.test(h)) {
+    if (/^(billiards|billiard|danggu|pool|4cushion|4gu|3cushion|3gu)$/.test(h)) {
       document.getElementById('paneBill').classList.add('on');
       document.body.setAttribute('data-tab', 'billiards');
       var tb = document.getElementById('tabBill');
